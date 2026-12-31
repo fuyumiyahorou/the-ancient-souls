@@ -8,9 +8,11 @@ try {
     $properties = ConvertFrom-StringData -StringData ((Get-Content gradle.properties -Encoding utf8 |
         Where-Object { $_ -match '^mod_version=' }) -join "\n")
     $version = $properties.mod_version
-    if (!$ModelsOnly -and $version -in '0.47.0','0.47.1','0.48.0','0.49.0','0.50.0','0.51.0','0.52.0','0.53.0','0.53.1','0.54.0','0.54.1','0.54.2','0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1','0.55.2') { $GameplayOnly = $true }
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Missing release version' }
+    if (!$ModelsOnly -and [version]$version -ge [version]'0.47.0') { $GameplayOnly = $true }
     $jar = Get-Item "build/libs/the_ancient_souls-$version.jar"
+    . ./scripts/release_assets.ps1
+    Assert-ReleaseLicenses -ProjectRoot (Get-Location).Path -JarPath $jar.FullName
     $archive = [System.IO.Compression.ZipFile]::OpenRead($jar.FullName)
     try {
       $names = $archive.Entries.FullName
@@ -454,7 +456,7 @@ try {
     }
     $atlasVersion = if (!$GameplayOnly) { $version } elseif ([version]$version -ge [version]'0.53.0') { '0.53.0' } else { '0.46.3' }
     & (Join-Path $PSScriptRoot 'Write-MobAtlas.ps1') -Check -Version $atlasVersion
-    if ($GameplayOnly -and $version -in '0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1','0.55.2') {
+    if ($GameplayOnly -and [version]$version -ge [version]'0.54.3') {
         # These fixes have release notes but no new screenshot gallery.
         if (!(Test-Path -LiteralPath "docs/RELEASE-$version.md")) { throw 'Missing patch release notes' }
     } elseif ($GameplayOnly) {
@@ -556,7 +558,7 @@ try {
     $sourceName = $jar.BaseName + '-source.zip'
     $sourcePath = Join-Path $root "dist/$sourceName"
     $inputs = @('README.md','试玩问题与修改建议.md','.github','docs','art','gradle','scripts','tools','src','gradlew','gradlew.bat',
-            'build.gradle','gradle.properties','settings.gradle','TEMPLATE_LICENSE.txt','.gitignore','.gitattributes')
+            'build.gradle','gradle.properties','settings.gradle','LICENSE','TEMPLATE_LICENSE.txt','.gitignore','.gitattributes')
     $files = foreach ($entry in $inputs) { Get-ChildItem -LiteralPath $entry -File -Recurse -Force }
     $files = @($files | Sort-Object -Property FullName -Unique)
     $stream = [IO.File]::Open($sourcePath,[IO.FileMode]::Create)

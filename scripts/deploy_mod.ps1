@@ -41,30 +41,6 @@ if ($AliasName -match '^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])$') { throw 'Invalid 
 . (Join-Path $PSScriptRoot 'server_inspection.ps1')
 . (Join-Path $PSScriptRoot 'mod_transaction.ps1')
 
-function Test-DeploymentLoad($Project, [string]$Artifact, [string]$Digest, [switch]$Offline) {
-    $init = Join-Path $PSScriptRoot 'deployment_probe/verify_load.gradle'
-    if (!(Test-Path -LiteralPath $init -PathType Leaf)) { throw '缺少部署加载测试。' }
-    if ($Artifact -cne $Project.ArtifactPath -or (Get-FileHash -LiteralPath $Artifact -Algorithm SHA256).Hash -ne $Digest) {
-        throw '待验证的正式包路径或 SHA-256 不符。'
-    }
-    $flags = @('--console=plain','--no-configuration-cache','-I',$init,"-Pprobe_neo_version=$($Project.NeoForgeVersion)")
-    if ($Offline) { $flags += '--offline' }
-    $marker = "TAS_DEPLOY_PROBE_OK neo=$($Project.NeoForgeVersion) mod=$($Project.Version) jar="
-    $logDir = [IO.Directory]::CreateDirectory((Join-Path $Project.ProjectRoot 'build/deployment/probes'))
-    $log = Join-Path $logDir.FullName ('load_' + [guid]::NewGuid().ToString('N') + '.log')
-    Push-Location -LiteralPath $Project.ProjectRoot
-    try {
-        & .\gradlew.bat @flags runGameTestServer *> $log
-        if ($LASTEXITCODE -ne 0 -or
-            !(Select-String -LiteralPath $log -SimpleMatch -CaseSensitive -Quiet -Pattern $marker) -or
-            !(Select-String -LiteralPath $log -SimpleMatch -Quiet -Pattern 'All 1 required tests passed') -or
-            (Get-FileHash -LiteralPath $Artifact -Algorithm SHA256).Hash -ne $Digest) {
-            throw "正式包单项加载验证失败或产物发生变化。请检查 $log"
-        }
-    } finally { Pop-Location }
-    return $log
-}
-
 # A renamed copy still registers the same mod ID. Read other jars into private scratch
 # files, never load classes or issue any remote write for a noncanonical name.
 function Assert-NoRenamedMod([string[]]$Names, [string]$Directory, [string]$AliasName) {

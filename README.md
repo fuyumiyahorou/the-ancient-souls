@@ -1302,6 +1302,7 @@
 [0.55.2 材料与医疗](docs/RELEASE-0.55.2.md) · [0.55.1 安装与加载验证](docs/RELEASE-0.55.1.md) · [0.55.0 玩法更新](docs/RELEASE-0.55.0.md) · [定向测试与性能](docs/VERIFY-0.55.0.md) · [结构对照](docs/STRUCTURE-AUDIT-0.55.0.md) · [部署与回滚](docs/remote_deployment.md)
 
 - **本地构建**　安装 JDK 21，在项目根目录运行 `./gradlew build`，Windows 使用 `.\gradlew.bat build`。正式包在 `build/libs/`。
+- **许可证与发布**　此后构建的 JAR 会内置 `META-INF/LICENSE.txt` 和 `META-INF/TEMPLATE_LICENSE.txt`。已发布的 0.55.2 保留原文件，许可见其发行附件。维护者请参阅[构建与发布流程](docs/publishing.md)。
 - **验证样本**　0.55.2 的三组隔离服务端加载测试共用同一个 JAR，样本的 SHA-256 为 `968b3f2f792aaee99992cd1d02ad94c2cbb5d6170ea3a3b58cb46209725b06ad`。
 - **建筑实拍**　正文节选自 88 组建筑测试画面。0.55.2 沿用 0.55.0 的建筑布局，部分战利品已经调整。
 - **核对范围**　本手册对应当前源码、中文文本和安装包。在 NeoForge 21.1.264 上运行了本次改动的定向 GameTest。图形客户端、真人跨版本联机、个人旧存档和完整通关流程本轮未验证。

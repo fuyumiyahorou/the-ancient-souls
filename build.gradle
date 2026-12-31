@@ -438,7 +438,25 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     }
 }
 
+// Keep the project's limited permission distinct from the original MDK notice.
 tasks.named('jar', Jar) {
+    def notices = ['LICENSE': 'LICENSE.txt', 'TEMPLATE_LICENSE.txt': 'TEMPLATE_LICENSE.txt']
+    notices.each { source, target ->
+        from(layout.projectDirectory.file(source)) {
+            into 'META-INF'
+            rename { target }
+            duplicatesStrategy = DuplicatesStrategy.FAIL
+        }
+    }
+    def requiredNotices = notices.keySet().collect { layout.projectDirectory.file(it) }
+    inputs.files(requiredNotices).withPropertyName('distributionNotices')
+    doFirst {
+        requiredNotices.each { notice ->
+            if (!notice.asFile.isFile() || notice.asFile.getText('UTF-8').trim().isEmpty()) {
+                throw new GradleException("Missing or empty license file: ${notice.asFile.name}")
+            }
+        }
+    }
     exclude 'data/compat_test/**'
     exclude 'data/minecraft/worldgen/world_preset/flat.json'
     exclude 'dev/theancientsouls/abyss/gate/CityFixture.class', 'dev/theancientsouls/**/*Tests*.class', 'dev/theancientsouls/ClientSmoke*.class', 'dev/theancientsouls/workshop/WorkshopFixture.class'

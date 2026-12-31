@@ -6,3 +6,5 @@ src/generated/**/*.json text eol=lf
 
 gradlew text eol=lf
 gradlew.bat text eol=crlf
+LICENSE text eol=lf
+TEMPLATE_LICENSE.txt text eol=lf

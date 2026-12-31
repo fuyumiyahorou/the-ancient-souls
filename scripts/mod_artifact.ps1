@@ -287,3 +287,28 @@ gradle.beforeProject { p ->
     Assert-ModReleaseIdentity $current $expected
     return $expected
 }
+
+function Test-DeploymentLoad($Project, [string]$Artifact, [string]$Digest, [switch]$Offline) {
+    $init = Join-Path $PSScriptRoot 'deployment_probe/verify_load.gradle'
+    if (!(Test-Path -LiteralPath $init -PathType Leaf)) { throw '缺少部署加载测试。' }
+    if ($Artifact -cne $Project.ArtifactPath -or (Get-FileHash -LiteralPath $Artifact -Algorithm SHA256).Hash -ne $Digest) {
+        throw '待验证的正式包路径或 SHA-256 不符。'
+    }
+    $flags = @('--console=plain','--no-configuration-cache','-I',$init,"-Pprobe_neo_version=$($Project.NeoForgeVersion)")
+    if ($Offline) { $flags += '--offline' }
+    $marker = "TAS_DEPLOY_PROBE_OK neo=$($Project.NeoForgeVersion) mod=$($Project.Version) jar="
+    $logDir = [IO.Directory]::CreateDirectory((Join-Path $Project.ProjectRoot 'build/deployment/probes'))
+    $log = Join-Path $logDir.FullName ('load_' + [guid]::NewGuid().ToString('N') + '.log')
+    Push-Location -LiteralPath $Project.ProjectRoot
+    try {
+        $wrapper = if ($IsWindows) { '.\gradlew.bat' } else { './gradlew' }
+        & $wrapper @flags runGameTestServer *> $log
+        if ($LASTEXITCODE -ne 0 -or
+            !(Select-String -LiteralPath $log -SimpleMatch -CaseSensitive -Quiet -Pattern $marker) -or
+            !(Select-String -LiteralPath $log -SimpleMatch -Quiet -Pattern 'All 1 required tests passed') -or
+            (Get-FileHash -LiteralPath $Artifact -Algorithm SHA256).Hash -ne $Digest) {
+            throw "正式包单项加载验证失败或产物发生变化。请检查 $log"
+        }
+    } finally { Pop-Location }
+    return $log
+}
