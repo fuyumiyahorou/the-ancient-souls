@@ -4,6 +4,10 @@
 
 **Minecraft Java 1.21.1　/　NeoForge　/　Java 21　/　开发预览版 0.55.2**
 
+**[使用许可](LICENSE) · 保留所有权利（All Rights Reserved）**　玩家可免费游玩，免费非商业服务器可安装。整合包作者请看[收录与署名](#permissions)。
+
+《远古之魂》为独立制作的模组，未经 Mojang 或 Microsoft 批准，与二者无关联。
+
 [下载 0.55.2](https://github.com/fuyumiyahorou/the-ancient-souls/releases/tag/v0.55.2)　·　[材料与配方](docs/MATERIALS-0.55.2.md)　·　[第一天](#day-one)　·　[手册目录](#guide)　·　[实机图解](#chapter-5)　·　[版本与开发](#developer)
 
 天黑前，你要从砂砾里找石坯，装好第一把斧，再想办法喝上干净的水。几次远征后，当初用来烧水的营火也成了学习技能的地方。等你带着三界的魂印回到主世界，远古城市中央的门才会打开。
@@ -1271,6 +1275,25 @@
 [回到手册目录](#guide)
 
 </details>
+
+<a name="permissions"></a>
+
+## 使用许可与整合包收录
+
+源码公开供阅读、学习和本地构建。项目采用[有限使用许可](LICENSE)，保留未明确授予的权利。以下说明同样适用于已发布的 0.55.2。
+
+| 使用场景 | 可以怎样使用 |
+| --- | --- |
+| 玩家与服主 | 免费游玩、备份，在个人或免费开放的非商业服务器上使用。 |
+| 免费非商业整合包 | 可链接[发行页](https://github.com/fuyumiyahorou/the-ancient-souls/releases)，或随包提供项目发布的原版 JAR。保留文件名、内容和版权声明，并在说明中注明名称、版本、项目主页和许可。 |
+| 攻略、视频与直播 | 可展示实际游戏画面，注明模组名称。请勿单独提供提取的素材下载。 |
+| 兼容与附属开发 | 可调用接口，独立制作并免费发布附属模组或数据包。将本模组列为依赖，标明独立制作。 |
+
+**整合包署名示例**（请按实际版本填写）
+
+> [远古之魂 · The Ancient Souls](https://github.com/fuyumiyahorou/the-ancient-souls) 0.55.2 · 保留所有权利 · [有限使用许可](https://github.com/fuyumiyahorou/the-ancient-souls/releases/download/v0.55.2/LICENSE.txt)
+
+商业使用、单独镜像分发、发布修改版或移植版、复用原创代码或素材等，须另行取得书面授权。可在 [GitHub Issues](https://github.com/fuyumiyahorou/the-ancient-souls/issues) 说明用途和分发方式。NeoForged 提供的原始模板继续适用[模板 MIT 许可](TEMPLATE_LICENSE.txt)，其他第三方内容适用各自条款。另请遵守 [Minecraft EULA](https://www.minecraft.net/en-us/eula) 和[使用准则](https://www.minecraft.net/en-us/usage-guidelines)。
 
 <a name="developer"></a>
 
