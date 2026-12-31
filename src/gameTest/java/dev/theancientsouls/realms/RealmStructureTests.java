@@ -33,7 +33,7 @@ public final class RealmStructureTests {
     @GameTest(template="empty",batch="realm_structure")
     public static void challengeSpacing(GameTestHelper t) {
         var sets=t.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
-        int[] expected={333,414,415,419};
+        int[] expected={460,414,415,419};
         for (int kind=0;kind<=3;kind++) {
             var spread=(RandomSpreadStructurePlacement)sets.get(kind==0?ResourceLocation.fromNamespaceAndPath(MOD_ID,"ancient_delve"):id(kind)).placement();
             var candidates=new java.util.ArrayList<ChunkPos>();

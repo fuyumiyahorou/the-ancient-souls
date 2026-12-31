@@ -18,4 +18,6 @@ public record Challenge(int kind,int floor,int wing,int mask,int guards,boolean 
     public int objectives() { return wing==-2 ? 8 : 4; }
     public boolean cleared() { return kind>0 && (mask&(1<<(tower()?floor-1:wing)))!=0; }
     public boolean open() { return !locked; }
+    /** The first two maze wings are playable while the boss and red wing sleep. */
+    public boolean blocked() { return locked && (kind!=2 || wing>=2); }
 }

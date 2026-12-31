@@ -1,5 +1,6 @@
 package dev.theancientsouls.landmarks;
 
+import dev.theancientsouls.waypoints.Waypoints;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
@@ -36,11 +37,8 @@ public final class WayfarerRuin extends Feature<NoneFeatureConfiguration> {
         FEATURES.register(bus);
     }
 
-    /** The one-chunk borders keep even neighbouring regions' closest candidates three chunks apart. */
     public static boolean candidate(long seed, int cx, int cz) {
-        long region = Math.floorDiv(cx, 6) * 341873128712L + Math.floorDiv(cz, 6) * 132897987541L;
-        long bits = RandomSupport.mixStafford13(seed + region + 0x5741594641524552L);
-        return Math.floorMod(cx, 6) == 1 + (bits & 3) && Math.floorMod(cz, 6) == 1 + (bits >>> 2 & 3);
+        return RoadsideSites.courtyard(seed,cx,cz);
     }
 
     public static boolean isCache(BlockEntity be) { return WayfarerCache.isCache(be); }
@@ -53,7 +51,7 @@ public final class WayfarerRuin extends Feature<NoneFeatureConfiguration> {
         if (chunk.x != context.origin().getX() >> 4 || chunk.z != context.origin().getZ() >> 4
                 || !candidate(world.getSeed(), chunk.x, chunk.z)) return false;
         var access = world.getChunk(chunk.x, chunk.z);
-        if (!access.getPersistedStatus().isBefore(ChunkStatus.FEATURES) || access.hasAnyStructureReferences()
+        if (access.isUpgrading() || !access.getPersistedStatus().isBefore(ChunkStatus.FEATURES) || access.hasAnyStructureReferences()
                 || access.getAllStarts().values().stream().anyMatch(start -> start.isValid())) return false;
 
         // Sample the live surface once per column. A tree, pile, ore or roof excludes just the
@@ -80,9 +78,10 @@ public final class WayfarerRuin extends Feature<NoneFeatureConfiguration> {
                 ? Climate.COLD : temperature >= .9F ? Climate.HOT : Climate.TEMPERATE;
             if (tryPlace(world, origin, climate)) return true;
         }
-        // Only after every full courtyard failed. Reuse this candidate and its sampled surface.
-        return !access.isUpgrading() && access.getBlockEntitiesPos().isEmpty()
-                && WayfarerStop.place(world, chunk, heights);
+        // This feature owns every court, including its fallbacks, regardless of feature order.
+        if (!access.getBlockEntitiesPos().isEmpty()) return false;
+        if (Waypoints.placeAtCourt(world)) return true;
+        return RoadsideSites.stop(world.getSeed(),chunk.x,chunk.z) && WayfarerStop.place(world,chunk,heights);
     }
 
     // Choose the smallest change to the tower's natural elevation while keeping every cut/fill <= 1.

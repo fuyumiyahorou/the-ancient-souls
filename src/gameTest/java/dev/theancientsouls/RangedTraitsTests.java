@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import dev.theancientsouls.core.PlayerState;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.Fittings;
+import dev.theancientsouls.equipment.Honing;
 import dev.theancientsouls.traits.MaterialTraits;
 import dev.theancientsouls.traits.RangedTraits;
 import java.util.ArrayList;
@@ -26,9 +27,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -55,6 +59,45 @@ public class RangedTraitsTests {
         arrow.setPos(start(test).getCenter());
         arrow.setDeltaMovement(0, 0, 3);
         return arrow;
+    }
+
+    @GameTest(template = "site", batch = "ranged_traits")
+    public static void upgradedArrowVariants(GameTestHelper test) {
+        var level = test.getLevel();
+        var shooter = EntityType.PILLAGER.create(level);
+        shooter.setPos(start(test).getBottomCenter());
+        for (var id : List.of("bow", "crossbow", "ember_steel_bow", "dark_gold_crossbow")) {
+            var core = Honing.preview(Fittings.core(id), Honing.Improvement.REINFORCE).result();
+            var gear = assemble(core);
+            double expected = id.startsWith("dark_gold") ? 3.0 : 2.1;
+            for (var ammo : List.of(new ItemStack(Items.ARROW), new ItemStack(Items.SPECTRAL_ARROW),
+                    PotionContents.createItemStack(Items.TIPPED_ARROW, Potions.POISON))) {
+                shooter.setItemSlot(EquipmentSlot.MAINHAND, gear);
+                AbstractArrow arrow;
+                if (gear.getItem() instanceof CrossbowItem crossbow) {
+                    gear.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(ammo.copy()));
+                    crossbow.performShooting(level, shooter, InteractionHand.MAIN_HAND, gear, 3, 0, null);
+                    arrow = shot(test, shooter);
+                } else {
+                    arrow = ((ArrowItem)ammo.getItem()).createArrow(level, ammo, shooter, gear);
+                    test.assertTrue(level.addFreshEntity(arrow), "missing arrow " + ammo);
+                }
+                shooter.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                RangedTraits.launched(new EntityJoinLevelEvent(arrow, level, false));
+                test.assertTrue(Math.abs(arrow.getBaseDamage() - expected) < 1e-6
+                        && ItemStack.matches(arrow.getPickupItemStackOrigin(), ammo)
+                        && arrow.isOnFire() == id.startsWith("ember_steel"), "arrow type or double damage " + id + ammo);
+                var copy = arrow.getType().create(level);
+                copy.load(arrow.saveWithoutId(new CompoundTag()));
+                arrow.discard();
+                var loaded = (AbstractArrow)copy;
+                loaded.setOwner(shooter);
+                RangedTraits.launched(new EntityJoinLevelEvent(loaded, level, true));
+                RangedTraits.launched(new EntityJoinLevelEvent(loaded, level, false));
+                test.assertTrue(Math.abs(loaded.getBaseDamage() - expected) < 1e-6, "reload reapplied " + id);
+            }
+        }
+        test.succeed();
     }
 
     @GameTest(template = "site", batch = "ranged_traits")

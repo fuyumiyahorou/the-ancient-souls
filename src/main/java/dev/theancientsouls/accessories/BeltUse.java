@@ -51,13 +51,39 @@ public final class BeltUse {
         static final Type<Swap> ID=new Type<>(ResourceLocation.fromNamespaceAndPath(MOD_ID,"belt_swap"));
         @Override public Type<Swap> type() { return ID; }
     }
+    // The first eight values retain the original release-to-swap action.
+    static final int STORE=8;
     static Snapshot view;
     private static final AtomicInteger NEXT=new AtomicInteger();
-    private record Quote(int id,long time,ResourceKey<Level> dimension,CompoundTag rack,int slot,ItemStack held) {}
+    private record Quote(int id,long time,ResourceKey<Level> dimension,CompoundTag rack,Object revision,
+                         int slot,ItemStack held) {}
     private record Loan(int index,int parked,ItemStack previous,CompoundTag rack,ItemStack borrowed) {}
     private static final Map<ServerPlayer,Quote> QUOTES=new WeakHashMap<>();
     private static final Map<ServerPlayer,Loan> USING=new WeakHashMap<>();
     private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
+
+    // A belt action parks the owner's previous offhand in the borrowed slot.
+    // Ammo elsewhere may be spent without invalidating this exact loan.
+    static int reserved(ServerPlayer p) {
+        var loan=USING.get(p);
+        return loan==null ? -1 : loan.index;
+    }
+
+    static Object projectileRevision(ServerPlayer p) {
+        var loan=USING.get(p);
+        return loan==null ? rackRevision(p) : loan;
+    }
+
+    static boolean currentLoan(ServerPlayer p,CompoundTag rack) {
+        var loan=USING.get(p);
+        return loan==null || loan.rack.equals(rack);
+    }
+
+    static void spentProjectile(ServerPlayer p,CompoundTag before,CompoundTag after) {
+        var loan=USING.get(p);
+        if (loan!=null && loan.rack.equals(before))
+            USING.put(p,new Loan(loan.index,loan.parked,loan.previous,after,loan.borrowed));
+    }
 
     static void network(RegisterPayloadHandlersEvent event) {
         var channel=event.registrar("1");
@@ -73,8 +99,8 @@ public final class BeltUse {
         });
         channel.playToServer(Swap.ID,StreamCodec.composite(VAR_INT,Swap::ticket,VAR_INT,Swap::index,
                 Swap::new),(msg,ctx)->{
-            if (StateSync.current(ctx) && ctx.player() instanceof ServerPlayer p && p.connection==ctx.listener()
-                    && !swap(p,msg.ticket,msg.index)) p.displayClientMessage(text("swap_failed"),true);
+            if (StateSync.current(ctx) && ctx.player() instanceof ServerPlayer p && p.connection==ctx.listener())
+                transfer(p,msg.ticket,msg.index);
         });
         channel.playToServer(Choose.ID,StreamCodec.composite(VAR_INT,Choose::ticket,VAR_INT,Choose::index,
                 Choose::new),(msg,ctx)->{
@@ -107,7 +133,8 @@ public final class BeltUse {
         if (gear==null || gear.get(1).isEmpty() || !valid(gear.get(1),1))
             return new Snapshot(window,0,ItemStack.EMPTY);
         int id=NEXT.updateAndGet(n->n==Integer.MAX_VALUE ? 1 : n+1);
-        QUOTES.put(p,new Quote(id,now,p.level().dimension(),rack,p.getInventory().selected,p.getMainHandItem().copy()));
+        QUOTES.put(p,new Quote(id,now,p.level().dimension(),rack,rackRevision(p),
+                p.getInventory().selected,p.getMainHandItem().copy()));
         return new Snapshot(window,id,gear.get(1));
     }
 
@@ -115,31 +142,58 @@ public final class BeltUse {
         var pending=QUOTES.get(p);
         if (pending==null || pending.id!=ticket) return null;
         QUOTES.remove(p);
-        if (!ready(p) || pending.dimension!=p.level().dimension() || p.serverLevel().getGameTime()-pending.time>400
-                || !unchanged(p,pending.rack)) return null;
+        long age=p.serverLevel().getGameTime()-pending.time;
+        if (!ready(p) || pending.dimension!=p.level().dimension() || age<0 || age>400
+                || pending.revision!=rackRevision(p) || !unchanged(p,pending.rack)) return null;
         if (swap && (pending.slot!=p.getInventory().selected || !ItemStack.matches(pending.held,p.getMainHandItem())))
             return null;
         return pending;
     }
 
-    // Release exchanges complete stacks, with no use action, spare slot or offhand loan.
-    static boolean swap(ServerPlayer p,int ticket,int index) {
+    static String depositError(ItemStack held,ItemStack target,Level level) {
+        if (held.isEmpty()) return "wheel_empty_hand";
+        if (!accepts(held) || !held.isItemEnabled(level.enabledFeatures())) return "wheel_blocked";
+        if (!target.isEmpty() && !ItemStack.isSameItemSameComponents(held,target)) return "wheel_other";
+        return target.getCount()>=held.getMaxStackSize() ? "wheel_full" : null;
+    }
+
+    private static boolean reject(ServerPlayer p,String reason) {
+        p.displayClientMessage(text(reason),true);
+        return false;
+    }
+
+    // Release swaps complete stacks. Only an explicit deposit may top up a stack.
+    static boolean transfer(ServerPlayer p,int ticket,int command) {
+        boolean deposit=command>=STORE;
+        int index=deposit ? command-STORE : command;
         var pending=claim(p,ticket,true);
-        if (pending==null) return false;
+        if (pending==null) return reject(p,"swap_failed");
         var gear=workingCopy(p,pending.rack);
-        if (gear==null || index<0 || index>=capacity(gear.get(1))) return false;
+        if (gear==null || index<0 || index>=capacity(gear.get(1))) return reject(p,"swap_failed");
         var belt=gear.get(1);
         var entries=NonNullList.withSize(capacity(belt),ItemStack.EMPTY);
         contents(belt).copyInto(entries);
         var target=entries.get(index);
         var held=p.getMainHandItem();
-        if (!accepts(target) || !target.isItemEnabled(p.level().enabledFeatures())
-                || !held.isEmpty() && !accepts(held)) return false;
-        entries.set(index,held.copy());
+        ItemStack hand;
+        int moved=0;
+        if (deposit) {
+            String reason=depositError(held,target,p.level());
+            if (reason!=null) return reject(p,reason);
+            moved=Math.min(held.getCount(),held.getMaxStackSize()-target.getCount());
+            entries.set(index,held.copyWithCount(target.getCount()+moved));
+            hand=held.copyWithCount(held.getCount()-moved);
+        } else {
+            if (!accepts(target) || !target.isItemEnabled(p.level().enabledFeatures())
+                    || !held.isEmpty() && !accepts(held)) return reject(p,"swap_failed");
+            entries.set(index,held.copy());
+            hand=target;
+        }
         AccessoriesMenu.store(belt,entries);
-        if (commitRack(p,pending.rack,gear)==null) return false;
-        p.setItemInHand(InteractionHand.MAIN_HAND,target);
+        if (commitRack(p,pending.rack,gear)==null) return reject(p,"swap_failed");
+        p.setItemInHand(InteractionHand.MAIN_HAND,hand);
         sync(p);
+        if (deposit) p.displayClientMessage(text("wheel_put",moved,index+1),true);
         return true;
     }
 
@@ -193,7 +247,7 @@ public final class BeltUse {
             if (!p.isUsingItem() || p.getUsedItemHand()!=InteractionHand.OFF_HAND) {
                 // Immediate use can exchange a bucket for a full one, without a Finish event.
                 var loan=USING.get(p);
-                if (loan!=null) USING.put(p,new Loan(index,parked,loan.previous,swapped,p.getOffhandItem()));
+                if (loan!=null) USING.put(p,new Loan(index,parked,loan.previous,loan.rack,p.getOffhandItem()));
                 restore(p);
             }
             else sync(p);

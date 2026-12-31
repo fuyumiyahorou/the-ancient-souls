@@ -86,7 +86,7 @@ public final class ChallengeHud {
                             String detail=last.guards()>0 ? Integer.toString(last.guards()) :
                                     Integer.bitCount(last.mask())+"/"+last.objectives();
                             label(g,Minecraft.getInstance().font,detail,pos.x()+17,pos.y()+4,pos.w()-18,
-                                    last.cleared()?GREEN:last.locked()?RED:AQUA);
+                                    last.cleared()?GREEN:last.blocked()?RED:AQUA);
                         }
                         return;
                     }
@@ -109,7 +109,7 @@ public final class ChallengeHud {
         String title=c.kind()<=2?tr("site"+c.kind(),c.floor())
                 :Component.translatable("realm."+MOD_ID+".guide.title"+(c.kind()-2)).getString();
         label(g,font,title,x+17,y+4,65,GOLD);
-        boolean blocked=c.locked();
+        boolean blocked=c.blocked();
         String state=blocked?tr("locked"):c.cleared()?tr("cleared")
                 :c.guards()>0?tr("guards",c.guards()):tr("waiting");
         centered(g,font,state,x+103,y+4,38,c.cleared()?GREEN:blocked?RED:AQUA);

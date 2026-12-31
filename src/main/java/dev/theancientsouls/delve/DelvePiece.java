@@ -28,13 +28,19 @@ public final class DelvePiece extends StructurePiece {
     private final BlockPos entrance;
     private final int rewardStage;
     private final boolean carved;
+    @Nullable private final DelveApproach approach;
 
     DelvePiece(DelveSite site, BlockPos entrance) {
         this(site,entrance,site.stage());
     }
 
     DelvePiece(DelveSite site, BlockPos entrance,int rewardStage) {
-        super(DelveStructure.PIECE.get(), 0, bounds(site, entrance));
+        this(site,entrance,rewardStage,null);
+    }
+
+    DelvePiece(DelveSite site,BlockPos entrance,int rewardStage,@Nullable DelveApproach approach) {
+        super(DelveStructure.PIECE.get(), 0, bounds(site,entrance,approach));
+        this.approach=approach;
         this.rewardStage=rewardStage;
         this.carved=true;
         this.site = site;
@@ -48,23 +54,30 @@ public final class DelvePiece extends StructurePiece {
         carved=tag.getBoolean("Carved");
         if (site == null) throw new IllegalArgumentException("Missing or invalid ancient_delve site");
         entrance = site.center().offset(-24, 0, -24).atY(tag.getInt("EntryY"));
-        if (!bounds(site, entrance).equals(boundingBox)) throw new IllegalArgumentException("Invalid ancient_delve bounds");
+        approach=tag.getInt("LayoutVersion")==2 ? new DelveApproach(
+                entrance.getY()-site.center().getY(),tag.getInt("Crown")) : null;
+        if (!bounds(site,entrance,approach).equals(boundingBox)) throw new IllegalArgumentException("Invalid ancient_delve bounds");
     }
 
     public DelveSite site() { return site; }
     static int initialStage(CompoundTag tag) {
         int stage=tag.getInt("RewardStage");
-        return tag.getInt("LayoutVersion")==1 && stage>=1 && stage<=5 ? stage : 0;
+        int version=tag.getInt("LayoutVersion");
+        return (version==1 || version==2) && stage>=1 && stage<=5 ? stage : 0;
+    }
+    static boolean beginner(@Nullable CompoundTag tag) {
+        return tag!=null && tag.getInt("LayoutVersion")==2 && tag.getInt("RewardStage")==0;
     }
     public BlockPos entrance() { return entrance; }
 
-    private static BoundingBox bounds(DelveSite site, BlockPos entry) {
+    private static BoundingBox bounds(DelveSite site,BlockPos entry,@Nullable DelveApproach approach) {
         var center = site.center();
         if (entry.getX() != center.getX() - 24 || entry.getZ() != center.getZ() - 24
-                || entry.getY() < center.getY() + 8 || entry.getY() > center.getY() + 128)
+                || entry.getY() < center.getY() + 8 || entry.getY() > center.getY() + 128
+                || approach!=null && entry.getY()-center.getY()!=approach.depth())
             throw new IllegalArgumentException("Invalid ancient_delve entrance " + entry);
         return new BoundingBox(center.getX() - 32, site.floor(site.stage()).getY() - 1, center.getZ() - 32,
-                center.getX() + 32, entry.getY() + 5, center.getZ() + 32);
+                center.getX() + 32, entry.getY() + (approach==null?5:10), center.getZ() + 32);
     }
 
     @Nullable static DelveSite readSite(CompoundTag tag) {
@@ -80,7 +93,11 @@ public final class DelvePiece extends StructurePiece {
 
     void writeSite(CompoundTag tag) {
         if (carved) tag.putBoolean("Carved",true);
-        if (rewardStage>0) {
+        if (approach!=null) {
+            tag.putInt("LayoutVersion",2);
+            tag.putInt("RewardStage",rewardStage);
+            tag.putInt("Crown",approach.crown());
+        } else if (rewardStage>0) {
             tag.putInt("LayoutVersion",1);
             tag.putInt("RewardStage",rewardStage);
         }
@@ -111,6 +128,7 @@ public final class DelvePiece extends StructurePiece {
         if (chunk.isUpgrading() || !chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES)
                 || chunk.getExistingDataOrNull(DelveStructure.SITE.get()) != null) return;
         DelveLayout.build(level, clip, site,rewardStage,carved);
+        if (approach!=null) approach.lantern(level,clip,site);
         if (clip.isInside(entrance)) shaft(level, clip);
         var tag = new CompoundTag();
         writeSite(tag);
@@ -131,6 +149,10 @@ public final class DelvePiece extends StructurePiece {
                 put(level, clip, at.east(), DEEPSLATE_BRICKS.defaultBlockState());
             }
             put(level, clip, at, ladder);
+        }
+        if (approach!=null) {
+            approach.gate(level,clip,entrance,site.seed());
+            return;
         }
         if (carved) {
             DelveGate.raise(level,clip,entrance,site.seed());

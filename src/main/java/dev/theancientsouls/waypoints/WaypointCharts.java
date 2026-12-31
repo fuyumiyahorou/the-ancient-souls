@@ -55,7 +55,7 @@ public final class WaypointCharts {
                 ? new Target(kind,pos) : null;
     }
 
-    // Replaying the cheap candidate predicate bounds this search to at most 9x9 loaded chunk lookups.
+    // Search both legacy and current grids, visiting only already loaded chunks.
     static Target nearest(ServerLevel level,BlockPos origin) {
         var c=new ChunkPos(origin);
         Target best=null;

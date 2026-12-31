@@ -1,5 +1,6 @@
 package dev.theancientsouls.waypoints;
 
+import dev.theancientsouls.landmarks.RoadsideSites;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.RandomSupport;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -56,7 +58,7 @@ public final class WaypointTests {
             }
         }
         t.assertTrue(seen.equals(EnumSet.allOf(Kind.class)),"incomplete site pool "+seen);
-        for (var dim:List.of(Level.OVERWORLD,Level.NETHER,Level.END)) {
+        for (var dim:List.of(Level.NETHER,Level.END)) {
             int n=0;
             for (int x=-50;x<=50;x++) for (int z=70;z<95;z++) {
                 if (!candidate(77113,dim,x,z)) continue;
@@ -65,6 +67,43 @@ public final class WaypointTests {
                     t.assertTrue(dx==0 && dz==0 || !candidate(77113,dim,x+dx,z+dz),"adjacent sites");
             }
             t.assertTrue(n>100 && n<330,"candidate density "+dim+" "+n);
+        }
+        t.succeed();
+    }
+
+    @GameTest(template="empty",batch="waypoints")
+    public static void sharedOverworldSpacingAndLegacyCharts(GameTestHelper t) {
+        for (long seed:new long[]{77113L,1L,-183762L}) {
+            int old=0,sites=0,stops=0,small=0;
+            for (int x=-48;x<48;x++) for (int z=-48;z<48;z++) {
+                // Replay the two independent pre-0.56 grids, including their negative coordinates.
+                long bits=RandomSupport.mixStafford13(seed + Math.floorDiv(x,6)*341873128712L
+                        + Math.floorDiv(z,6)*132897987541L + 0x5741594641524552L);
+                boolean court=Math.floorMod(x,6)==1+(bits&3) && Math.floorMod(z,6)==1+(bits>>>2&3);
+                long previous=RandomSupport.mixStafford13(seed ^ ChunkPos.asLong(Math.floorDiv(x,3),Math.floorDiv(z,3))
+                        ^ 0x4b5335859ff525adL);
+                boolean legacy=Math.floorMod(x,3)==(previous&1) && Math.floorMod(z,3)==(previous>>>16&1);
+                if (court || legacy) old++;
+                boolean site=RoadsideSites.waypoint(seed,x,z);
+                if (legacy || site) t.assertTrue(candidate(seed,Level.OVERWORLD,x,z),"chart omitted a site");
+                boolean stop=RoadsideSites.stop(seed,x,z),compact=RoadsideSites.compact(seed,x,z);
+                t.assertTrue(!stop || !compact && RoadsideSites.courtyard(seed,x,z),"conflicting fallbacks");
+                if (!site) {
+                    t.assertTrue(!stop && !compact && !RoadsideSites.courtyard(seed,x,z),"orphan site");
+                    continue;
+                }
+                sites++;
+                if (stop) stops++;
+                if (compact) small++;
+                for (int dx=-3;dx<=3;dx++) for (int dz=-3;dz<=3;dz++) {
+                    if (dx==0 && dz==0 || !RoadsideSites.waypoint(seed,x+dx,z+dz)) continue;
+                    // Even with both supply positions shifted to opposite extremes of [1,13].
+                    int u=Math.max(0,16*Math.abs(dx)-12),v=Math.max(0,16*Math.abs(dz)-12);
+                    t.assertTrue(u*u+v*v>=50*50,"roadside spacing "+x+","+z);
+                }
+            }
+            t.assertTrue(sites*10>=old*2 && sites*10<=old*3,"density "+sites+"/"+old);
+            t.assertTrue(stops>50 && stops<115 && small>25 && small<90,"fallback counts "+stops+"/"+small);
         }
         t.succeed();
     }
@@ -170,6 +209,17 @@ public final class WaypointTests {
             level.setBlock(ore,Blocks.AIR.defaultBlockState(),FLAGS);
             t.assertTrue(build(level,base,Kind.LOOM,true) && level.getBlockState(ore).is(Blocks.COBBLESTONE),
                     "dry slope support");
+            var supply=base.offset(Layouts.compact(Kind.LOOM).cache);
+            t.assertTrue(level.getBlockState(supply).is(Blocks.LIGHT_BLUE_WOOL)
+                    && level.getBlockEntity(supply)==null,"expected wool instead of a compact cache");
+            level.setBlock(supply,Blocks.BARREL.defaultBlockState(),FLAGS);
+            var old=(BarrelBlockEntity)level.getBlockEntity(supply);
+            old.setLootTable(Kind.LOOM.loot,123L);
+            old.getPersistentData().putString(MARK,Kind.LOOM.id);
+            old.getPersistentData().putLong(ANCHOR,supply.asLong());
+            old.getPersistentData().putBoolean(COMPACT,true);
+            var target=WaypointCharts.unopened(old);
+            t.assertTrue(target!=null && target.kind()==Kind.LOOM && target.pos().equals(supply),"legacy loom cache");
             for (var p:plot) level.setBlock(p,Blocks.AIR.defaultBlockState(),FLAGS);
             for (int x=-3;x<=3;x++) for (int z=-3;z<=3;z++)
                 level.setBlock(base.offset(x,-1,z),Blocks.WATER.defaultBlockState(),FLAGS);

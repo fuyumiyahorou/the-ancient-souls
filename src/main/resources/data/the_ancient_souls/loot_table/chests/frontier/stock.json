@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:loot_table", "value": "the_ancient_souls:chests/frontier/cache"}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "the_ancient_souls:steel_ingot"},
+      {"type": "minecraft:item", "name": "minecraft:gold_ingot", "functions": [{"function": "minecraft:set_count", "count": 2}]}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:lapis_lazuli", "functions": [{"function": "minecraft:set_count", "count": 3}]}
+    ]}
+  ]
+}

@@ -80,14 +80,14 @@ public final class DelveStructure extends Structure {
     }
 
     static boolean fresh(int stage, ChunkStatus status, boolean upgrading) {
-        return stage >= 1 && stage <= 5 && !upgrading && status.isBefore(ChunkStatus.STRUCTURE_STARTS);
+        return stage >= 0 && stage <= 5 && !upgrading && status.isBefore(ChunkStatus.STRUCTURE_STARTS);
     }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         var level = LEVELS.get(context.randomState());
         if (level == null) return Optional.empty();
         int stage = WorldPressure.generationStage(level);
-        if (stage < 1 || stage > 5) return Optional.empty();
+        if (stage < 0 || stage > 5) return Optional.empty();
         if (context.heightAccessor() instanceof ChunkAccess chunk &&
                 (!chunk.getPos().equals(context.chunkPos()) || !fresh(stage, chunk.getPersistedStatus(), chunk.isUpgrading())
                         || chunk.hasAnyStructureReferences()
@@ -98,29 +98,24 @@ public final class DelveStructure extends Structure {
         if (!level.getWorldBorder().isWithinBounds(new BlockPos(x - 8, 0, z - 8))
                 || !level.getWorldBorder().isWithinBounds(new BlockPos(x + 56, 0, z + 56))) return Optional.empty();
         int surface = ground(context, x, z);
-        if (surface < context.chunkGenerator().getSeaLevel() + 2 || surface > 128
-                || surface + 6 >= context.heightAccessor().getMaxBuildHeight()) return Optional.empty();
+        int sea=context.chunkGenerator().getSeaLevel();
+        if (surface < sea || surface > 160 || surface+14 >= context.heightAccessor().getMaxBuildHeight())
+            return Optional.empty();
         var biome = context.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(surface),
                 QuartPos.fromBlock(z), context.randomState().sampler());
         if (!context.validBiome().test(biome) || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER))
             return Optional.empty();
-        // Reject a shoreline or cliff at the walk-in stair. Use only noise columns, never load a neighbor.
-        for (int dx : new int[]{-3, 3}) for (int dz : new int[]{-3, 3})
-            if (Math.abs(ground(context, x + dx, z + dz) - surface) > 2) return Optional.empty();
-        if (Math.abs(ground(context, x, z - 4) - surface) > 1) return Optional.empty();
-        if (Math.abs(ground(context, x, z - 6) - surface) > 1) return Optional.empty();
-        for (int dx:new int[]{-5,5}) for (int dz:new int[]{-4,4})
-            if (Math.abs(ground(context,x+dx,z+dz)-surface)>3) return Optional.empty();
-        int top = Math.min(40, surface - 22);
-        if (top - 17 <= context.heightAccessor().getMinBuildHeight()) return Optional.empty();
-        for (int dx : new int[]{-8, 24, 56}) for (int dz : new int[]{-8, 24, 56})
-            if (ground(context, x + dx, z + dz) < top + 10) return Optional.empty();
-        if (conflicts(level, context.chunkPos())) return Optional.empty();
+        if (conflicts(level, context.chunkPos()) || surfaceConflict(level,context.chunkPos())) return Optional.empty();
+        var approach=DelveApproach.survey(surface,sea,(dx,dz)->ground(context,x+dx,z+dz));
+        if (approach==null) return Optional.empty();
+        int top=surface+1-approach.depth();
+        int floors=Math.clamp(stage,1,3);
+        if (top-8*(floors-1)-1<=context.heightAccessor().getMinBuildHeight()) return Optional.empty();
 
         long seed = RandomSupport.mixStafford13(context.seed() ^ context.chunkPos().toLong() ^ 0x44454c56454c4142L);
-        var site = new DelveSite(new BlockPos(x + 24, top, z + 24), Math.min(stage,3), seed);
+        var site = new DelveSite(new BlockPos(x + 24, top, z + 24), floors, seed);
         var entry = new BlockPos(x, surface + 1, z);
-        return Optional.of(new GenerationStub(entry, pieces -> pieces.addPiece(new DelvePiece(site, entry,stage))));
+        return Optional.of(new GenerationStub(entry, pieces -> pieces.addPiece(new DelvePiece(site,entry,stage,approach))));
     }
 
     // Neighbor starts are not guaranteed to exist at STRUCTURE_STARTS. Check placement
@@ -138,11 +133,36 @@ public final class DelveStructure extends Structure {
         return false;
     }
 
+    // RealmStructure shares the underground check above. These clearances only apply to a land entrance.
+    public static boolean surfaceConflict(ServerLevel level,ChunkPos start) {
+        var state=level.getChunkSource().getGeneratorState();
+        for (var set:state.possibleStructureSets()) {
+            int radius;
+            if (set.is(BuiltinStructureSets.VILLAGES)) radius=5;
+            else if (set.is(BuiltinStructureSets.WOODLAND_MANSIONS)) radius=6;
+            else if (set.is(BuiltinStructureSets.PILLAGER_OUTPOSTS)
+                    || set.is(BuiltinStructureSets.RUINED_PORTALS)) radius=3;
+            else if (set.is(BuiltinStructureSets.DESERT_PYRAMIDS) || set.is(BuiltinStructureSets.JUNGLE_TEMPLES)
+                    || set.is(BuiltinStructureSets.IGLOOS) || set.is(BuiltinStructureSets.SWAMP_HUTS)) radius=2;
+            else {
+                var key=set.unwrapKey().orElse(null);
+                if (key==null || !key.location().getNamespace().equals(MOD_ID)) continue;
+                radius=switch (key.location().getPath()) {
+                    case "illager_city" -> 6;
+                    case "illager_camp" -> 4;
+                    case "illager_post" -> 3;
+                    default -> 0;
+                };
+            }
+            if (radius>0 && state.hasStructureChunkInRange(set,start.x+2,start.z+2,radius)) return true;
+        }
+        return false;
+    }
+
     private static int ground(GenerationContext context, int x, int z) {
         var generator = context.chunkGenerator();
-        int floor = generator.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
+        return generator.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
                 context.heightAccessor(), context.randomState());
-        return floor < generator.getSeaLevel() ? -2048 : floor;
     }
 
     /** A participating chunk retains its own lookup. No need to load the distant start chunk. */
@@ -160,8 +180,9 @@ public final class DelveStructure extends Structure {
         if (Math.abs(dx) > 32 || Math.abs(dz) > 32 || pos.getY() < center.getY() - 1 - 8 * (site.stage() - 1))
             return null;
         if (pos.getY() <= center.getY() + 5) return site;
-        int radius=record.getBoolean("Carved")?6:3;
+        boolean stepped=record.getInt("LayoutVersion")==2;
+        int radius=stepped?7:record.getBoolean("Carved")?6:3;
         return Math.abs(dx + 24) <= radius && Math.abs(dz + 24) <= radius
-                && pos.getY() <= record.getInt("EntryY") + 5 ? site : null;
+                && pos.getY() <= record.getInt("EntryY") + (stepped?10:5) ? site : null;
     }
 }

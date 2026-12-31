@@ -54,6 +54,8 @@
     "DrownedGearMixin",
     "DrownedGoalMixin",
     "RangedMixin",
+    "StoredAmmoPlayerMixin",
+    "StoredAmmoDrawMixin",
     "PiglinGearMixin"
   ],
   "injectors": {

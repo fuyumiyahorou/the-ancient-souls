@@ -10,6 +10,7 @@ import dev.theancientsouls.equipment.Specialization;
 import dev.theancientsouls.equipment.PartGrades;
 import dev.theancientsouls.souls.SkillEffects;
 import dev.theancientsouls.traits.MaterialTraits;
+import dev.theancientsouls.traits.RangedTraits;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -93,8 +94,10 @@ final class AssemblyStats {
             }
             if (work.getItem() instanceof ShieldItem)
                 values.add(value("modify_block",blockCost(p,work,a),blockCost(p,result,b),0,true,true));
-            if (work.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem)
+            if (work.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem) {
+                values.add(value("shot_damage",shotDamage(work,a),shotDamage(result,b),0,true,false));
                 values.add(value("shot_speed",shotSpeed(work,a),shotSpeed(result,b),0,true,false));
+            }
             var template=EquipmentTemplate.forParts(Equipment.parts(result));
             if (template==EquipmentTemplate.AXE || template==EquipmentTemplate.DOUBLE_AXE || template==EquipmentTemplate.PICKAXE) {
                 var block=template==EquipmentTemplate.PICKAXE ? Blocks.STONE : Blocks.OAK_LOG;
@@ -140,6 +143,10 @@ final class AssemblyStats {
                 || gear.canPerformAction(ItemAbilities.SWORD_SWEEP) || gear.canPerformAction(ItemAbilities.AXE_DIG)))
             return Double.NaN;
         return SkillEffects.heavyCost(rules,gap,gear);
+    }
+
+    private static int shotDamage(ItemStack gear, int gap) {
+        return gap > 0 ? SkillEffects.damage(gap) : RangedTraits.damagePercent(gear);
     }
 
     static double shotSpeed(ItemStack gear, int gap) {

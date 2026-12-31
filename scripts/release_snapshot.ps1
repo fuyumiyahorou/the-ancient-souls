@@ -46,7 +46,7 @@ function New-ReleaseSnapshot {
         'build.gradle','settings.gradle','gradle.properties','gradlew','gradlew.bat',
         'gradle/wrapper/gradle-wrapper.jar','gradle/wrapper/gradle-wrapper.properties',
         'gradle/jei.json','gradle/optimizers.json',"docs/RELEASE-$Version.md")
-    $optional = @("docs/MATERIALS-$Version.md",'docs/publishing.md','scripts/publish_mod.ps1',
+    $optional = @("docs/MATERIALS-$Version.md","docs/ADVENTURE-RESEARCH-$Version.md",'docs/publishing.md','scripts/publish_mod.ps1',
         'scripts/release_assets.ps1','scripts/release_snapshot.ps1','scripts/release_github.ps1','scripts/test_release.ps1')
     $paths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $dirs = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

@@ -26,15 +26,28 @@ public final class DelveWings {
     private static final String CLOCK = MOD_ID+":wing_clock";
     private static final String PHASE = MOD_ID+":wing_phase";
     private static final String CAST = MOD_ID+":wing_cast";
+    private static final String NOVICE = MOD_ID+":delve_novice";
     private static final String TEXT = "wings."+MOD_ID+".";
     static final int WINDUP = 32, RECOVERY = 16;
 
     private DelveWings() {}
 
     public static List<Mob> create(ServerLevel level, int rank, int wing) {
+        return create(level,rank,wing,false);
+    }
+
+    static List<Mob> create(ServerLevel level,int rank,int wing,boolean training) {
         if (rank < 1 || rank > 3 || wing < 0 || wing > 2) return List.of();
+        if (training && (rank!=1 || wing>1)) return List.of();
         var leader = guard(level,rank,wing,true);
         if (leader == null) return List.of();
+        if (training) {
+            leader.getPersistentData().putBoolean(NOVICE,true);
+            leader.getAttribute(Attributes.MAX_HEALTH).setBaseValue(12+2*wing);
+            leader.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2);
+            leader.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(.18);
+            leader.setHealth(leader.getMaxHealth());
+        }
         if (wing != 2) return List.of(leader);
         var escort = guard(level,rank,wing,false);
         return escort == null ? List.of() : List.of(leader,escort);
@@ -79,7 +92,7 @@ public final class DelveWings {
         var data = mob.getPersistentData();
         if (!data.getBoolean(LEADER) || !mob.isAlive() || mob.level()!=level) return;
         int time = data.getInt(CLOCK)+1;
-        int warn = approach(rank);
+        int warn = approach(rank)+(data.getBoolean(NOVICE)?24:0);
         if (time >= warn+WINDUP+RECOVERY) {
             data.remove(CLOCK);
             data.putBoolean(PHASE,!data.getBoolean(PHASE));
@@ -136,7 +149,8 @@ public final class DelveWings {
 
     private static void strike(ServerLevel level, Mob mob, ServerPlayer player, int rank, int wing) {
         level.sendParticles(ParticleTypes.CRIT,player.getX(),player.getY(.5),player.getZ(),9,.3,.4,.3,.1);
-        if (!player.hurt(level.damageSources().mobAttack(mob),2+rank) || !player.isAlive()) return;
+        boolean novice=mob.getPersistentData().getBoolean(NOVICE);
+        if (!player.hurt(level.damageSources().mobAttack(mob),novice?2:2+rank) || !player.isAlive() || novice) return;
         if (rank == 1) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30),mob);
         if (rank == 2 && !player.fireImmune() && !player.isInWaterOrRain() && !player.hasEffect(MobEffects.FIRE_RESISTANCE))
             player.igniteForSeconds(wing == 2 ? 3 : 2);

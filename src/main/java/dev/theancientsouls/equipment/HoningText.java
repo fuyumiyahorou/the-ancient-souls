@@ -23,6 +23,7 @@ public final class HoningText {
     // The same axe blade has no mining contribution in the second slot.
     private static String property(ItemStack part, boolean secondary) {
         if (Equipment.isGuard(part)) return "guard";
+        if (Specialization.of(part)==Specialization.SHOT) return "arrow";
         if (!(part.getItem() instanceof Equipment.Part head)) return "life";
         if (secondary) return "second";
         return switch (head.kind) {
@@ -89,7 +90,7 @@ public final class HoningText {
         if (choice==Improvement.KEEN || choice==Improvement.REINFORCE) {
             String id=property(part,secondary);
             if (!id.equals("life")) rows.add(text("scope_"+id));
-            rows.add(text("scaling").withStyle(ChatFormatting.GRAY));
+            if (!id.equals("arrow")) rows.add(text("scaling").withStyle(ChatFormatting.GRAY));
         }
         if (choice==Improvement.RESILIENT) rows.add(text("only_part"));
         if (choice==Improvement.SPECIALIZE && Specialization.of(part)==Specialization.ARMOR)

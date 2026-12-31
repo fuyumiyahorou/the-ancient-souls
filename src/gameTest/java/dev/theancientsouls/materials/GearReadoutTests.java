@@ -6,6 +6,8 @@ import dev.theancientsouls.combat.ShieldGuard;
 import dev.theancientsouls.core.PlayerState;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.EquipmentTemplate;
+import dev.theancientsouls.equipment.Fittings;
+import dev.theancientsouls.equipment.Honing;
 import dev.theancientsouls.equipment.PartGrades;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -66,6 +69,34 @@ public final class GearReadoutTests {
             var broken = GearReadout.describe(gear,p,false);
             test.assertTrue(find(broken,"summary").getFirst().getArgs()[2].equals(0)
                     && find(broken,"melee").isEmpty() && find(broken,"guard").isEmpty(),"broken "+type);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template="empty", batch="gear_readout")
+    public static void bowDamageMatchesWorkshop(GameTestHelper test) {
+        var p=AssemblyInputs.artisan(test,"archer");
+        for (var id : List.of("steel_bow","steel_crossbow")) {
+            var old=Fittings.core(id);
+            var next=Honing.preview(old,Honing.Improvement.REINFORCE).result();
+            var work=Equipment.assemble(old,new ItemStack(Items.STICK),new ItemStack(Items.STRING));
+            var parts=Equipment.parts(work);
+            parts.set(0,next);
+            var result=Equipment.withParts(work,parts);
+            for (int gap : new int[]{0,1}) {
+                PlayerState.setSkill(p,"agility",Equipment.level(work)-gap);
+                var rows=AssemblyStats.measures(p,work,result,old,next);
+                var shot=rows.stream().filter(row->row.key().equals("shot_damage")).findFirst().orElseThrow();
+                var lines=GearReadout.describe(result,p,false);
+                if (gap==0) {
+                    test.assertTrue(shot.before().equals("115%") && shot.after().equals("120%")
+                            && find(lines,"ranged").getFirst().getArgs()[0].equals(120),"ranged preview "+id);
+                } else {
+                    var pair=find(lines,"ranged_pair").getFirst().getArgs();
+                    test.assertTrue(shot.before().equals("90%") && shot.after().equals("90%")
+                            && pair[0].equals("90%") && pair[1].equals("120%"),"locked preview "+id);
+                }
+            }
         }
         test.succeed();
     }

@@ -2,7 +2,7 @@ package dev.theancientsouls.waypoints;
 
 import dev.theancientsouls.adventure.cache.CachePlacement;
 import dev.theancientsouls.expedition.WorldPressure;
-import dev.theancientsouls.landmarks.WayfarerRuin;
+import dev.theancientsouls.landmarks.RoadsideSites;
 import dev.theancientsouls.world.AetherCavern;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -94,14 +94,15 @@ public final class Waypoints extends Feature<NoneFeatureConfiguration> {
         return Component.translatable("waypoint."+MOD_ID+"."+key,args);
     }
 
-    // A jittered lattice leaves at least one clear chunk between candidate centres on either axis.
+    // Chart lookup includes historical sites. New overworld generation also checks shared spacing.
     static boolean candidate(long seed,ResourceKey<Level> dim,int cx,int cz) {
-        int width=dim==Level.OVERWORLD ? 3 : 4;
+        if (dim==Level.OVERWORLD)
+            return RoadsideSites.legacyWaypoint(seed,cx,cz) || RoadsideSites.courtyard(seed,cx,cz);
+        int width=4;
         long bits=RandomSupport.mixStafford13(seed ^ ChunkPos.asLong(Math.floorDiv(cx,width),Math.floorDiv(cz,width))
                 ^ 0x4b5335859ff525adL);
         if (Math.floorMod(cx,width)!=(bits&65535)%(width-1)
                 || Math.floorMod(cz,width)!=((bits>>>16)&65535)%(width-1)) return false;
-        if (dim==Level.OVERWORLD) return !WayfarerRuin.candidate(seed,cx,cz);
         if (dim==Level.END) {
             long x=cx*16L+8,z=cz*16L+8;
             return x*x+z*z>=1050L*1050L && !AetherCavern.candidate(seed,cx,cz);
@@ -144,12 +145,28 @@ public final class Waypoints extends Feature<NoneFeatureConfiguration> {
         long seed=world.getSeed();
         if (context.origin().getX()>>4!=owner.x || context.origin().getZ()>>4!=owner.z
                 || !candidate(seed,dim,owner.x,owner.z)) return false;
+        if (dim==Level.OVERWORLD && (RoadsideSites.courtyard(seed,owner.x,owner.z)
+                || !RoadsideSites.waypoint(seed,owner.x,owner.z))) return false;
+        return placeSite(world);
+    }
+
+    /** Called by WayfarerRuin only after all possible courtyard footprints have failed. */
+    public static boolean placeAtCourt(WorldGenRegion world) {
+        var owner=world.getCenter();
+        return world.getLevel().dimension()==Level.OVERWORLD
+                && RoadsideSites.courtyard(world.getSeed(),owner.x,owner.z) && placeSite(world);
+    }
+
+    private static boolean placeSite(WorldGenRegion world) {
+        var owner=world.getCenter();
+        long seed=world.getSeed();
+        var dim=world.getLevel().dimension();
         var chunk=world.getChunk(owner.x,owner.z);
         if (chunk.isUpgrading() || !chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES)
                 || chunk.hasAnyStructureReferences() || !chunk.getBlockEntitiesPos().isEmpty()
                 || chunk.getAllStarts().values().stream().anyMatch(start->start.isValid())) return false;
         int stage=WorldPressure.generationStage(world.getLevel());
-        int width=dim==Level.OVERWORLD ? 3 : 4;
+        int width=dim==Level.OVERWORLD ? 6 : 4;
         int rx=Math.floorDiv(owner.x,width),rz=Math.floorDiv(owner.z,width);
         int slot=Math.floorMod(3L*rx+5L*rz+seed,12);
         int family=Math.floorMod(2L*rx+rz+seed,5);
@@ -158,7 +175,7 @@ public final class Waypoints extends Feature<NoneFeatureConfiguration> {
         int start=Math.floorMod(RandomSupport.mixStafford13(seed^owner.toLong()),CENTRES.length);
         for (int pass=0;pass<2;pass++) {
             boolean small=pass==1;
-            if (small && dim==Level.OVERWORLD && spacing>=2 && (stage<1 || spacing!=2)) break;
+            if (small && dim==Level.OVERWORLD && !RoadsideSites.compact(seed,owner.x,owner.z)) break;
             int attempts=0;
             for (int i=0;i<CENTRES.length;i++) {
                 var offset=CENTRES[(start+i)%CENTRES.length];
@@ -290,15 +307,18 @@ public final class Waypoints extends Feature<NoneFeatureConfiguration> {
             }
         }
         var at=base.offset(plan.cache);
-        var cache=CachePlacement.create(world,at,Direction.SOUTH);
-        if (cache==null) return false;
-        cache.applyComponents(DataComponentMap.EMPTY,DataComponentPatch.builder()
-                .set(DataComponents.CUSTOM_NAME,text(kind.id)).build());
-        cache.getPersistentData().putString(MARK,kind.id);
-        cache.getPersistentData().putLong(ANCHOR,at.asLong());
-        if (small) cache.getPersistentData().putBoolean(COMPACT,true);
-        cache.setLootTable(kind.loot,CachePlacement.seed(world.getSeed() ^ at.asLong()));
-        cache.setChanged();
+        var harvest=small && dim==Level.OVERWORLD ? Layouts.harvest(kind) : null;
+        if (harvest==null) {
+            var cache=CachePlacement.create(world,at,Direction.SOUTH);
+            if (cache==null) return false;
+            cache.applyComponents(DataComponentMap.EMPTY,DataComponentPatch.builder()
+                    .set(DataComponents.CUSTOM_NAME,text(kind.id)).build());
+            cache.getPersistentData().putString(MARK,kind.id);
+            cache.getPersistentData().putLong(ANCHOR,at.asLong());
+            if (small) cache.getPersistentData().putBoolean(COMPACT,true);
+            cache.setLootTable(kind.loot,CachePlacement.seed(world.getSeed() ^ at.asLong()));
+            cache.setChanged();
+        } else if (!world.setBlock(at,harvest.defaultBlockState(),FLAGS)) return false;
         var support=dim==Level.NETHER ? BLACKSTONE : dim==Level.END ? END_STONE : COBBLESTONE;
         for (int x=-r;x<=r;x++) for (int z=-r;z<=r;z++) {
             if (!plan.blocks.containsKey(cursor.set(x,0,z))) continue;

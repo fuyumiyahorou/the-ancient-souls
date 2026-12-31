@@ -59,7 +59,7 @@ public final class MaterialTraits {
         FUR, MESH, ADAPTIVE, FROST_GRIP
     }
 
-    private static Trait trait(ItemStack part) {
+    static Trait trait(ItemStack part) {
         if (part.isEmpty() || Equipment.inactive(part)) return Trait.NONE;
         var id = BuiltInRegistries.ITEM.getKey(part.getItem());
         if (!id.getNamespace().equals(MOD_ID)) return Trait.NONE;
@@ -111,12 +111,12 @@ public final class MaterialTraits {
         };
     }
 
-    static Trait ranged(ItemStack weapon) {
+    static ItemStack rangedCore(ItemStack weapon) {
         if (weapon == null || weapon.isEmpty() || !(weapon.getItem() instanceof BowItem
-                || weapon.getItem() instanceof CrossbowItem) || Equipment.broken(weapon)) return Trait.NONE;
+                || weapon.getItem() instanceof CrossbowItem) || Equipment.broken(weapon)) return ItemStack.EMPTY;
         // Validate the assembled product against its actual core, including older saved components.
         var parts = Equipment.parts(weapon);
-        return parts.isEmpty() ? Trait.NONE : trait(parts.getFirst());
+        return parts.isEmpty() || Equipment.inactive(parts.getFirst()) ? ItemStack.EMPTY : parts.getFirst();
     }
 
     static Trait toolHead(ItemStack stack) {
@@ -179,9 +179,11 @@ public final class MaterialTraits {
             if (primary == Trait.FAST_GOLD_PICK) return 1 + FAST_GOLD_PICK_PERCENT / 100f;
         }
         if (!block.is(BlockTags.MINEABLE_WITH_AXE)) return 1;
-        int bonus = 0;
+        int bonus = 0, constant = 0;
         for (var part : EquipmentEvents.installedParts(tool).nonEmptyItems()) {
             var head = trait(part);
+            if (head == Trait.COLD_TOOL) constant = Math.max(constant, FAST_PICK_PERCENT);
+            if (head == Trait.WHITE_TOOL) constant = Math.max(constant, FAST_GOLD_PICK_PERCENT);
             int percent = switch (head) {
                 case COLD_TOOL, HOT_TOOL, WET_TOOL -> STEEL_HARVEST;
                 case WHITE_TOOL, RED_TOOL, VIOLET_GOLD_TOOL -> GOLD_HARVEST;
@@ -196,7 +198,30 @@ public final class MaterialTraits {
             };
             if (favored) bonus += percent;
         }
-        return 1 + Math.min(HARVEST_CAP, bonus) / 100f;
+        // The white blades' unconditional speed and the old climate bonus overlap.
+        return 1 + Math.max(constant, Math.min(HARVEST_CAP, bonus)) / 100f;
+    }
+
+    record AxeEffects(boolean smelt, int treeLimit) {
+        static final AxeEffects NONE = new AxeEffects(false, 0);
+    }
+
+    static AxeEffects axeEffects(ItemStack tool) {
+        if (tool.getCount() != 1 || Equipment.broken(tool)) return AxeEffects.NONE;
+        var parts = Equipment.parts(tool);
+        if (parts.isEmpty() || EquipmentTemplate.forHead(parts.getFirst()) != EquipmentTemplate.AXE
+                || !tool.is(Equipment.product(parts.getFirst()))) return AxeEffects.NONE;
+        boolean smelt = false;
+        int limit = 0;
+        for (int slot = 0; slot < parts.size(); slot += 3) {
+            switch (trait(parts.get(slot))) {
+                case HOT_TOOL, RED_TOOL -> smelt = true;
+                case WET_TOOL -> limit = Math.max(limit, PickaxeEvents.STEEL_LIMIT);
+                case VIOLET_GOLD_TOOL -> limit = PickaxeEvents.GOLD_LIMIT;
+                default -> {}
+            }
+        }
+        return new AxeEffects(smelt, limit);
     }
 
     /** One combined roll protects just the primary component; fittings still wear and earn practice. */
@@ -353,11 +378,17 @@ public final class MaterialTraits {
             case FAST_GOLD_PICK -> add(lines, "pick_speed", FAST_GOLD_PICK_PERCENT);
             case VEIN_PICK -> add(lines, "pick_vein", PickaxeEvents.STEEL_LIMIT);
             case VEIN_GOLD_PICK -> add(lines, "pick_vein", PickaxeEvents.GOLD_LIMIT);
-            case HOT_TOOL -> add(lines, "hot_tool");
-            case COLD_TOOL -> add(lines, "cold_tool");
-            case RED_TOOL -> add(lines, "red_tool", GOLD_HARVEST, HARVEST_CAP);
-            case WHITE_TOOL -> add(lines, "white_tool", GOLD_HARVEST, HARVEST_CAP);
-            case WET_TOOL, VIOLET_GOLD_TOOL -> add(lines, "wet_tool", effect == Trait.WET_TOOL ? STEEL_HARVEST : GOLD_HARVEST, HARVEST_CAP);
+            case HOT_TOOL, RED_TOOL -> {
+                add(lines, "axe_smelt");
+                if (effect == Trait.HOT_TOOL) add(lines, "hot_tool");
+                else add(lines, "red_tool", GOLD_HARVEST, HARVEST_CAP);
+            }
+            case COLD_TOOL, WHITE_TOOL -> add(lines, "axe_speed",
+                    effect == Trait.COLD_TOOL ? FAST_PICK_PERCENT : FAST_GOLD_PICK_PERCENT);
+            case WET_TOOL, VIOLET_GOLD_TOOL -> {
+                add(lines, "axe_tree", effect == Trait.WET_TOOL ? PickaxeEvents.STEEL_LIMIT : PickaxeEvents.GOLD_LIMIT);
+                add(lines, "wet_tool", effect == Trait.WET_TOOL ? STEEL_HARVEST : GOLD_HARVEST, HARVEST_CAP);
+            }
             case STEEL_SHOT -> add(lines, "ranged_steel", RangedTraits.STEEL_PERCENT);
             case FROST_SHOT -> add(lines, "ranged_frost", RangedTraits.FROST_SECONDS);
             case EMBER_SHOT -> add(lines, "ranged_ember", RangedTraits.EMBER_SECONDS);

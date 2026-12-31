@@ -1,6 +1,7 @@
 package dev.theancientsouls.landmarks;
 
 import dev.theancientsouls.TheAncientSouls;
+import dev.theancientsouls.materials.Materials;
 import java.util.Map;
 import java.util.HashMap;
 import net.minecraft.core.BlockPos;
@@ -47,11 +48,21 @@ public final class WayfarerStopTests {
             level.setBlock(untouched,Blocks.GOLD_BLOCK.defaultBlockState(),2);
             t.assertTrue(WayfarerStop.build(level,pos,kind),"placement "+kind);
             t.assertTrue(level.getBlockState(untouched).is(Blocks.GOLD_BLOCK),"outside 3x3");
-            var barrel=(BarrelBlockEntity)level.getBlockEntity(pos.north().above());
-            t.assertTrue(barrel!=null && !WayfarerRuin.isCache(barrel) && barrel.hasCustomName()
-                    && kind.table.equals(barrel.getLootTable()) && barrel.getLootTableSeed()!=0
+            var supply=pos.north().above();
+            if (kind!=Kind.CAMP) {
+                var material=kind==Kind.BARK ? Materials.DRY_BRANCHES : Materials.LOOSE_STONES;
+                t.assertTrue(level.getBlockState(supply).is(material.get()) && level.getBlockEntity(supply)==null
+                        && !WayfarerStop.build(level,pos,kind),"missing harvest or duplicate site "+kind);
+                // Emulate a previously generated unopened barrel. Its old loot must still resolve.
+                level.setBlock(supply,Blocks.BARREL.defaultBlockState(),2);
+                ((BarrelBlockEntity)level.getBlockEntity(supply)).setLootTable(kind.table,123L);
+            }
+            var barrel=(BarrelBlockEntity)level.getBlockEntity(supply);
+            t.assertTrue(barrel!=null && !WayfarerRuin.isCache(barrel)
+                    && kind.table.equals(barrel.getLootTable()) && barrel.getLootTableSeed()!=0,"cache identity "+kind);
+            if (kind==Kind.CAMP) t.assertTrue(barrel.hasCustomName()
                     && kind.name.equals(barrel.getPersistentData().getString("the_ancient_souls:wayfarer_stop")),
-                    "cache identity "+kind);
+                    "camp identity");
             Map<String,Integer> stock=new HashMap<>();
             for (int slot=0;slot<barrel.getContainerSize();slot++) {
                 var stack=barrel.removeItemNoUpdate(slot);

@@ -157,8 +157,9 @@ public final class DelveCheck {
         var pos = reopen ? new ChunkPos(data.getLong(key)) : candidate(level, holder);
         var chunk = level.getChunk(pos.x, pos.z);
         var start = chunk.getStartForStructure(holder.value());
-        if (stage == 0) {
-            expect(start == null || !start.isValid(), "delve generated before unlock or retrofitted");
+        if (reopen && stage==0 && !data.contains(key+"entry")) {
+            // Pre-0.56 fixtures deliberately visited an empty start before the first milestone.
+            expect(start == null || !start.isValid(), "retrofitted an old empty chunk");
         } else {
             if (!reopen && (start == null || !start.isValid())) {
                 System.out.println("TAS_DELVE rejected=" + pos + " stage=" + stage);
@@ -169,11 +170,20 @@ public final class DelveCheck {
             var piece = (DelvePiece) start.getPieces().getFirst();
             site = piece.site();
             var entry = piece.entrance();
-            expect(site.stage() == stage && new ChunkPos(entry).equals(pos)
+            expect(site.stage() == Math.max(1,stage) && new ChunkPos(entry).equals(pos)
                     && site.center().getX() == entry.getX() + 24 && site.center().getZ() == entry.getZ() + 24
                     && site.equals(DelveStructure.find(level, entry)), "unfrozen or missing natural site " + pos);
             for (int y = site.center().getY(); y <= entry.getY(); y++)
                 expect(chunk.getBlockState(entry.atY(y)).is(Blocks.LADDER), "broken entrance shaft at " + entry.atY(y));
+            if (!reopen || stage==0 || data.getBoolean(key+"stairs")) {
+                int depth=entry.getY()-site.center().getY();
+                expect(depth>=10 && depth<=17,"stair depth "+depth);
+                for (int x=-3;x<=6;x++)
+                    expect(chunk.getBlockState(entry.offset(x,x-7,2)).is(Blocks.TUFF_BRICK_STAIRS),"upper flight "+x);
+                for (int x=-3;x<=depth-14;x++)
+                    expect(chunk.getBlockState(entry.offset(x,-14-x,-2)).is(Blocks.TUFF_BRICK_STAIRS),"return flight "+x);
+                if (!reopen) data.putBoolean(key+"stairs",true);
+            }
             var located = level.getChunkSource().getGenerator().findNearestMapStructure(level,
                     HolderSet.direct(holder), entry, 0, false);
             expect(located != null && new ChunkPos(located.getFirst()).equals(pos), "locate failed " + pos);
@@ -206,18 +216,20 @@ public final class DelveCheck {
             int v = (step % 2 == 0 ? 1 : -1) * (6 + sample.nextInt(30));
             var pos = spread.getPotentialStructureChunk(level.getSeed(), u * spread.spacing(), v * spread.spacing());
             if (!spread.isStructureChunk(source.getGeneratorState(), pos.x, pos.z)
-                    || DelveStructure.conflicts(level, pos)) continue;
+                    || DelveStructure.conflicts(level, pos) || DelveStructure.surfaceConflict(level,pos)) continue;
             int x = pos.getMiddleBlockX(), z = pos.getMiddleBlockZ();
             int y = ground(level, x, z);
             if (y < 66 || y > 120 || !holder.value().biomes().contains(
                     level.getUncachedNoiseBiome(x >> 2, y >> 2, z >> 2))) continue;
-            if (Math.abs(ground(level, x, z - 4) - y) > 1) continue;
+            if (Math.abs(ground(level, x, z - 7) - y) > 1) continue;
             boolean safe = true;
-            for (int dx : new int[]{-3, 3}) for (int dz : new int[]{-3, 3})
-                if (Math.abs(ground(level, x + dx, z + dz) - y) > 2) safe = false;
+            for (int dx : new int[]{-6, 6}) for (int dz : new int[]{-5,0,5})
+                if (Math.abs(ground(level, x + dx, z + dz) - y) > 3) safe = false;
             if (!safe) continue;
-            for (int dx : new int[]{-8, 24, 56}) for (int dz : new int[]{-8, 24, 56})
-                if (ground(level, x + dx, z + dz) < level.getSeaLevel()) safe = false;
+            for (int dx=-8;dx<=56;dx+=16) for (int dz=-8;dz<=56;dz+=16) {
+                int floor=ground(level,x+dx,z+dz);
+                if (floor<level.getSeaLevel() || floor<y-8 || floor>y+18) safe=false;
+            }
             if (safe) return pos;
         }
         throw new IllegalStateException("no suitable noise sample for stage " + step);

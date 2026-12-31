@@ -1,6 +1,7 @@
 package dev.theancientsouls.landmarks;
 
 import dev.theancientsouls.adventure.cache.CachePlacement;
+import dev.theancientsouls.materials.Materials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -123,15 +124,17 @@ final class WayfarerStop {
             for (int h=1;h<=3;h++) if (!brush(world.getBlockState(p.above(h)))) return false;
         }
 
-        // Put the cache first, only after the complete dry footprint has passed validation.
+        // The camp still has a ration barrel. The two workshops expose their materials directly.
         var pos=base.north().above();
-        var barrel=CachePlacement.create(world,pos,Direction.SOUTH);
-        if (barrel==null) return false;
-        var title=Component.translatable("container."+MOD_ID+".wayfarer_stop_"+kind.name);
-        barrel.applyComponents(DataComponentMap.EMPTY,DataComponentPatch.builder().set(DataComponents.CUSTOM_NAME,title).build());
-        barrel.setLootTable(kind.table,CachePlacement.seed(world.getSeed()^pos.asLong()));
-        barrel.getPersistentData().putString(MOD_ID+":wayfarer_stop",kind.name);
-        barrel.setChanged();
+        if (kind==Kind.CAMP) {
+            var barrel=CachePlacement.create(world,pos,Direction.SOUTH);
+            if (barrel==null) return false;
+            var title=Component.translatable("container."+MOD_ID+".wayfarer_stop_"+kind.name);
+            barrel.applyComponents(DataComponentMap.EMPTY,DataComponentPatch.builder().set(DataComponents.CUSTOM_NAME,title).build());
+            barrel.setLootTable(kind.table,CachePlacement.seed(world.getSeed()^pos.asLong()));
+            barrel.getPersistentData().putString(MOD_ID+":wayfarer_stop",kind.name);
+            barrel.setChanged();
+        }
 
         for (int u=-1;u<=1;u++) for (int v=-1;v<=1;v++) {
             var foot=base.offset(u,0,v);
@@ -149,6 +152,7 @@ final class WayfarerStop {
         var east=base.east().above();
         switch (kind) {
             case BARK -> {
+                put(world,pos,Materials.DRY_BRANCHES.get().defaultBlockState());
                 put(world,west.north(),OAK_LOG.defaultBlockState());
                 var timber=STRIPPED_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z);
                 put(world,east.north(),timber);
@@ -179,6 +183,7 @@ final class WayfarerStop {
                 put(world,east.south().above(2),ORANGE_WOOL.defaultBlockState());
             }
             case DIG -> {
+                put(world,pos,Materials.LOOSE_STONES.get().defaultBlockState());
                 put(world,base,AIR.defaultBlockState());
                 put(world,base.below(),COBBLESTONE.defaultBlockState());
                 put(world,west.north(),COBBLESTONE.defaultBlockState());

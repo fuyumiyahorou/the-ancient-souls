@@ -48,6 +48,7 @@ public final class TheAncientSouls {
         dev.theancientsouls.trauma.FieldMedicine.register(modBus);
         dev.theancientsouls.traits.Linings.register(modBus);
         modBus.addListener(StateSync::register);
+        modBus.addListener(dev.theancientsouls.accessories.StoredAmmo::register);
         modBus.addListener(dev.theancientsouls.bestiary.BestiarySync::register);
         modBus.addListener(dev.theancientsouls.balance.Balance::register);
         modBus.addListener(dev.theancientsouls.workshop.Workshop::register);
@@ -146,6 +147,7 @@ public final class TheAncientSouls {
         dev.theancientsouls.waypoints.Waypoints.register(modBus);
         dev.theancientsouls.expedition.ExpeditionCharms.register(modBus);
         dev.theancientsouls.delve.DelveStructure.register(modBus);
+        dev.theancientsouls.adventure.frontier.FrontierStructure.register(modBus);
         dev.theancientsouls.delve.DelveBoss.register(modBus);
         dev.theancientsouls.delve.DelveGear.register(modBus);
         dev.theancientsouls.realms.RealmStructure.register(modBus);

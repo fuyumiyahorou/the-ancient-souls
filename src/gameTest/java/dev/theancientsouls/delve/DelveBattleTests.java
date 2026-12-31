@@ -91,7 +91,10 @@ public final class DelveBattleTests {
         }
 
         void install() {
-            var piece = new DelvePiece(site,site.center().offset(-24,20,-24));
+            install(new DelvePiece(site,site.center().offset(-24,20,-24)));
+        }
+
+        void install(DelvePiece piece) {
             for (int rank=1;rank<=site.stage();rank++) for (int wing=0;wing<=3;wing++) {
                 var node = site.node(rank,wing);
                 var chunk = level.getChunkAt(node);
@@ -284,6 +287,57 @@ public final class DelveBattleTests {
         t.assertTrue(data.mask(site,1)==9 && !data.unlocked(room)
                 && data.remainingCooldown(room,now)==24000 && !data.rematch(room,high,now+23999)
                 && data.rematch(room,high,now+24000),"saved cooldown or first-clear flag lost");
+        t.succeed();
+    }
+
+    @GameTest(template="den_site",batch="delve_battle",skyAccess=true)
+    public static void earlyWingsAndSleepingArena(GameTestHelper t) {
+        var level=t.getLevel();
+        try (var plot=new Plot(t,1);var pressure=new DelveBattlePressure(level);
+                var visitor=new Visitor(level,"FirstDelve")) {
+            var site=plot.site;
+            plot.install(new DelvePiece(site,site.center().offset(-24,10,-24),0,new DelveApproach(10,10)));
+            var player=visitor.player;
+            for (int wing=0;wing<2;wing++) {
+                var node=site.node(1,wing);
+                stand(player,node);
+                var view=DelveBattle.local(player);
+                t.assertTrue(view.locked() && !view.blocked() && DelveBattle.activate(player,node),
+                        "first-age guard unavailable or entrance hint incorrect");
+                var group=plot.guards(node);
+                t.assertTrue(group.size()==1 && group.getFirst().getMaxHealth()==12+wing*2,
+                        "first-age challenge not scaled");
+                group.getFirst().hurt(level.damageSources().playerAttack(player),10000);
+                t.assertTrue(!DelveBattle.activate(player,node),"duplicate beginner reward");
+            }
+            plot.reload();
+            for (int wing=2;wing<=3;wing++) {
+                var node=site.node(1,wing);
+                stand(player,node);
+                player.setShiftKeyDown(true);
+                t.assertTrue(!DelveBattle.activate(player,node) && plot.guards(node).isEmpty()
+                        && DelveBattle.local(player).blocked() && DelveBattle.local(player).locked(),"early rare reward or boss hint");
+            }
+            t.assertTrue(DelveProgress.get(level).mask(site,1)==3 && plot.count(1)==0
+                    && pressure.weight(1)==0 && WorldPressure.stage(level)==0,"unearned first-age progression");
+            WorldPressure.record(level,"boss","first_age_gate",3);
+            t.assertTrue(WorldPressure.stage(level)==1,"first milestone not reached");
+            player.setShiftKeyDown(false);
+            for (int wing=2;wing<=3;wing++) {
+                var node=site.node(1,wing);
+                stand(player,node);
+                t.assertTrue(!DelveBattle.local(player).locked() && !DelveBattle.local(player).blocked()
+                        && DelveBattle.activate(player,node)
+                        && !DelveBattle.activate(player,node),
+                        "dormant wing failed to wake exactly once");
+                var group=plot.guards(node);
+                t.assertTrue(wing==2 ? group.size()==2 : group.size()==1
+                        && group.getFirst() instanceof DelveBoss boss && boss.rank()==1,"wrong awakened encounter");
+                for (var guard:group) guard.hurt(level.damageSources().playerAttack(player),10000);
+            }
+            t.assertTrue(DelveProgress.get(level).mask(site,1)==15 && pressure.weight(1)==1,
+                    "prior training clears lost or first lord not credited");
+        }
         t.succeed();
     }
 

@@ -2,6 +2,7 @@ package dev.theancientsouls.equipment;
 
 import dev.theancientsouls.TheAncientSouls;
 import dev.theancientsouls.materials.AssemblyInputs;
+import dev.theancientsouls.traits.RangedTraits;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -74,6 +75,70 @@ public final class SpecializationTests {
         var quote=AnvilRepairs.options(grip,new ItemStack(Items.STICK)).getFirst();
         t.assertTrue(quote.current(null) && quote.percent()==58 && quote.after()==Math.ceilDiv(grip.getMaxDamage()*58,100),
                 "broken fitting did not retain repair rate");
+        t.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void bowAndCrossbowDamagePaths(GameTestHelper t) {
+        var p=AssemblyInputs.artisan(t,"tas-limbs");
+        for (var id : new String[]{"bow","crossbow","dark_steel_bow","dark_gold_crossbow"}) {
+            int base=id.startsWith("dark_gold") ? 145 : id.startsWith("dark_steel") ? 130 : 100;
+            var core=Fittings.core(id);
+            core.setDamageValue(19);
+            int max=core.getMaxDamage();
+            for (int rank=1;rank<=5;rank++) {
+                var upgrade=Honing.preview(core,Honing.Improvement.REINFORCE);
+                t.assertTrue(upgrade!=null && upgrade.cost()==rank && Honing.rank(core)==rank-1,
+                        "rank price or mutated input "+id);
+                core=upgrade.result();
+                t.assertTrue(core.getMaxDamage()==max && core.getDamageValue()==19
+                        && RangedTraits.damagePercent(assemble(core))==base+rank*5,"wrong arrow rank "+id+" "+rank);
+            }
+            t.assertTrue(Honing.preview(core,Honing.Improvement.REINFORCE)==null,"sixth reinforcement");
+            for (int i=1;i<=3;i++) {
+                for (int use=0;use<20*i;use++) Honing.practice(core,p);
+                if (i==1) {
+                    var quick=Honing.preview(core,Honing.Improvement.SPECIALIZE).result();
+                    var safe=Honing.preview(core,Honing.Improvement.RESILIENT).result();
+                    t.assertTrue(Honing.protection(safe)==10 && Honing.power(safe)==25
+                            && RangedTraits.damagePercent(assemble(quick))==base+25
+                            && Math.abs(Specialization.velocity(assemble(quick))-1.04)<.0001,"other choice "+id);
+                }
+                core=Honing.preview(core,Honing.Improvement.KEEN).result();
+                t.assertTrue(core.getMaxDamage()==max && core.getDamageValue()==19
+                        && RangedTraits.damagePercent(assemble(core))==base+25+i*8,"wrong trained damage "+id);
+            }
+            var broken=assemble(core);
+            broken.setDamageValue(broken.getMaxDamage()-1);
+            t.assertTrue(RangedTraits.damagePercent(broken)==100 && Honing.preview(core,Honing.Improvement.KEEN)==null,
+                    "broken bonus or fourth choice "+id);
+        }
+        t.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void oldLimbKeepsWearAndRanks(GameTestHelper t) {
+        for (var id : new String[]{"steel_bow","steel_crossbow"}) {
+            var core=Fittings.core(id);
+            int oldMax=Math.round(core.getMaxDamage()*1.15f); // Old +3, one durability choice, no specialty key.
+            core.set(DataComponents.MAX_DAMAGE,oldMax);
+            core.setDamageValue(oldMax-2);
+            CustomData.update(DataComponents.CUSTOM_DATA,core,data->{
+                var old=new net.minecraft.nbt.CompoundTag();
+                old.putInt("reinforcement",3);
+                old.putInt("keen",1);
+                data.put(TheAncientSouls.MOD_ID+":honing",old);
+            });
+            var access=t.getLevel().registryAccess();
+            var saved=ItemStack.parse(access,assemble(core).save(access)).orElseThrow();
+            t.assertTrue(RangedTraits.damagePercent(saved)==138,"old damage rank "+id);
+            var parts=Equipment.parts(saved);
+            parts.set(0,Honing.preview(parts.getFirst(),Honing.Improvement.REINFORCE).result());
+            var rebuilt=Equipment.withParts(saved,parts);
+            var recovered=Equipment.parts(rebuilt).getFirst();
+            t.assertTrue(recovered.getDamageValue()==oldMax-2 && recovered.getMaxDamage()==oldMax
+                    && RangedTraits.damagePercent(rebuilt)==143,"legacy wear or growth lost "+id);
+        }
         t.succeed();
     }
 

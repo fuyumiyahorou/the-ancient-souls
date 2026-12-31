@@ -10,13 +10,15 @@ public final class DelveGallery {
     private DelveGallery() {}
 
     public static void build(ServerLevel level,BlockPos entry) {
-        Gallery55.pad(level,entry.below(),15,3,Blocks.GRASS_BLOCK);
-        var site=new DelveSite(entry.offset(24,-23,24),3,7213);
-        var piece=new DelvePiece(site,entry);
+        Gallery55.pad(level,entry.offset(18,-1,18),40,4,Blocks.GRASS_BLOCK);
+        var approach=new DelveApproach(10,10);
+        var site=new DelveSite(entry.offset(24,-approach.depth(),24),3,7213);
+        var piece=new DelvePiece(site,entry,3,approach);
         // Include the galleries reached through the eastern arch, keeping the
         // underground sight line inside the maze all the way to its outer wall.
-        var clip=BoundingBox.fromCorners(entry.offset(-8,-40,-8),entry.offset(56,5,38));
+        var clip=BoundingBox.fromCorners(entry.offset(-8,-27,-8),entry.offset(56,10,38));
         DelveLayout.build(level,clip,site);
+        approach.lantern(level,clip,site);
         piece.shaft(level,clip);
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:arrow", "functions": [{"function": "minecraft:set_count", "count": 10}]}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:emerald", "functions": [{"function": "minecraft:set_count", "count": 2}]},
+      {"type": "minecraft:item", "name": "the_ancient_souls:bronze_ingot", "functions": [{"function": "minecraft:set_count", "count": 2}]}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:enchanted_book", "functions": [{"function": "minecraft:set_enchantments", "enchantments": {"minecraft:piercing": 1}}]},
+      {"type": "minecraft:item", "name": "minecraft:enchanted_book", "functions": [{"function": "minecraft:set_enchantments", "enchantments": {"minecraft:quick_charge": 1}}]},
+      {"type": "minecraft:item", "name": "minecraft:iron_ingot", "functions": [{"function": "minecraft:set_count", "count": 2}]}
+    ]}
+  ]
+}

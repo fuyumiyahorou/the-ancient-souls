@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:compass"}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:paper", "functions": [{"function": "minecraft:set_count", "count": 6}]},
+      {"type": "minecraft:item", "name": "minecraft:spyglass"}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:enchanted_book", "functions": [{"function": "minecraft:set_enchantments", "enchantments": {"minecraft:power": 1}}]},
+      {"type": "minecraft:item", "name": "minecraft:enchanted_book", "functions": [{"function": "minecraft:set_enchantments", "enchantments": {"minecraft:projectile_protection": 1}}]},
+      {"type": "minecraft:item", "name": "minecraft:spectral_arrow", "functions": [{"function": "minecraft:set_count", "count": 6}]}
+    ]}
+  ]
+}

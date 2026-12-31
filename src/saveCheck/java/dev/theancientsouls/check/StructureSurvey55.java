@@ -23,6 +23,8 @@ import static dev.theancientsouls.check.SaveCheck.expect;
 
 /** Short, fresh ranges-world probe. FULL surface transects and registry structure starts are separate samples. */
 final class StructureSurvey55 {
+    // The paired release comparison samples only early Overworld exploration.
+    private static final boolean FRONTIER=Boolean.getBoolean("tas.survey56");
     private static final String MOD="the_ancient_souls";
     private static final TicketType<ChunkPos> TICKET=TicketType.create("tas_save_check:survey55",Comparator.comparingLong(ChunkPos::toLong));
     private static final int WIDTH=Boolean.getBoolean("tas.wide55")?128:64;
@@ -77,6 +79,7 @@ final class StructureSurvey55 {
         server.getAllLevels().forEach(levels::add);
         levels.sort(Comparator.comparing(l->l.dimension().location().toString()));
         for(int stage:STAGES)for(var dim:levels) {
+            if(FRONTIER && (stage!=0 || dim!=home))continue;
             if(stage==0 && dim!=home)continue;
             if(dim.dimension().location().getNamespace().equals(MOD) && stage!=5)continue;
             windows.add(new Window(dim,stage,400+128*stage,-448));
@@ -126,7 +129,7 @@ final class StructureSurvey55 {
             }
             return false;
         }
-        if(strip<6) {
+        if(!FRONTIER && strip<6) {
             if(tickets.isEmpty())request();
             else if(ready())strip++;
             return false;
@@ -147,7 +150,11 @@ final class StructureSurvey55 {
         var cache=region().getChunkSource();
         int first=strip==0?0:strip+3,last=strip==0?3:first;
         var set=new LinkedHashSet<ChunkPos>();
-        if(strip>=3) {
+        if(FRONTIER) {
+            var anchor=lines.get(first);
+            int cx=anchor.x>>4,cz=anchor.z>>4;
+            for(int x=cx-11;x<cx+11;x++)for(int z=cz-11;z<cz+11;z++)set.add(new ChunkPos(x,z));
+        } else if(strip>=3) {
             for(int x=192;x<200;x++)for(int z=192;z<200;z++)set.add(new ChunkPos(x,z));
         } else for(int i=first;i<=last;i++) {
             var line=lines.get(i);
@@ -189,13 +196,58 @@ final class StructureSurvey55 {
                     strip,region().dimension().location(),WorldPressure.stage(home)+1,tickets.size(),alreadyLoaded,elapsed/1e6,
                     home.getServer().getTickCount()-requestTick,caches.size(),biomes,tables);
             waypointStats();
-            if(strip==0)lines.subList(0,4).forEach(this::measure);
-            else if(strip<3)measure(lines.get(strip+3));
+            if(FRONTIER) frontierStats();
+            if(!FRONTIER && strip==0)lines.subList(0,4).forEach(this::measure);
+            else if(!FRONTIER && strip<3)measure(lines.get(strip+3));
             return true;
         } finally {
             if(release) {
                 for(var p:tickets)cache.removeRegionTicket(TICKET,p,0,p);
                 tickets.clear();
+            }
+        }
+    }
+
+    private void frontierStats() {
+        var registry=home.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var counts=new TreeMap<String,Integer>();
+        var positions=new ArrayList<BlockPos>();
+        int harvest=0;
+        var areas=new ArrayList<BoundingBox>();
+        for(var p:tickets) {
+            var chunk=home.getChunkSource().getChunkNow(p.x,p.z);
+            harvest+=RoadsideSurvey56.harvestSites(chunk);
+            chunk.getAllStarts().forEach((structure,start)->{
+                var id=registry.getKey(structure);
+                if(start.isValid() && id!=null && id.getNamespace().equals(MOD))
+                    counts.merge(id.getPath(),1,Integer::sum);
+                if(start.isValid() && id!=null && id.toString().equals(MOD+":frontier"))
+                    areas.add(start.getBoundingBox());
+            });
+            for(var pos:chunk.getBlockEntitiesPos()) {
+                var box=chunk.getBlockEntity(pos);
+                if(!(box instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity))continue;
+                var tag=box.getPersistentData();
+                if(tag.contains(MOD+":waypoint") || tag.contains(MOD+":wayfarer_stop") || tag.contains(MOD+":wayfarer_cache"))
+                    positions.add(pos);
+            }
+        }
+        long near=positions.stream().filter(a->positions.stream().anyMatch(b->!a.equals(b)
+                && Math.hypot(a.getX()-b.getX(),a.getZ()-b.getZ())<=50)).count();
+        System.out.printf("TAS_FRONTIER strip=%d chunks=%d marked=%d near50=%d harvest=%d starts=%s%n",
+                strip,tickets.size(),positions.size(),near,harvest,counts);
+        for(var area:areas) {
+            var c=area.getCenter();
+            var chests=caches.stream().filter(p->area.isInside(p.pos)&&p.table.startsWith("chests/frontier/")).toList();
+            var guards=home.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                    net.minecraft.world.phys.AABB.of(area),mob->mob.getTags().contains(MOD+":frontier_post"));
+            boolean full=tickets.contains(new ChunkPos(area.minX()>>4,area.minZ()>>4))
+                    &&tickets.contains(new ChunkPos(area.maxX()>>4,area.maxZ()>>4));
+            System.out.printf("TAS_FRONTIER_SITE pos=%s interior=%s guards=%d chests=%s%n",
+                    c.toShortString(),full,guards.size(),chests.stream().map(Loot::table).toList());
+            if(full) {
+                expect(chests.stream().map(Loot::table).distinct().count()==3,"incomplete frontier caches at "+c);
+                expect(guards.size()==4,"incomplete stage I garrison at "+c);
             }
         }
     }

@@ -34,7 +34,7 @@ abstract class DelveLocateMixin {
             return dev.theancientsouls.infernal.fortress.InfernalFortress.unlocked(level, stage);
         if (structure instanceof dev.theancientsouls.golden.court.GoldenCourt)
             return dev.theancientsouls.golden.court.GoldenCourt.unlocked(level, stage);
-        if (structure instanceof DelveStructure) return stage >= 1 && stage <= 5
+        if (structure instanceof DelveStructure) return stage >= 0 && stage <= 5
                 && level.dimension() == net.minecraft.world.level.Level.OVERWORLD;
         return !(structure instanceof RealmStructure realm) || realm.unlocked(level, stage);
     }

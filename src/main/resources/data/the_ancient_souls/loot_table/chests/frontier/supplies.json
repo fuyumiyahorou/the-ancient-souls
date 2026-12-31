@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "the_ancient_souls:clean_water"}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "the_ancient_souls:bandage", "functions": [{"function": "minecraft:set_count", "count": 2}]}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "the_ancient_souls:field_patch"}
+    ]},
+    {"rolls": 1, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:bread", "functions": [{"function": "minecraft:set_count", "count": 2}]},
+      {"type": "minecraft:item", "name": "minecraft:baked_potato", "functions": [{"function": "minecraft:set_count", "count": 2}]}
+    ]}
+  ]
+}

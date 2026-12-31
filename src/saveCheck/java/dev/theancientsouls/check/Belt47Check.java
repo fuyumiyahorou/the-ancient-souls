@@ -6,6 +6,9 @@ import dev.theancientsouls.accessories.BeltWheel;
 import dev.theancientsouls.clienthud.ClientKeys;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.EquipmentTemplate;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelOutboundHandlerAdapter;
+import io.netty.channel.ChannelPromise;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -13,9 +16,11 @@ import java.util.stream.IntStream;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -131,6 +136,83 @@ public final class Belt47Check {
         var content=equipped(p,1).getOrDefault(DataComponents.CONTAINER,ItemContainerContents.EMPTY);
         return content.getSlots()==0?ItemStack.EMPTY:content.getStackInSlot(0);
     }
+
+    // Count actual outbound actions: a repeated release could be rejected by the server
+    // as a stale ticket, leaving item counts apparently correct.
+    private static final class Actions extends ChannelOutboundHandlerAdapter {
+        private volatile int opened,swaps,uses;
+        @Override public void write(ChannelHandlerContext ctx,Object msg,ChannelPromise promise) throws Exception {
+            if (msg instanceof ServerboundCustomPayloadPacket packet) {
+                switch (packet.payload().type().id().getPath()) {
+                    case "belt_request" -> opened++;
+                    case "belt_swap" -> swaps++;
+                    case "belt_choose" -> uses++;
+                }
+            }
+            super.write(ctx,msg,promise);
+        }
+    }
+    private static final Actions actions=new Actions();
+
+    private static void key(Minecraft mc,int key,int action,int mods) {
+        mc.keyboardHandler.keyPress(mc.getWindow().getWindow(),key,0,action,mods);
+    }
+
+    private static void selectDeposit(Minecraft mc,int shift) {
+        key(mc,shift,GLFW.GLFW_PRESS,GLFW.GLFW_MOD_SHIFT);
+        point(mc,55,0);
+    }
+
+    private static void deposit(Minecraft mc,int shift) {
+        // Dispatch both halves of the left click, followed by N and Shift releases.
+        // No operating-system input, cursor movement or focus change is needed.
+        try {
+            var button=net.minecraft.client.MouseHandler.class.getDeclaredMethod("onPress",
+                    long.class,int.class,int.class,int.class);
+            button.setAccessible(true);
+            long window=mc.getWindow().getWindow();
+            button.invoke(mc.mouseHandler,window,0,GLFW.GLFW_PRESS,GLFW.GLFW_MOD_SHIFT);
+            expect(mc.screen==null,"deposit did not close wheel");
+            button.invoke(mc.mouseHandler,window,0,GLFW.GLFW_RELEASE,GLFW.GLFW_MOD_SHIFT);
+        } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
+        key(mc,BeltWheel.KEY.getKey().getValue(),GLFW.GLFW_RELEASE,GLFW.GLFW_MOD_SHIFT);
+        key(mc,shift,GLFW.GLFW_RELEASE,0);
+    }
+
+    private static void preview(Minecraft mc,boolean full,String scene) {
+        // Look at the right-hand sector in the rendered framebuffer, allowing the
+        // wheel to move vertically when the HUD gains additional health rows.
+        int rgb=full ? 0xef6b62 : 0x87ed88;
+        int ink=0;
+        try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            int scale=(int)mc.getWindow().getGuiScale();
+            int cx=mc.screen.width/2,cy=mc.screen.height/2;
+            for (int x=cx+22;x<=cx+76;x++) for (int y=Math.max(0,cy-80);y<=cy+16;y++)
+                if (Integer.reverseBytes(image.getPixelRGBA(x*scale,y*scale))>>>8==rgb) ink++;
+        }
+        expect(ink>=80,"missing "+scene+" selection border "+ink);
+        shot(mc,scene);
+    }
+
+    private static void checkDeposit(Minecraft mc,int attempt) {
+        int expected=attempt==1 ? 1 : 16;
+        var hand=attempt==1 ? ItemStack.EMPTY : new ItemStack(Items.SNOWBALL);
+        expect(actions.opened==attempt && actions.swaps==attempt && actions.uses==0,
+                "deposit requests "+actions.opened+"/"+actions.swaps+"/"+actions.uses);
+        expect(ItemStack.matches(mc.player.getMainHandItem(),hand) && ItemStack.matches(mc.player.getOffhandItem(),shield)
+                && !BeltWheel.KEY.isDown(),"client deposit hand or release "+attempt);
+        submit(mc,p->{
+            var contents=equipped(p,1).get(DataComponents.CONTAINER);
+            expect(contents!=null && contents.getSlots()==2 && contents.getStackInSlot(0).isEmpty()
+                    && ItemStack.matches(contents.getStackInSlot(1),new ItemStack(Items.SNOWBALL,expected))
+                    && ItemStack.matches(p.getMainHandItem(),hand) && ItemStack.matches(p.getOffhandItem(),shield)
+                    && p.getInventory().countItem(Items.SNOWBALL)==hand.getCount(),"wrong slot or remainder "+attempt);
+            if (attempt==1) {
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.SNOWBALL,16));
+                p.inventoryMenu.broadcastChanges();
+            }
+        });
+    }
     public static boolean tick(Minecraft mc) {
         if (pending!=null) {
             if (!pending.isDone()) return false;
@@ -140,14 +222,15 @@ public final class Belt47Check {
         }
         mc.gui.getChat().clearMessages(false);
         mc.getToasts().clear();
-        if (mc.screen instanceof BeltWheel) BeltWheel.KEY.setDown(false);
+        if (step<53 && mc.screen instanceof BeltWheel) BeltWheel.KEY.setDown(false);
         if (step>=18 && step<=21) monitor(mc);
         if (step==19) press(true); // repeated keyboard clicks while held
         if (++wait<(step==0?30:step==12?55:step==19?32:12)) return false;
         expect(wait<160,"belt47 step "+step+" "+mc.screen);
         if (!(switch(step) {
-            case 1,2,14,15,35,36 -> mc.screen instanceof BackpackScreen;
-            case 4,5,8,11,23,24,26,30,31,32,38,41,44,45,48,51 -> mc.screen instanceof BeltWheel;
+            case 1,2,14,15,35,36,70,71 -> mc.screen instanceof BackpackScreen;
+            case 4,5,8,11,23,24,26,30,31,32,38,41,44,45,48,51,55,56,57,60,61,62,65,66,67 ->
+                    mc.screen instanceof BeltWheel;
             default -> mc.screen==null;
         })) return false;
         wait=0;
@@ -265,6 +348,39 @@ public final class Belt47Check {
             case 52 -> submit(mc,p->expect(p.getMainHandItem().is(Items.SNOWBALL) && first(p).isEmpty() &&
                     ItemStack.matches(p.getOffhandItem(),shield),"empty hand pickup"));
             case 53 -> {
+                var link=mc.getConnection().getConnection();
+                expect(link.isMemoryConnection(),"local belt test only");
+                link.channel().pipeline().addLast("tas_belt_actions",actions);
+                for (String key:List.of("wheel","wheel_put","wheel_full"))
+                    expect(I18n.exists("accessories.the_ancient_souls."+key),"missing belt message "+key);
+            }
+            case 54,59,64 -> key(mc,BeltWheel.KEY.getKey().getValue(),GLFW.GLFW_PRESS,0);
+            case 55,65 -> selectDeposit(mc,GLFW.GLFW_KEY_LEFT_SHIFT);
+            case 60 -> selectDeposit(mc,GLFW.GLFW_KEY_RIGHT_SHIFT);
+            case 56 -> preview(mc,false,"deposit_empty");
+            case 61 -> preview(mc,false,"deposit_merge");
+            case 66 -> preview(mc,true,"deposit_full");
+            case 57,67 -> deposit(mc,GLFW.GLFW_KEY_LEFT_SHIFT);
+            case 62 -> deposit(mc,GLFW.GLFW_KEY_RIGHT_SHIFT);
+            case 58 -> checkDeposit(mc,1);
+            case 63 -> checkDeposit(mc,2);
+            case 68 -> checkDeposit(mc,3);
+            case 69 -> KeyMapping.click(ClientKeys.PACK.getKey());
+            case 70 -> {
+                var menu=(AccessoriesMenu)mc.player.containerMenu;
+                for (int i=0;i<4;i++) {
+                    var stack=menu.getSlot(AccessoriesMenu.BELT+i).getItem();
+                    expect(i==1 ? ItemStack.matches(stack,new ItemStack(Items.SNOWBALL,16)) : stack.isEmpty(),
+                            "reopened deposit slot "+i);
+                }
+                expect(ItemStack.matches(mc.player.getMainHandItem(),new ItemStack(Items.SNOWBALL)),"deposit remainder");
+                shot(mc,"deposit_after");
+            }
+            case 71 -> mc.screen.onClose();
+            case 72 -> {
+                mc.getConnection().getConnection().channel().pipeline().remove("tas_belt_actions");
+                expect(actions.opened==3 && actions.swaps==3 && actions.uses==0,"late belt action");
+                System.out.println("TAS_BELT56_OK deposit=empty+merge+full shifts=left+right preview=green+red requests=3 transfers=3 uses=0 belt=16 hand=1");
                 System.out.println("TAS_BELT47_OK slots=27+8 escape=unchanged instant=8->7 held=4->3 hands=restored empty=2 focus=unchanged four=2->1 swap=full+reverse+emptyHand rejected=emptySector+stale+storage");
                 return true;
             }

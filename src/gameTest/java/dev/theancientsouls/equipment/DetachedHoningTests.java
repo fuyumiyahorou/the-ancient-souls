@@ -192,7 +192,8 @@ public final class DetachedHoningTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void armorPlateAndBowLimbPreserveWear(GameTestHelper test) {
         var player = artisan(test);
-        for (String id : List.of("steel_chestplate", "steel_bow")) {
+        for (String id : List.of("steel_chestplate", "steel_bow", "steel_crossbow")) {
+            boolean ranged = id.endsWith("bow");
             var fitted = Equipment.assemble(Fittings.core(id), new ItemStack(Items.STICK),
                 new ItemStack(Items.STRING));
             test.assertTrue(!fitted.isEmpty(), "fitted item failed to assemble: " + id);
@@ -205,12 +206,17 @@ public final class DetachedHoningTests {
             player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             AssemblyInputs.honePower(test,test.absolutePos(TABLE),player);
             var honed = player.getMainHandItem().copy();
-            test.assertTrue(Honing.read(honed).keen() == 1 && honed.getMaxDamage() > oldMax
+            test.assertTrue(Honing.read(honed).keen() == 1 && (ranged
+                    ? honed.getMaxDamage() == oldMax && honed.getDamageValue() == oldWear && Honing.power(honed) == 8
+                    : honed.getMaxDamage() > oldMax)
                 && honed.getDamageValue() > 0 && honed.getDamageValue() <= oldWear + 1,
                 "loose fitted core lost its practice or wear: " + id);
             parts.set(0, honed);
             var rebuilt = Equipment.withParts(fitted, parts);
-            test.assertTrue(!rebuilt.isEmpty() && rebuilt.getMaxDamage() > fitted.getMaxDamage()
+            test.assertTrue(!rebuilt.isEmpty() && (ranged
+                    ? rebuilt.getMaxDamage() == fitted.getMaxDamage()
+                            && dev.theancientsouls.traits.RangedTraits.damagePercent(rebuilt) == 123
+                    : rebuilt.getMaxDamage() > fitted.getMaxDamage())
                 && Honing.read(Equipment.parts(rebuilt).getFirst()).keen() == 1,
                 "honed plate or bow limb did not survive assembly: " + id);
         }

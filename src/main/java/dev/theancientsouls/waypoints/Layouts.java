@@ -39,6 +39,16 @@ final class Layouts {
         return PLANS.get(kind);
     }
     static Layouts compact(Waypoints.Kind kind) { return SMALL.get(kind); }
+    // Keep the old cache positions for chart recognition and guarded encounters.
+    static Block harvest(Waypoints.Kind kind) {
+        return switch (kind) {
+            case PRESS -> PUMPKIN;
+            case LOOM -> LIGHT_BLUE_WOOL;
+            case PAVILION, SMOKEHOUSE -> HAY_BLOCK;
+            case KILN -> CLAY;
+            default -> null;
+        };
+    }
     int height(int x,int z) { return heights[4+x+9*(z+4)]; }
 
     private Layouts finish() {

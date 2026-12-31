@@ -74,14 +74,19 @@ public final class Honing {
     }
 
     public static int power(ItemStack part) {
-        var growth = read(part);
+        return power(part, read(part));
+    }
+
+    private static int power(ItemStack part, HoningProgress growth) {
+        if (Specialization.of(part) == Specialization.SHOT) return growth.arrowDamagePercent();
         return blade(part) ? growth.headPowerPercent() : growth.powerPercent();
     }
 
     private static void improve(ItemStack part, HoningProgress next) {
         store(part, next);
         if (blade(part)) improveHead(part, next);
-        else Fittings.improveDurability(part, next);
+        // Existing bow limbs retain their saved maximum and wear. New ranks affect arrows only.
+        else if (Specialization.of(part) != Specialization.SHOT) Fittings.improveDurability(part, next);
     }
 
     /** Convert only recognized old capacities. Preserve data-pack overrides and never heal a broken part. */
@@ -90,7 +95,8 @@ public final class Honing {
         int previous = stack.getMaxDamage();
         if (previous <= 0) return;
         var progress = read(stack);
-        int bonus = blade(stack) ? progress.headDurabilityPercent() : progress.powerPercent();
+        int bonus = Specialization.of(stack) == Specialization.SHOT ? 0 :
+                blade(stack) ? progress.headDurabilityPercent() : progress.powerPercent();
         int oldLimit = Math.round(part.original * (100 + bonus) / 100f);
         if (previous != oldLimit && previous != part.original) return;
         int next = Math.round(part.current * (100 + bonus) / 100f);
@@ -238,7 +244,7 @@ public final class Honing {
                     HoningText.name(stack,Improvement.KEEN,false)));
         if (growth.specialty()>0) lines.add(msg("specialized",growth.specialty(),
                 Specialization.of(stack).description(growth.specialty())).withStyle(ChatFormatting.AQUA));
-        int power = blade(stack) ? growth.headPowerPercent() : growth.powerPercent();
+        int power = power(stack, growth);
         if (power > 0 || growth.preservationPercent() > 0)
             lines.add(HoningText.benefits(stack,power,growth.preservationPercent()));
         if (Equipment.inactive(stack)) return;

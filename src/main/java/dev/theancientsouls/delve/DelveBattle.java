@@ -102,7 +102,7 @@ public final class DelveBattle {
         var progress=DelveProgress.get(level);
         int mask=progress.replay(room)?progress.mask(room)&7:progress.mask(room);
         return new Challenge(kind,room.rank(),room.wing(),mask,
-                progress.remaining(room,level),false);
+                progress.remaining(room,level),training(level,room));
     }
 
     private static Room node(ServerLevel level,BlockPos pos) {
@@ -151,6 +151,7 @@ public final class DelveBattle {
                 || level.getServer().getPlayerList().getPlayer(player.getUUID()) != player) return false;
         var progress = DelveProgress.get(level);
         if (level.getDifficulty() == Difficulty.PEACEFUL) player.displayClientMessage(roomText(room,"peaceful"),true);
+        else if (room.wing()>=2 && training(level,room)) player.displayClientMessage(text("dormant"),true);
         else if (progress.active(room)) player.displayClientMessage(text("active"),true);
         else if (!progress.unlocked(room) && !room.arena()) player.displayClientMessage(text("cleared"),true);
         else if (!progress.unlocked(room) && !player.isShiftKeyDown()) player.displayClientMessage(text("rematch"),true);
@@ -163,6 +164,15 @@ public final class DelveBattle {
             return true;
         }
         return false;
+    }
+
+    // Only newly surveyed first-age sites start as training grounds. The same markers wake
+    // in place, including attachments loaded after the world passes the first milestone.
+    private static boolean training(ServerLevel level,Room room) {
+        if (room.realm()!=null || room.rank()!=1 || WorldPressure.stage(level)!=0) return false;
+        var pos=room.center();
+        var chunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+        return chunk!=null && DelvePiece.beginner(chunk.getExistingDataOrNull(DelveStructure.SITE.get()));
     }
 
     static int encounter(ServerLevel level,Room room) {
@@ -199,7 +209,7 @@ public final class DelveBattle {
             pack = List.of(boss);
             if (replay && !progress.rematch(room,boss,level.getGameTime())) return false;
         } else if (room.realm() != null) pack = RealmWings.create(level,room.realm(),encounter);
-        else pack = DelveWings.create(level,room.rank(),encounter);
+        else pack = DelveWings.create(level,room.rank(),encounter,training(level,room));
         if (!progress.replay(room) && !progress.start(room,pack)) return false;
         for (var mob : pack) {
             mob.addTag(GUARD);

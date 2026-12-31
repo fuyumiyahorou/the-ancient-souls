@@ -3,7 +3,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const doc = path.join(root, 'docs/MATERIALS-0.55.2.md');
+const version=fs.readFileSync(path.join(root,'gradle.properties'),'utf8').match(/^mod_version=(\d+\.\d+\.\d+)\s*$/m)[1];
+const doc = path.join(root, 'docs/MATERIALS-'+version+'.md');
 const ns = 'the_ancient_souls', res = 'src/main/resources/', src = 'src/main/java/dev/theancientsouls/';
 const read = p => fs.readFileSync(path.join(root,p), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 const json = p => JSON.parse(read(p));
@@ -423,6 +424,7 @@ function lootName(id) {
   if(group==='entities') return entity(key)||code(key);
   if(group==='blocks') return tr['block.'+ns+'.'+key]||code(key);
   if(parts[0]==='waypoints') return tr['waypoint.'+ns+'.'+parts[1]]||code(key);
+  if(parts[0]==='frontier') return '边境遗迹·'+({supplies:'入口补给',cache:'侧室',stock:'进阶侧室',span:'灾厄断桥哨塞',belfry:'诅咒钟楼',loom:'蛛母织场',tide:'沉没祭庭',signal:'远征军烽燧',labyrinth:'失落石阵迷宫'}[parts[1]]||code(key));
   if(parts[0]==='golden_court') return '黄金王庭·'+(tr['court.'+ns+'.'+parts[1]]||code(key));
   if(key.startsWith('wayfarer_ruin_')) return '古驿站·'+({cold:'寒带',hot:'炎热',temperate:'温带'})[key.split('_').pop()];
   if(key==='advanced_books') return '高级附魔书宝箱';
@@ -472,7 +474,7 @@ function use(id) {
   return [required,uses.length-required,[numbers(uses.map(u=>u.row)),...other].filter(Boolean).join('；')];
 }
 const reverse=stocks.map(id=>[category(id),label(id),source(id),...use(id)]);
-line('# 《远古之魂》0.55.2 材料与配方手册');
+line('# 《远古之魂》'+version+' 材料与配方手册');
 line('先查[金属与龙材](#金属与龙材)、[野外加工](#野外加工)或[装配与回收](#装配与回收)。想知道背包里的材料能做什么，在[材料索引](#材料索引)查名字，再搜索 R 编号定位[逐条配方](#逐条配方)。');
 line('按默认数据统计，共 **'+all.size+' 条启用配方、'+outputs.size+' 种产物 ID、'+inputs.size+' 种配方原料或标签**。另有 '+blueprints.length+' 种装配模板、'+within.size+' 种可选装配物品、'+oldGear.length+' 种原版装备回收和 '+field.length+' 道野外加工。不同附魔书、药水共用物品 ID，熔炉和高炉各算一条。');
 table(['加工方式','配方条数','不同产物 ID','所有配方各做一次的投入格数','对应产物件数'],Object.entries(methods).map(([k,name])=>{
@@ -561,5 +563,5 @@ const check=process.argv.includes('--check');
 if(check) {
   if(!fs.existsSync(doc)||fs.readFileSync(doc,'utf8').replace(/\r\n/g,'\n')!==markdown) { console.error('手册与当前数据不一致，请重新生成。'); process.exitCode=1; }
 } else fs.writeFileSync(doc,markdown);
-console.log((check?'核对':'生成')+' docs/MATERIALS-0.55.2.md：'+all.size+' 条配方，'+stocks.length+' 种投入项，'+blueprints.length+' 种模板，'+salvaged.size+' 种回收，'+issues.size+' 项待核。');
+console.log((check?'核对':'生成')+' docs/MATERIALS-'+version+'.md：'+all.size+' 条配方，'+stocks.length+' 种投入项，'+blueprints.length+' 种模板，'+salvaged.size+' 种回收，'+issues.size+' 项待核。');
 if(issues.size) { for(const s of issues) console.error('· '+s); process.exitCode=1; }

@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -15,7 +16,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
-/** Called after pick eligibility and normal loot rolls, including Fortune and prospecting. */
+/** Called after tool eligibility and normal loot rolls, including Fortune and prospecting. */
 final class PickSmelting {
     private PickSmelting() {}
 
@@ -30,13 +31,14 @@ final class PickSmelting {
         if (tool.getEnchantmentLevel(silk) > 0) return;
 
         var blockItem = state.getBlock().asItem();
+        boolean log = state.is(BlockTags.LOGS);
         ItemStack oreProduct = null;
         // Insert overflow behind the iterator cursor: never cook a result a second time.
         var drops = event.getDrops().listIterator();
         while (drops.hasNext()) {
             var entity = drops.next();
             var stack = entity.getItem();
-            if (stack.isEmpty() || !plain(stack)) continue;
+            if (stack.isEmpty() || log && !stack.is(blockItem) || !plain(stack)) continue;
             var result = cook(level, stack);
             if (result.isEmpty()) continue;
             // Own drop (including ancient debris), stone -> cobblestone -> stone,

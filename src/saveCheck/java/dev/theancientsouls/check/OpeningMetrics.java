@@ -162,7 +162,7 @@ final class OpeningMetrics {
         stock.put("bandages_spent",inv.countItem(Trauma.BANDAGE.get()));
         stock.put("patches_spent",inv.countItem(Equipment.FIELD_PATCH.get()));
         stock.put("shells_spent",inv.countItem(HuntingOpening.shell()));
-        stock.put("ore_spent",inv.countItem(Items.RAW_COPPER)+inv.countItem(Items.RAW_IRON)+inv.countItem(ExploringOpening.frostOre()));
+        stock.put("ore_spent",inv.countItem(Items.RAW_COPPER)+inv.countItem(Items.RAW_IRON));
         return stock;
     }
 

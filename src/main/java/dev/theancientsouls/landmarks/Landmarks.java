@@ -3,20 +3,28 @@ package dev.theancientsouls.landmarks;
 import dev.theancientsouls.adventure.cache.CachePlacement;
 import dev.theancientsouls.expedition.WorldPressure;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -96,11 +104,46 @@ public final class Landmarks extends Feature<NoneFeatureConfiguration> {
         this.site = site;
     }
 
+    // Surface tombs decorate before the frontier's final terrain pass. A barrel inside
+    // its footprint could displace a guard or chest. References already exist
+    // across all intersecting chunks here, including when the start is in a neighbour.
+    static boolean reserved(WorldGenLevel level, BlockPos pos) {
+        if (!(level instanceof net.minecraft.server.level.WorldGenRegion region)
+                || region.getLevel().dimension() != Level.OVERWORLD) return false;
+        var chunk = region.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        for (var ref : chunk.getAllReferences().entrySet()) {
+            if (!ref.getValue().isEmpty() && (ref.getKey() instanceof dev.theancientsouls.adventure.frontier.FrontierStructure
+                    || ref.getKey() instanceof dev.theancientsouls.delve.DelveStructure)) return true;
+        }
+        return false;
+    }
+
+    // The generator's feature ordering determines the rarity roll. Resolve it once per
+    // generator without retaining any worlds. Never use the underground feature index.
+    private static final Map<ChunkGenerator,Integer> TOMB_INDICES = Collections.synchronizedMap(new WeakHashMap<>());
+
+    @SuppressWarnings("deprecation")
+    private static int tombIndex(WorldGenLevel level, ChunkGenerator generator) {
+        return TOMB_INDICES.computeIfAbsent(generator,g -> {
+            var steps = FeatureSorter.buildFeaturesPerStep(List.copyOf(g.getBiomeSource().possibleBiomes()),
+                    holder -> g.getBiomeGenerationSettings(holder).features(), true);
+            int step = GenerationStep.Decoration.SURFACE_STRUCTURES.ordinal();
+            var tomb = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                    .get(ResourceLocation.fromNamespaceAndPath(MOD_ID,Site.TOMB.id));
+            return tomb == null || step >= steps.size() ? -1 : steps.get(step).features().indexOf(tomb);
+        });
+    }
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
-        if (level.getLevel().dimension() != site.dimension || !fits(level, origin)) return false;
+        if (level.getLevel().dimension() != site.dimension || reserved(level, origin)) return false;
+        // /place feature runs on a ServerLevel and intentionally bypasses natural spacing.
+        if (site == Site.TOMB && level instanceof WorldGenRegion
+                && !RoadsideSites.surfaceTomb(level.getSeed(), origin.getX() >> 4, origin.getZ() >> 4,
+                        tombIndex(level, context.chunkGenerator()))) return false;
+        if (!fits(level, origin)) return false;
         build(level, origin, context.random());
         return true;
     }

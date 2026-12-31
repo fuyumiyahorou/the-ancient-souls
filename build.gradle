@@ -137,7 +137,7 @@ neoForge {
                     if (saveCheck in cartographyChecks || saveCheck == 'audit52') systemProperty 'tas.mapWide', project.hasProperty('mapWide').toString()
                     if (saveCheck == 'dens') systemProperty 'tas.denRidge', project.hasProperty('denRidge').toString()
                     systemProperty 'tas.wild53', project.hasProperty('wild53').toString()
-                    ['perf55','perfLegacy','wide55','ore55','span55','survey55'].each { flag -> systemProperty 'tas.' + flag, project.hasProperty(flag).toString() }
+                    ['perf55','perfLegacy','wide55','ore55','span55','survey55','survey56'].each { flag -> systemProperty 'tas.' + flag, project.hasProperty(flag).toString() }
                     systemProperty 'tas.fieldAudit', project.hasProperty('fieldAudit').toString()
                     if (saveCheck == 'rescue') systemProperty 'tas.medicalPanel', project.hasProperty('medicalPanel').toString()
                     systemProperty 'tas.ranges', project.hasProperty('ranges').toString()

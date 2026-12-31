@@ -25,6 +25,7 @@ record HoningProgress(int practice, int keen, int resilient, int reinforcement, 
     boolean ready() { return target() > 0 && practice == target(); }
     int cost() { return reinforcement < MAX_REINFORCEMENT ? reinforcement + 1 : 0; }
     int powerPercent() { return reinforcement * 4 + keen * 3; }
+    int arrowDamagePercent() { return reinforcement * 5 + keen * 8; }
     int headDurabilityPercent() { return reinforcement * 6; }
     int headPowerPercent() { return headDurabilityPercent() + keen * 3; }
     int preservationPercent() { return resilient * 10; }

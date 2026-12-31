@@ -1,6 +1,7 @@
 package dev.theancientsouls.landmarks;
 
 import dev.theancientsouls.TheAncientSouls;
+import dev.theancientsouls.materials.Materials;
 import dev.theancientsouls.travel.Travel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,7 +44,7 @@ public final class Wayfarer55Tests {
         level.setBlock(c.west(),AIR.defaultBlockState(),2);
         t.assertTrue(WayfarerStop.build(level,c,WayfarerStop.Kind.BARK)
                 && level.getBlockState(c.west()).is(SANDSTONE)
-                && level.getBlockState(cache).is(BARREL),"bad footing or missing supplies");
+                && level.getBlockState(cache).is(Materials.DRY_BRANCHES.get()),"bad footing or missing supplies");
         t.succeed();
     }
 

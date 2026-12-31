@@ -77,6 +77,7 @@ public final class Gallery55 {
             try {
                 for (var group:List.of("Tower","Abyss","Skill","Myth","King","End","Trail","Waypoint"))
                     Class.forName("dev.theancientsouls.gallery."+group+"Sites").getMethod("collect").invoke(null);
+                dev.theancientsouls.adventure.frontier.FrontierGallery.collect();
             } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
             expect(!sites.isEmpty(),"empty gallery");
             camera=mc.options.getCameraType();

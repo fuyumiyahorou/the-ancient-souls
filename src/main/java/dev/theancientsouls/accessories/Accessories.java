@@ -179,6 +179,17 @@ public final class Accessories {
         return result;
     }
 
+    // The cached rack is replaced on commit or discarded on replace. Poll its
+    // identity without copying or comparing a full inventory each player tick.
+    static Object rackRevision(ServerPlayer p) {
+        var rack=RACKS.get(p);
+        if (rack==null && readableRoot(p)) {
+            checked(p,live(p));
+            rack=RACKS.get(p);
+        }
+        return rack;
+    }
+
     private static boolean ring(Player player, DeferredItem<Item> type) {
         if (!player.isAlive() || player.isSpectator() || player.isRemoved()
                 || player.level().isClientSide() || !player.getServer().isSameThread()) return false;

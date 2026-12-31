@@ -1,5 +1,6 @@
 package dev.theancientsouls.traits;
 
+import dev.theancientsouls.equipment.Honing;
 import dev.theancientsouls.souls.Specialties;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.monster.EnderMan;
 import dev.theancientsouls.events.EventEncounters;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -34,8 +36,14 @@ public final class RangedTraits {
         };
     }
 
-    public static int damagePercent(net.minecraft.world.item.ItemStack weapon) {
-        return 100 + bonus(MaterialTraits.ranged(weapon));
+    public static int damagePercent(ItemStack weapon) {
+        var core = MaterialTraits.rangedCore(weapon);
+        return core.isEmpty() ? 100 : damagePercent(core, MaterialTraits.trait(core));
+    }
+
+    // Both bonuses are relative to the original projectile base. Vanilla applies Power at impact.
+    private static int damagePercent(ItemStack core, MaterialTraits.Trait trait) {
+        return 100 + bonus(trait) + Honing.power(core);
     }
 
     // Specialties.aim records the skill deficit before this callback, including zero-tick transfers.
@@ -44,12 +52,15 @@ public final class RangedTraits {
         if (event.loadedFromDisk() || event.getLevel().isClientSide()
                 || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.tickCount != 0
                 || !(arrow.getOwner() instanceof LivingEntity) || Specialties.restricted(arrow)) return;
-        var trait = MaterialTraits.ranged(arrow.getWeaponItem());
-        if (trait == MaterialTraits.Trait.NONE || arrow.getPersistentData().contains(SHOT)) return;
+        if (arrow.getPersistentData().contains(SHOT)) return;
+        var core = MaterialTraits.rangedCore(arrow.getWeaponItem());
+        if (core.isEmpty()) return;
+        var trait = MaterialTraits.trait(core);
+        int percent = damagePercent(core, trait);
+        if (percent != 100) arrow.setBaseDamage(arrow.getBaseDamage() * (percent / 100.0));
         // Persist even the launch-only effects. A zero-tick arrow can be re-added after a transfer.
         switch (trait) {
             case STEEL_SHOT, DARK_STEEL_SHOT, DARK_GOLD_SHOT -> {
-                arrow.setBaseDamage(arrow.getBaseDamage() * (1 + bonus(trait) / 100.0));
                 arrow.getPersistentData().putString(SHOT, switch (trait) {
                     case DARK_STEEL_SHOT -> "dark_steel";
                     case DARK_GOLD_SHOT -> "dark_gold";
@@ -66,6 +77,9 @@ public final class RangedTraits {
                 boolean gold = trait == MaterialTraits.Trait.RED_SHOT;
                 arrow.igniteForSeconds(gold ? RED_SECONDS : EMBER_SECONDS);
                 arrow.getPersistentData().putString(SHOT, gold ? "red_gold" : "ember_steel");
+            }
+            case NONE -> {
+                if (percent != 100) arrow.getPersistentData().putString(SHOT, "trained");
             }
             default -> {}
         }

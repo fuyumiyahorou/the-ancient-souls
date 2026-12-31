@@ -111,7 +111,9 @@ public final class PickaxeTraitTests {
                 drop(t, p, Blocks.IRON_ORE, Items.IRON_INGOT);
                 drop(t, p, Blocks.DEEPSLATE_GOLD_ORE, Items.GOLD_INGOT);
                 drop(t, p, Materials.TIN_ORE.get(), Materials.TIN_INGOT.get());
-                drop(t, p, Materials.DEEPSLATE_FROST_IRON_ORE.get(), Materials.FROST_IRON_INGOT.get());
+                // The 0.55.2 ore recipes supply flux. Only the alloy blend yields a finished ingot.
+                drop(t, p, Materials.FROST_IRON_ORE.get(), Materials.FROST_FLUX.get());
+                drop(t, p, Materials.DEEPSLATE_FROST_IRON_ORE.get(), Materials.FROST_FLUX.get());
                 drop(t, p, Blocks.ANCIENT_DEBRIS, Items.NETHERITE_SCRAP);
                 drop(t, p, Blocks.STONE, Items.STONE);
                 drop(t, p, Blocks.DIAMOND_ORE, Items.DIAMOND);

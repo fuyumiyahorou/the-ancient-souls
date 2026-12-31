@@ -52,6 +52,7 @@ final class Dungeon extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         if (level.getLevel().dimension() != site.dimension) return false;
         BlockPos sample = context.origin();
+        if (Landmarks.reserved(level, sample)) return false;
         // Explicit /place feature calls bypass placement modifiers, including the rarity roll.
         if (!(level instanceof ServerLevel) && !spacing.accepts(level, context.chunkGenerator(), sample)) return false;
         // count_on_every_layer samples a random column per Nether cave. Stay in that same chunk.

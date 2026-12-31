@@ -5,6 +5,7 @@ import dev.theancientsouls.TheAncientSouls;
 import dev.theancientsouls.core.PlayerState;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.Fittings;
+import dev.theancientsouls.equipment.Honing;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -30,11 +31,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class RangedPenaltyTests {
     private static ItemStack weapon(GameTestHelper test, String id, boolean slayer) {
+        return weapon(test, id, slayer, 0);
+    }
+
+    private static ItemStack weapon(GameTestHelper test, String id, boolean slayer, int reinforcement) {
         var core = Fittings.core(id);
         var runes = test.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
         if (slayer) core.enchant(runes.getHolder(ResourceLocation.fromNamespaceAndPath(
                 TheAncientSouls.MOD_ID, "pinnacle_nature_slayer")).orElseThrow(), 1);
         if (id.equals("steel_bow")) core.enchant(runes.getHolderOrThrow(Enchantments.POWER), 1);
+        for (int i=0; i<reinforcement; i++) core = Honing.preview(core, Honing.Improvement.REINFORCE).result();
         return Equipment.assemble(core, new ItemStack(Items.STICK), new ItemStack(Items.STRING));
     }
 
@@ -45,8 +51,8 @@ public final class RangedPenaltyTests {
         var start = test.absolutePos(new BlockPos(8, 5, 8));
         player.setPos(start.getBottomCenter());
         PlayerState.setPerk(player, "slayer_nature", 2);
-        for (String id : new String[]{"steel_bow", "steel_crossbow"}) {
-            var weapon = weapon(test, id, true);
+        for (String id : new String[]{"steel_bow", "steel_crossbow"}) for (int reinforcement : new int[]{0,5}) {
+            var weapon = weapon(test, id, true, reinforcement);
             int required = Equipment.level(weapon);
             test.assertTrue(required > 1, "missing requirement " + id);
             for (int rank : new int[]{1, required}) {
@@ -68,13 +74,14 @@ public final class RangedPenaltyTests {
                 // 1.21.1 data/minecraft/enchantment/power.json adds 0.5 at level I.
                 // AbstractArrow rounds up only after multiplying the enchanted base by speed.
                 double power = id.equals("steel_bow") ? .5 : 0;
-                float raw = (float)Math.ceil(3 * ((gap == 0 ? 2.3 : 2) + power));
+                double base = gap == 0 ? (reinforcement == 5 ? 2.8 : 2.3) : 2;
+                float raw = (float)Math.ceil(3 * (base + power));
                 float expected = (raw + (gap == 0 ? 3.75f : 0)) * SkillEffects.damage(gap) / 100f * 1.06f;
                 float actual = 40 - cow.getHealth();
                 arrow.discard();
                 cow.discard();
                 test.assertTrue(Math.abs(expected - actual) < .001f,
-                        id + " gap " + gap + " expected " + expected + " got " + actual);
+                        id + " +" + reinforcement + " gap " + gap + " expected " + expected + " got " + actual);
             }
         }
         test.succeed();
@@ -114,7 +121,7 @@ public final class RangedPenaltyTests {
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "RocketGap"));
         player.setPos(test.absolutePos(new BlockPos(2, 1, 3)).getBottomCenter());
         for (boolean slayer : new boolean[]{false, true}) {
-            var weapon = weapon(test, "steel_crossbow", slayer);
+            var weapon = weapon(test, "steel_crossbow", slayer, 5);
             PlayerState.setSkill(player, "agility", 1);
             int gap = Equipment.deficit(player, weapon);
             test.assertTrue(gap > 0, "missing crossbow penalty");

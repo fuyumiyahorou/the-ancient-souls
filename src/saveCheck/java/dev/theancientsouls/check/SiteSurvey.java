@@ -86,7 +86,7 @@ final class SiteSurvey {
     private static void inspectSupplies(ServerPlayer p) {
         var level=p.serverLevel();
         var biome=level.getBiome(a).value();
-        var expected=biome.getBaseTemperature()<=.25F || biome.coldEnoughToSnow(a) ? ExploringOpening.frostOre()
+        var expected=biome.getBaseTemperature()<=.25F || biome.coldEnoughToSnow(a) ? Items.RAW_IRON
                 : biome.getBaseTemperature()>=.9F ? Items.RAW_COPPER : Items.RAW_IRON;
         var barrel=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(a);
         expect(WayfarerRuin.isCache(barrel) && barrel.getLootTable()!=null,"missing untouched site barrel");

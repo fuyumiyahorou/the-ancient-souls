@@ -34,6 +34,7 @@ public final class BeltWheel extends Screen {
     private static net.minecraft.client.player.LocalPlayer requester;
     private final int window;
     private final boolean focused=Minecraft.getInstance().isWindowActive();
+    private boolean leftShift,rightShift;
     private int ticks;
     private BeltWheel(int window) { super(text("belt")); this.window=window; }
 
@@ -128,7 +129,15 @@ public final class BeltWheel extends Screen {
     private Ring ring;
     @Override protected void init() {
         super.init();
+        long handle=minecraft.getWindow().getWindow();
+        leftShift=InputConstants.isKeyDown(handle,GLFW.GLFW_KEY_LEFT_SHIFT);
+        rightShift=InputConstants.isKeyDown(handle,GLFW.GLFW_KEY_RIGHT_SHIFT);
         layout();
+    }
+
+    private boolean depositing() {
+        return leftShift && !KEY.matches(GLFW.GLFW_KEY_LEFT_SHIFT,0)
+                || rightShift && !KEY.matches(GLFW.GLFW_KEY_RIGHT_SHIFT,0);
     }
 
     private void layout() {
@@ -149,13 +158,13 @@ public final class BeltWheel extends Screen {
         return index<0 || index>=cargo.getSlots() ? ItemStack.EMPTY : cargo.getStackInSlot(index);
     }
 
-    private void swap(double x,double y) {
+    private void transfer(double x,double y,boolean deposit) {
         var data=snapshot();
         int index=data==null ? -1 : selected(x,y,capacity(data.belt()));
         if (focused && !minecraft.isWindowActive()) { onClose(); return; }
         onClose();
-        if (data!=null && minecraft.player!=null && !slot(data,index).isEmpty())
-            PacketDistributor.sendToServer(new BeltUse.Swap(data.ticket(),index));
+        if (data!=null && minecraft.player!=null && index>=0 && (deposit || !slot(data,index).isEmpty()))
+            PacketDistributor.sendToServer(new BeltUse.Swap(data.ticket(),deposit ? BeltUse.STORE+index : index));
     }
 
     private void choose(boolean hold) {
@@ -181,26 +190,31 @@ public final class BeltWheel extends Screen {
     @Override public boolean keyPressed(int key,int scan,int mods) {
         if (key==GLFW.GLFW_KEY_ESCAPE) { onClose(); return true; }
         if (minecraft.options.keyUse.matches(key,scan)) { choose(true); return true; }
+        if (key==GLFW.GLFW_KEY_LEFT_SHIFT) { leftShift=true; return true; }
+        if (key==GLFW.GLFW_KEY_RIGHT_SHIFT) { rightShift=true; return true; }
         return super.keyPressed(key,scan,mods);
     }
 
     @Override public boolean keyReleased(int key,int scan,int mods) {
         if (KEY.matches(key,scan)) {
-            swap(minecraft.mouseHandler.xpos()*width/minecraft.getWindow().getScreenWidth(),
-                    minecraft.mouseHandler.ypos()*height/minecraft.getWindow().getScreenHeight());
+            transfer(minecraft.mouseHandler.xpos()*width/minecraft.getWindow().getScreenWidth(),
+                    minecraft.mouseHandler.ypos()*height/minecraft.getWindow().getScreenHeight(),false);
             return true;
         }
+        if (key==GLFW.GLFW_KEY_LEFT_SHIFT) { leftShift=false; return true; }
+        if (key==GLFW.GLFW_KEY_RIGHT_SHIFT) { rightShift=false; return true; }
         return super.keyReleased(key,scan,mods);
     }
 
     @Override public boolean mouseClicked(double x,double y,int button) {
+        if (button==0 && depositing()) { transfer(x,y,true); return true; }
         if (minecraft.options.keyUse.matchesMouse(button)) { choose(true,x,y); return true; }
         if (button==0) { choose(false,x,y); return true; }
         return super.mouseClicked(x,y,button);
     }
 
     @Override public boolean mouseReleased(double x,double y,int button) {
-        if (KEY.matchesMouse(button)) { swap(x,y); return true; }
+        if (KEY.matchesMouse(button)) { transfer(x,y,false); return true; }
         return super.mouseReleased(x,y,button);
     }
 
@@ -214,10 +228,15 @@ public final class BeltWheel extends Screen {
             return;
         }
         int count=capacity(data.belt()), selected=selected(mx,my,count);
+        var focus=slot(data,selected);
+        var held=minecraft.player.getMainHandItem();
+        boolean deposit=depositing();
+        String error=deposit ? BeltUse.depositError(held,focus,minecraft.player.level()) : null;
+        int highlight=!deposit ? 0xffffe199 : error==null ? 0xff87ed88 : 0xffef6b62;
         for (int i=0;i<count;i++) {
             double angle=2*Math.PI*i/count;
             int x=cx+(int)Math.round(Math.sin(angle)*radius), y=cy-(int)Math.round(Math.cos(angle)*radius);
-            int edge=selected==i?0xffffe199:0xffbfbfbf;
+            int edge=selected==i?highlight:0xffbfbfbf;
             g.fill(x-13,y-13,x+13,y+13,0xff181818);
             g.fill(x-12,y-12,x+12,y+12,edge);
             g.fill(x-10,y-10,x+10,y+10,0xff373737);
@@ -228,9 +247,12 @@ public final class BeltWheel extends Screen {
                 g.renderItemDecorations(font,stack,x-8,y-8);
             }
         }
-        g.renderItem(POUCH_BELT.toStack(),cx-8,cy-8);
-        var focus=slot(data,selected);
-        var name=focus.isEmpty()?title:focus.getHoverName();
+        if (deposit) {
+            g.renderItem(held,cx-8,cy-8);
+            g.renderItemDecorations(font,held,cx-8,cy-8);
+        } else g.renderItem(POUCH_BELT.toStack(),cx-8,cy-8);
+        var name=deposit ? (error==null ? held.getHoverName() : text(error))
+                : focus.isEmpty()?title:focus.getHoverName();
         String line=name.getString();
         int w=Math.min(width-20,font.width(line));
         Panels.label(g,font,line,cx-w/2,cy-radius-28,w,0xffffff,true);
