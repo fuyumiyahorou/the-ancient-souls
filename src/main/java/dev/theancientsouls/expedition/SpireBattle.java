@@ -341,7 +341,7 @@ public final class SpireBattle {
             if (rematch>0) drop(event,level,mob,gem(rematch));
             else {
                 drop(event,level,mob,new ItemStack(Items.DIAMOND,stage));
-                drop(event,level,mob,new ItemStack(Materials.FROST_IRON_INGOT.get(),stage));
+                drop(event,level,mob,new ItemStack(Materials.FROST_FLUX.get(),stage));
             }
         } else if (loot) {
             var prize=spoils(gate,stage);

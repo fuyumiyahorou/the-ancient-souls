@@ -10,8 +10,24 @@
           }
         ]
       }
+    },
+    "has_shell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:rock_shell"
+          }
+        ]
+      }
     }
   },
+  "requirements": [
+    [
+      "has_ingredient",
+      "has_shell"
+    ]
+  ],
   "rewards": {
     "recipes": [
       "the_ancient_souls:steel_blend"

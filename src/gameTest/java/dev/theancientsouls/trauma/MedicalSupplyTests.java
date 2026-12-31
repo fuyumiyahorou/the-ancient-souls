@@ -3,6 +3,7 @@ package dev.theancientsouls.trauma;
 import dev.theancientsouls.core.PlayerState;
 import dev.theancientsouls.materials.Materials;
 import java.util.List;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import static dev.theancientsouls.TheAncientSouls.MOD_ID;
 import static dev.theancientsouls.TheAncientSouls.MOD_ID;
 import static dev.theancientsouls.trauma.FieldMedicine.*;
 
@@ -136,6 +138,59 @@ public final class MedicalSupplyTests {
         recipe(t,PAIN_PATCH.get(),3,b,y,y,h);
         recipe(t,ADVANCED_BANDAGE.get(),6,b,b,y,y,h,Items.STRING);
         recipe(t,EMERGENCY_BANDAGE.get(),10,b,b,b,y,y,h,h,Items.LEATHER,Items.GOLDEN_CARROT);
+        t.succeed();
+    }
+
+    @GameTest(template="empty",batch="new_medical_supplies")
+    public static void renewableBandages(GameTestHelper t) {
+        var level=t.getLevel();
+        var b=Trauma.BANDAGE.get();
+        var h=Items.HONEYCOMB;
+        var y=YARROW.get();
+        for (var flower:List.of(Items.DANDELION,Items.POPPY,y)) {
+            for (var sweetener:List.of(Items.SUGAR,y)) {
+                // Reverse the order between the two grids. Both positions may accept the same yarrow.
+                recipe(t,ADVANCED_BANDAGE.get(),6,flower,b,Items.STRING,h,sweetener,b);
+                recipe(t,EMERGENCY_BANDAGE.get(),10,sweetener,b,h,b,Items.LEATHER,flower,b,h,Items.GOLDEN_CARROT);
+            }
+        }
+        for (var pack:List.of(ADVANCED_BANDAGE,EMERGENCY_BANDAGE)) {
+            var id=pack.getId();
+            var award=level.getServer().getAdvancements().get(id.withPrefix("recipes/survival/"));
+            t.assertTrue(award!=null && award.value().rewards().recipes().equals(List.of(id)),"missing unlock "+id);
+            for (var material:List.of(b,h,y)) {
+                var trigger=award.value().criteria().get("obtained");
+                t.assertTrue(trigger!=null && trigger.triggerInstance() instanceof InventoryChangeTrigger.TriggerInstance change
+                        && change.items().size()==1 && change.items().getFirst().test(new ItemStack(material)),
+                        "cannot discover "+id+" from "+material);
+            }
+            var grid=new java.util.ArrayList<ItemStack>();
+            for (var material:List.of(b,b,h,Items.POPPY,Items.SUGAR)) grid.add(new ItemStack(material));
+            if (pack==ADVANCED_BANDAGE) grid.add(new ItemStack(Items.STRING));
+            else for (var material:List.of(b,h,Items.LEATHER,Items.GOLDEN_CARROT)) grid.add(new ItemStack(material));
+            var input=CraftingInput.of(3,grid.size()/3,grid);
+            var candidate=level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow();
+            var recipe=candidate.value();
+            t.assertTrue(candidate.id().equals(id) && recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty)
+                    && recipe.assemble(input,level.registryAccess()).getDamageValue()==0,"changed ID, uses or cost "+id);
+            for (int slot=0;slot<grid.size();slot++) {
+                var original=grid.set(slot,ItemStack.EMPTY);
+                t.assertTrue(!recipe.matches(CraftingInput.of(3,grid.size()/3,grid),level),"optional cost "+id+" slot "+slot);
+                grid.set(slot,original);
+            }
+            for (var used:List.of(DRESSING,ADVANCED_BANDAGE,EMERGENCY_BANDAGE)) {
+                var spent=used.toStack();
+                spent.setDamageValue(spent.getMaxDamage()-1);
+                grid.set(0,spent);
+                t.assertTrue(!recipe.matches(CraftingInput.of(3,grid.size()/3,grid),level),"refilled "+used.getId()+" as "+id);
+            }
+            grid.set(0,new ItemStack(b));
+            grid.set(3,new ItemStack(Items.SUGAR));
+            t.assertTrue(!recipe.matches(CraftingInput.of(3,grid.size()/3,grid),level),"two sugars replaced flower "+id);
+            grid.set(3,new ItemStack(Items.DANDELION));
+            grid.set(4,new ItemStack(Items.POPPY));
+            t.assertTrue(!recipe.matches(CraftingInput.of(3,grid.size()/3,grid),level),"two flowers replaced sugar "+id);
+        }
         t.succeed();
     }
 }

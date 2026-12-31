@@ -101,7 +101,7 @@ public class DungeonTests {
         var provisions = (BarrelBlockEntity)world.getBlockEntity(supply);
         var prizes = (BarrelBlockEntity)world.getBlockEntity(vault);
         test.assertTrue(provisions.countItem(Items.AMETHYST_SHARD) == 1
-                && prizes.countItem(Materials.FROST_IRON_INGOT.get()) > 0, "loot not available");
+                && prizes.countItem(Materials.FROST_FLUX.get()) > 0, "loot not available");
         for (int slot = 0; slot < prizes.getContainerSize(); slot++)
             test.assertTrue(!GearPolicy.disabled(prizes.getItem(slot)), "disabled equipment in vault");
         prizes.clearContent();

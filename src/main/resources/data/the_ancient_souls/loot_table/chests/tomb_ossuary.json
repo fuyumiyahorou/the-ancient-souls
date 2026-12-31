@@ -10,7 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "the_ancient_souls:frost_iron_ingot"
+          "name": "the_ancient_souls:frost_flux"
         }
       ]
     },
@@ -23,7 +23,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "the_ancient_souls:core_frost_iron_boots"
+          "name": "the_ancient_souls:core_steel_boots"
         },
         {
           "type": "minecraft:item",
@@ -35,9 +35,9 @@
       "rolls": 1,
       "conditions": [{"condition": "minecraft:random_chance", "chance": 0.5}],
       "entries": [
-        {"type": "minecraft:item", "name": "the_ancient_souls:frost_iron_dagger_blade"},
-        {"type": "minecraft:item", "name": "the_ancient_souls:frost_iron_short_grip"},
-        {"type": "minecraft:item", "name": "the_ancient_souls:frost_iron_grip"}
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_dagger_blade"},
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_short_grip"},
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_grip"}
       ]
     }
   ]

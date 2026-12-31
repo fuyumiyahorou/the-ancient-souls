@@ -2,6 +2,8 @@ package dev.theancientsouls.equipment;
 
 import dev.theancientsouls.TheAncientSouls;
 import dev.theancientsouls.bosses.Bosses;
+import dev.theancientsouls.materials.Materials;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -44,6 +47,7 @@ public final class IssuedGearTests {
                     .getHolderOrThrow(Enchantments.SHARPNESS), 1);
             var gear = Equipment.withParts(sword, parts);
             var stock = Honing.materialSupply(PartGrades.key(blade)).getDefaultInstance();
+            boolean restricted = stock.is(Materials.FROST_IRON_INGOT.get()) || stock.is(Materials.EMBER_STEEL_INGOT.get());
             var oracle = RandomSource.create(5441);
             float chance = kind.equals("boss") ? .5f : kind.equals("elite") ? .25f : .1f;
             int intact = 0;
@@ -51,7 +55,8 @@ public final class IssuedGearTests {
                 oracle.nextInt(1);
                 boolean keep = oracle.nextFloat() < chance;
                 var actual = GearPolicy.salvage(gear, rng, null);
-                test.assertTrue(ItemStack.matches(actual, keep ? blade : stock), "wrong salvage " + kind + " " + actual);
+                var expected = restricted ? Materials.STEEL_INGOT.toStack() : keep ? blade : stock;
+                test.assertTrue(ItemStack.matches(actual, expected), "wrong salvage " + kind + " " + actual);
                 if (keep) intact++;
             }
             test.assertTrue(intact > 0 && intact < 64, "missing branch");
@@ -65,6 +70,43 @@ public final class IssuedGearTests {
             }, "tool ignored tier " + kind);
         }
         test.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "issued_gear")
+    public static void restrictedIssuedPartsYieldSteel(GameTestHelper test) {
+        for (var alloy : List.of("frost_iron", "ember_steel", "violet_steel", "dark_steel", "white_gold",
+                "red_gold", "violet_gold", "dark_gold", "royal", "regal", "sepulchral"))
+            checkIssuedPart(test, Equipment.create("sword", alloy), 0);
+        checkIssuedPart(test, EquipmentTemplate.SWORD.assemble(List.of(Equipment.head("sword", "iron"),
+                new ItemStack(Items.STICK), Equipment.guard("dark_gold"), new ItemStack(Items.STRING))), 3);
+        var armor = Equipment.assemble(Fittings.core("ember_steel_helmet"), WeaponGrip.create("frost_iron_grip"),
+                new ItemStack(Items.LEATHER));
+        checkIssuedPart(test, armor, 0);
+        checkIssuedPart(test, armor, 1);
+        checkIssuedPart(test, Equipment.assemble(Fittings.core("frost_iron_bow"), new ItemStack(Items.BONE),
+                new ItemStack(Items.LEATHER)), 0);
+        test.succeed();
+    }
+
+    private static void checkIssuedPart(GameTestHelper test, ItemStack original, int selected) {
+        var parts = Equipment.parts(original);
+        test.assertTrue(parts.size() > selected, "missing test part " + selected + " in " + original);
+        for (int i = 0; i < parts.size(); i++) {
+            if (i != selected) parts.get(i).setDamageValue(parts.get(i).getMaxDamage());
+        }
+        var gear = Equipment.withParts(original, parts);
+        var expected = gear.copy();
+        var random = RandomSource.create(551);
+        test.assertTrue(!gear.isEmpty() && ItemStack.matches(GearPolicy.salvage(gear, random, null), expected),
+                "changed a player item " + gear);
+        for (float chance : new float[]{0, 1}) {
+            CustomData.update(DataComponents.CUSTOM_DATA, gear, tag -> {
+                tag.putBoolean(Equipment.MOD + ":spawned", true);
+                tag.putFloat(Equipment.MOD + ":part_chance", chance);
+            });
+            test.assertTrue(ItemStack.matches(GearPolicy.salvage(gear, random, null), Materials.STEEL_INGOT.toStack()),
+                    "issued part bypass " + parts.get(selected) + " chance=" + chance);
+        }
     }
 
     @GameTest(template = "site", batch = "issued_gear")
@@ -83,12 +125,14 @@ public final class IssuedGearTests {
         var blade = parts.getFirst();
         blade.setDamageValue(8);
         var metal = Honing.supply(blade);
+        boolean restricted = metal == Materials.FROST_IRON_INGOT.get() || metal == Materials.EMBER_STEEL_INGOT.get();
         mob.setItemSlot(EquipmentSlot.MAINHAND, Equipment.withParts(sword, parts));
         var area = mob.getBoundingBox().inflate(5);
         mob.kill();
         var drops = level.getEntitiesOfClass(ItemEntity.class, area).stream().map(ItemEntity::getItem).toList();
         test.assertTrue(drops.stream().filter(stack -> stack.is(Bosses.FROST.get())).count() == 1
-                && drops.stream().filter(stack -> ItemStack.matches(stack, blade) || stack.is(metal)).count() == 1
+                && drops.stream().filter(stack -> restricted ? stack.is(Materials.STEEL_INGOT.get())
+                        : ItemStack.matches(stack, blade) || stack.is(metal)).count() == 1
                 && drops.stream().noneMatch(Equipment::isEquipment), "missing or duplicated guardian drops: " + drops);
         test.succeed();
     }
@@ -100,7 +144,7 @@ public final class IssuedGearTests {
         mob.setPos(test.absolutePos(new BlockPos(8, 3, 8)).getCenter());
         level.addFreshEntity(mob);
         var first = Equipment.create("sword", "stone");
-        var blade = Honing.preview(Equipment.head("sword", "diamond"), Honing.Improvement.REINFORCE).result();
+        var blade = Honing.preview(Equipment.head("sword", "dark_gold"), Honing.Improvement.REINFORCE).result();
         blade.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
                 .getHolderOrThrow(Enchantments.SHARPNESS), 2);
         var second = Equipment.assemble(blade, new ItemStack(Items.STICK), new ItemStack(Items.STRING));

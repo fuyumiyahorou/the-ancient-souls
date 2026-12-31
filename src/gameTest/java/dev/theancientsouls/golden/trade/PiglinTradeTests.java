@@ -5,8 +5,10 @@ import dev.theancientsouls.enchant.RuneTiers;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.Fittings;
 import dev.theancientsouls.expedition.DelveBattlePressure;
+import dev.theancientsouls.expedition.ExpeditionOres;
 import dev.theancientsouls.expedition.WorldPressure;
 import dev.theancientsouls.golden.trade.PiglinTrade.Role;
+import dev.theancientsouls.materials.Materials;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
@@ -151,28 +153,45 @@ public final class PiglinTradeTests {
             var pig=adult(t);
             PiglinTrade.data(pig).putInt("Xp",250);
             var novice=new PiglinMarket(pig);
-            t.assertTrue(novice.rank()==5 && novice.offers().stream().noneMatch(o->Equipment.isHead(o.getResult())
-                    || o.getResult().is(dev.theancientsouls.materials.Materials.STEEL_INGOT.get())),"world gate");
+            t.assertTrue(novice.rank()==5 && novice.offers().stream().noneMatch(o->o.getCostA().getCount()==12
+                    || o.getCostA().getCount()==32),"world gate");
             for(int i=0;i<9;i++) WorldPressure.record(level,"boss","trade_test_"+i,3);
             for(int i=0;i<4;i++) for(String type:new String[]{"special","elite"})
                 WorldPressure.record(level,type,"trade_test_"+i,3);
             t.assertTrue(WorldPressure.stage(level)>=3,"world stage");
-            var heads=new java.util.HashSet<net.minecraft.world.item.Item>();
+            var supplies=new ItemStack[]{Materials.STEEL_INGOT.toStack(3),ExpeditionOres.PYRE_GEM.toStack(2),
+                    new ItemStack(Items.LAPIS_LAZULI,16),Materials.FROST_FLUX.toStack(3),new ItemStack(Items.OBSIDIAN,12)};
+            var rare=new ItemStack[]{new ItemStack(Items.DIAMOND,2),new ItemStack(Items.NETHERITE_SCRAP),
+                    new ItemStack(Items.EMERALD,8),ExpeditionOres.RIME_GEM.toStack(5),ExpeditionOres.PYRE_GEM.toStack(5)};
+            var used=new CompoundTag();
+            used.putInt("alloy",2);
+            used.putInt("part",1);
+            PiglinTrade.data(pig).put("Used",used);
             for(int i=0;i<5;i++) {
                 PiglinTrade.assign(pig,Role.TRADER,i);
-                int advanced=0;
+                int advanced=0,commonOffers=0,rareOffers=0;
                 for(var offer:new PiglinMarket(pig).offers()) {
                     var result=offer.getResult();
                     t.assertTrue(offer.getCostA().is(Items.GOLD_INGOT) && offer.getCostB().isEmpty()
                             && !result.is(Items.GOLD_INGOT),"currency");
-                    if (Equipment.isHead(result)) heads.add(result.getItem());
+                    t.assertTrue(!Equipment.isHead(result) && !Equipment.isEquipment(result),"finished equipment or head");
+                    if (offer.getCostA().getCount()==12) {
+                        t.assertTrue(ItemStack.matches(result,supplies[i]) && offer.getMaxUses()==3 && offer.getUses()==2,
+                                "wrong supplies or reset stock "+i);
+                        commonOffers++;
+                    }
+                    if (offer.getCostA().getCount()==32) {
+                        t.assertTrue(ItemStack.matches(result,rare[i]) && offer.getMaxUses()==2 && offer.getUses()==1,
+                                "wrong rare goods or reset stock "+i);
+                        rareOffers++;
+                    }
                     if (result.has(DataComponents.STORED_ENCHANTMENTS))
                         for(var key:result.get(DataComponents.STORED_ENCHANTMENTS).keySet()) {
                             t.assertTrue(!RuneTiers.PINNACLE.equals(RuneTiers.tier(key)),"pinnacle");
                             if (RuneTiers.ADVANCED.equals(RuneTiers.tier(key))) advanced++;
                         }
                 }
-                t.assertTrue(advanced==1 && heads.size()==i+1,"tribe catalogue "+i);
+                t.assertTrue(advanced==1 && commonOffers==1 && rareOffers==1,"tribe catalogue "+i);
             }
         }
         t.succeed();

@@ -1,6 +1,7 @@
 package dev.theancientsouls.infernal.fortress;
 
 import dev.theancientsouls.equipment.Equipment;
+import dev.theancientsouls.materials.Materials;
 import dev.theancientsouls.equipment.GearPolicy;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -102,7 +103,7 @@ final class FortressPiece extends StructurePiece {
             // Roll now, never on opening the container or revisiting the structure.
             var random=RandomSource.create(site.seed()^pos.asLong());
             var prize=switch(role) {
-                case FortressPlan.ARMORY -> Equipment.guard(site.stage()>=4?"dark_steel":"ember_steel");
+                case FortressPlan.ARMORY -> Equipment.guard("steel");
                 case FortressPlan.MAGAZINE -> new ItemStack(Items.SPECTRAL_ARROW,5+random.nextInt(8));
                 case FortressPlan.INFIRMARY -> new ItemStack(Items.NETHER_WART,3+random.nextInt(4));
                 default -> new ItemStack(Items.IRON_INGOT,2+random.nextInt(4));
@@ -110,6 +111,7 @@ final class FortressPiece extends StructurePiece {
             barrel.setItem(0,prize);
             barrel.setItem(1,new ItemStack(Items.GOLD_NUGGET,site.stage()+random.nextInt(4)));
             barrel.setItem(2,new ItemStack(random.nextBoolean()?Items.LEATHER:Items.STRING,2+random.nextInt(3)));
+            if (role==FortressPlan.ARMORY) barrel.setItem(3,Materials.FROST_FLUX.toStack(site.stage()>=4?2:1));
             barrel.setChanged();
         }
 

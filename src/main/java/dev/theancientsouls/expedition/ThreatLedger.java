@@ -7,6 +7,7 @@ import dev.theancientsouls.delve.DelveBoss;
 import dev.theancientsouls.ecology.Elites;
 import dev.theancientsouls.ecology.RedcragDrake;
 import dev.theancientsouls.ecology.RockBeast;
+import dev.theancientsouls.materials.DrakeCatalysts;
 import dev.theancientsouls.potential.LifeRewards;
 import dev.theancientsouls.illager.army.IllagerArmy;
 import dev.theancientsouls.illager.raid.VillageSieges;
@@ -261,18 +262,23 @@ public final class ThreatLedger {
             SealDrop.place(level,mob,player,new ItemStack(SoulSeals.forDimension(identity.dimension())));
         if (threat.category.equals("boss")) {
             BossRewards.dispatch(mob,threat.id,before);
-            var life=LifeRewards.roll(before,mob.getRandom());
-            if (!life.isEmpty()) {
-                if (drops==null) SealDrop.place(level,mob,player,life);
-                else {
-                    var item=new ItemEntity(level,mob.getX(),mob.getY()+.25,mob.getZ(),life);
-                    item.setDefaultPickUpDelay();
-                    drops.add(item);
-                }
-            }
+            dropReward(level,mob,player,drops,LifeRewards.roll(before,mob.getRandom()));
         }
+        dropReward(level,mob,player,drops,DrakeCatalysts.reward(mob));
         if (team!=null) RealmPrizes.get(level).award(level,team,threat.tier,first,before);
         else if (player!=null) personalRewards(level.getServer().overworld().getGameTime(),threat,player,first,before,stack -> give(player,stack));
+    }
+
+    private static void dropReward(ServerLevel level,Mob mob,ServerPlayer player,
+                                   java.util.Collection<ItemEntity> drops,ItemStack stack) {
+        if (stack.isEmpty()) return;
+        if (drops==null) {
+            SealDrop.place(level,mob,player,stack);
+            return;
+        }
+        var item=new ItemEntity(level,mob.getX(),mob.getY()+.25,mob.getZ(),stack);
+        item.setDefaultPickUpDelay();
+        drops.add(item);
     }
 
     public static boolean validParticipant(ServerPlayer player,ServerLevel level,Mob mob) {

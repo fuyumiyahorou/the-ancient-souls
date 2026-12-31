@@ -6,7 +6,11 @@
       "conditions": {
         "items": [
           {
-            "items": "the_ancient_souls:aether_crystal"
+            "items": [
+              "the_ancient_souls:ember_steel_ingot",
+              "the_ancient_souls:aether_crystal",
+              "the_ancient_souls:chime_gem"
+            ]
           }
         ]
       }

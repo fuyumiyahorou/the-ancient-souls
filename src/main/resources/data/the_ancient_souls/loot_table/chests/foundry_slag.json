@@ -10,7 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "the_ancient_souls:ember_steel_ingot"
+          "name": "the_ancient_souls:frost_flux"
         }
       ]
     },
@@ -27,7 +27,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "the_ancient_souls:ember_steel_pickaxe_head"
+          "name": "the_ancient_souls:steel_pickaxe_head"
         }
       ]
     },

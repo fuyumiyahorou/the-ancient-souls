@@ -88,11 +88,14 @@ public final class GearPolicyTests {
     @GameTest(template="empty", batch="gear_sources")
     public static void cacheSamples(GameTestHelper t) {
         var world=t.getLevel();
+        var restricted=java.util.regex.Pattern.compile(
+                "(core_)?(frost_iron|ember_steel|violet_steel|dark_steel|(white|red|violet|dark)_gold)_.*"
+                +"|flame_gland|frost_marrow|storm_sac|umbral_marrow");
         var context=new LootParams.Builder(world).withParameter(LootContextParams.ORIGIN,BlockPos.ZERO.getCenter())
                 .create(LootContextParamSets.CHEST);
         var sources=Map.of(
                 "dungeon_supplies",Set.of("bone","bronze_dagger_blade","copper_spear_head","hard_horn","sinew","short_grip","long_shaft"),
-                "tomb_ossuary",Set.of("frost_iron_dagger_blade","frost_iron_short_grip","frost_iron_grip"),
+                "tomb_ossuary",Set.of("steel_dagger_blade","steel_short_grip","steel_grip"),
                 "foundry_slag",Set.of("steel_spear_head","steel_grip","steel_long_shaft"),
                 "sky_crossing",Set.of("enchanted_book"));
         for (var source:sources.entrySet()) {
@@ -100,16 +103,20 @@ public final class GearPolicyTests {
                     id("chests/"+source.getKey())));
             Map<String,Integer> seen=new HashMap<>();
             for (long seed=1;seed<=1024;seed++) {
-                int extras=0;
+                int extras=0,flux=0;
                 for (var stack:table.getRandomItems(context,seed)) {
                     t.assertTrue(!GearPolicy.disabled(stack)&&!Equipment.isEquipment(stack),"whole gear in chest "+stack);
+                    if (stack.is(Materials.FROST_FLUX.get())) flux+=stack.getCount();
                     String item=BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+                    t.assertTrue(!restricted.matcher(item).matches(),"restricted chest item "+item);
                     if (!source.getValue().contains(item)) continue;
                     if (item.equals("enchanted_book")) t.assertTrue(book(t,stack,"unbreaking"),"wrong crossing book");
                     seen.merge(item,stack.getCount(),Integer::sum);
                     extras+=stack.getCount();
                 }
                 t.assertTrue(extras<=1,"duplicate supplementary draw");
+                if (source.getKey().equals("tomb_ossuary") || source.getKey().equals("foundry_slag"))
+                    t.assertTrue(flux>=1 && flux<=2,"wrong flux count "+flux);
             }
             System.out.println("TAS_GEAR_CHEST seeds=1..1024 "+source.getKey()+" "+seen);
             t.assertTrue(seen.keySet().equals(source.getValue()),"missing supplies "+source);

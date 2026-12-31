@@ -1,6 +1,7 @@
 package dev.theancientsouls.expedition;
 
 import dev.theancientsouls.equipment.Equipment;
+import dev.theancientsouls.materials.Materials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -266,9 +267,9 @@ record SpireMasonry(WorldGenLevel world, BlockPos base) {
         var barrel=barrel(stores(base,floor),false);
         if (barrel==null) return;
         if (forge) {
-            String stock=stage==1?"frost_iron":stage==2?"ember_steel":(layout&2)==0?"dark_steel":"violet_steel";
-            barrel.setItem(0,Equipment.guard(stock));
+            barrel.setItem(0,Equipment.guard("steel"));
             barrel.setItem(1,new ItemStack(Items.LEATHER,1+(int)((layout>>>2)&1)));
+            barrel.setItem(2,Materials.STEEL_INGOT.toStack(stage));
         } else {
             barrel.setItem(0,new ItemStack(Items.ARROW,5+(int)((layout>>>3)&7)));
             barrel.setItem(1,new ItemStack(Items.BREAD,2+(int)((layout>>>6)&1)));

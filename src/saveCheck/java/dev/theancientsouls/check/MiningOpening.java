@@ -643,9 +643,7 @@ final class MiningOpening {
             metal="iron";
             ingot=Items.IRON_INGOT;
         } else {
-            expect(raw==ExploringOpening.frostOre(), "unknown ruin metal "+raw);
-            metal="frost_iron";
-            ingot=Materials.FROST_IRON_INGOT.get();
+            throw new IllegalStateException("unexpected ruin metal "+raw);
         }
         expect(p.getInventory().countItem(ingot)==0,"ruin run already has ingots");
         p.gameMode.useItemOn(p,p.level(),p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);

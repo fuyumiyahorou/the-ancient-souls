@@ -71,6 +71,12 @@ public final class Materials {
     public static final DeferredItem<Item> REDCRAG_SCALE = ITEMS.registerSimpleItem("redcrag_scale",
             new Item.Properties().fireResistant());
     public static final DeferredItem<Item> EMBER_CORE = ITEMS.registerSimpleItem("ember_core");
+    public static final DeferredItem<Item> FROST_FLUX = ITEMS.registerSimpleItem("frost_flux");
+    public static final DeferredItem<Item> FROST_IRON_BLEND = ITEMS.registerSimpleItem("frost_iron_blend");
+    public static final DeferredItem<Item> FLAME_GLAND = ITEMS.registerSimpleItem("flame_gland", new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> FROST_MARROW = ITEMS.registerSimpleItem("frost_marrow", new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> STORM_SAC = ITEMS.registerSimpleItem("storm_sac", new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> UMBRAL_MARROW = ITEMS.registerSimpleItem("umbral_marrow", new Item.Properties().fireResistant());
     public static final DeferredItem<Item> TIN_INGOT = ITEMS.registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> BRONZE_INGOT = ITEMS.registerSimpleItem("bronze_ingot");
     public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerSimpleItem("steel_ingot");

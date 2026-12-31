@@ -7,7 +7,6 @@ import dev.theancientsouls.travel.Travel;
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -112,16 +111,15 @@ public class WayfarerTests {
             "chests/wayfarer_ruin_" + climate.name().toLowerCase(java.util.Locale.ROOT));
         test.assertTrue(barrel.getLootTable() != null && barrel.getLootTable().location().equals(expected),
             "wrong climate supply table");
-        Item material = climate == WayfarerRuin.Climate.TEMPERATE ? Items.RAW_IRON
-            : climate == WayfarerRuin.Climate.HOT ? Items.RAW_COPPER
-            : BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(TheAncientSouls.MOD_ID, "raw_frost_iron"));
+        Item material = climate == WayfarerRuin.Climate.HOT ? Items.RAW_COPPER : Items.RAW_IRON;
         int stock = 0, charcoal = 0;
         for (int slot = 0; slot < barrel.getContainerSize(); slot++) {
             var stack = barrel.getItem(slot);
             if (stack.is(material)) stock += stack.getCount();
             if (stack.is(Items.CHARCOAL)) charcoal += stack.getCount();
         }
-        test.assertTrue(stock >= 2 && stock <= 3 && charcoal == 1,
+        int max = climate == WayfarerRuin.Climate.COLD ? 2 : 3;
+        test.assertTrue(stock >= 2 && stock <= max && charcoal == 1,
             "wrong guaranteed climate supplies stock=" + stock + " charcoal=" + charcoal);
     }
 

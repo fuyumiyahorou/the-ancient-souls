@@ -52,9 +52,14 @@ public final class EventSupplyTests {
     public static void tieredAndLegacy(GameTestHelper t) {
         var rules=WorldEvents.rules();
         t.assertTrue(rules.reward(EventKind.HUNT).is(ExpeditionItems.ECHO_SHARD.get())
-                && rules.reward(EventKind.TIDE).is(Materials.EMBER_STEEL_INGOT.get())
+                && rules.reward(EventKind.TIDE).is(Materials.FROST_FLUX.get())
                 && rules.reward(EventKind.DRIFT).is(Potential.CRYSTAL.get()),"wrong stage supplies");
-        for (var k:EventKind.values()) t.assertTrue(rules.reward(k).getCount()==1,"default amount "+k);
+        for (var k:EventKind.values()) t.assertTrue(rules.reward(k).getCount()==(k==EventKind.TIDE?2:1),"default amount "+k);
+        var previous=EventRules.decode("""
+                {"rewards":{"tide":{"item":"the_ancient_souls:ember_steel_ingot","count":1}}}
+                """,rules);
+        t.assertTrue(EventRules.decode(previous.encode(),rules).reward(EventKind.TIDE).is(Materials.EMBER_STEEL_INGOT.get()),
+                "legacy tide override lost");
         try {
             EventRules.decode("""
                     {"rewards":{"hunt":{"item":"the_ancient_souls:potential_crystal"}}}

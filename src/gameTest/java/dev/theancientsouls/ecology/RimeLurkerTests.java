@@ -1,6 +1,7 @@
 package dev.theancientsouls.ecology;
 
 import dev.theancientsouls.TheAncientSouls;
+import dev.theancientsouls.food.MobFoodDrops;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,6 +64,7 @@ public final class RimeLurkerTests {
         var mob = type.create(level, null, pos, MobSpawnType.NATURAL, false, false);
         test.assertTrue(mob != null && level.addFreshEntity(mob) && !RimeLurker.habitat(level,pos.east(2),3)
                 && !mob.getPersistentData().getBoolean(Elites.ELITE) && !mob.canFreeze(), "duplicate or elite resident");
+        level.getRandomSequence(MobFoodDrops.SEQUENCE).setSeed(6L); // retained food branch
         mob.hurt(level.damageSources().genericKill(), 1000);
         var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2));
         var meat = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(

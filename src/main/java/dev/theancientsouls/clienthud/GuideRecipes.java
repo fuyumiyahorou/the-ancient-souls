@@ -10,7 +10,6 @@ import dev.theancientsouls.materials.Materials;
 import dev.theancientsouls.primitive.PrimitiveCraft;
 import dev.theancientsouls.traits.Linings;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -208,11 +207,15 @@ final class GuideRecipes {
             case BRONZE -> alloy(mc, "bronze");
             case STEEL -> {
                 alloy(mc, "steel");
+                flux(mc);
                 alloy(mc, "violet_steel");
                 alloy(mc, "dark_steel");
                 grips(mc, "steel");
             }
-            case EMBERSTEEL -> alloy(mc, "ember_steel");
+            case EMBERSTEEL -> {
+                flux(mc);
+                alloy(mc, "ember_steel");
+            }
             case SWORD -> {
                 assembly(EquipmentTemplate.SWORD, BuiltInRegistries.ITEM.get(id("iron_sword_blade")).getDefaultInstance());
                 add(mc, "equipment/iron_sword_blade");
@@ -301,7 +304,8 @@ final class GuideRecipes {
             case MAP -> add(mc, "minecraft:map");
             case HORN -> add(mc, "hard_horn_from_goat_horn", "hard_horn");
             case FROST -> {
-                add(mc, "frost_iron_ingot_from_smelting_raw_frost_iron", "frost_iron_ingot");
+                flux(mc);
+                alloy(mc, "frost_iron");
                 grips(mc, "frost_iron");
             }
             case NETHER -> {
@@ -354,6 +358,11 @@ final class GuideRecipes {
         if (!input.isEmpty() && !result.isEmpty())
             pages.add(new Page(Component.translatable("guide." + MOD_ID + ".field." + action),
                 false, 1, List.of(List.of(input)), result));
+    }
+
+    private void flux(Minecraft mc) {
+        // Old worlds keep the recipe ID. Only the blend produces a white steel ingot.
+        add(mc, "frost_iron_ingot_from_smelting_raw_frost_iron", "frost_flux");
     }
 
     private void alloy(Minecraft mc, String metal) {
@@ -418,19 +427,8 @@ final class GuideRecipes {
         else if (recipe.getType() == RecipeType.SMELTING) station = Items.FURNACE.getDescription();
         else return;
 
-        // A narrow shaped recipe must keep the holes in each row when placed in a square grid.
-        var cells = new ArrayList<List<ItemStack>>(columns * columns);
-        for (int i = 0; i < columns * columns; i++) cells.add(List.of(ItemStack.EMPTY));
-        var ingredients = recipe.getIngredients();
-        if (width < 1 || width > columns || ingredients.size() > width * columns) return;
-        for (int i = 0; i < ingredients.size(); i++) {
-            var input = ingredients.get(i);
-            if (input.isEmpty()) continue;
-            var choices = Arrays.stream(input.getItems()).filter(item -> !item.isEmpty() && item.isItemEnabled(enabled))
-                    .filter(input::test).toList();
-            if (choices.isEmpty()) return;
-            cells.set(i / width * columns + i % width, choices);
-        }
+        var cells = GuideProgression.cells(recipe.getIngredients(), enabled, width, columns);
+        if (cells.isEmpty()) return;
         pages.add(new Page(station, loose, columns, cells, result));
         // Only relay the source from the actual, unambiguous recipe. Reloads can replace it.
         if (node==Milestone.DISHES && recipe.getType()==RecipeType.CAMPFIRE_COOKING && cells.getFirst().size()==1)
@@ -462,7 +460,7 @@ final class GuideRecipes {
     private boolean showProduct() {
         if (flow != null) return true;
         return switch (node) {
-            case WOOD, STEEL, CRYSTAL, BED, SWORD, PACK, RUNE, AXE, PICK, FIBER, FLASK,
+            case WOOD, STEEL, EMBERSTEEL, CRYSTAL, BED, SWORD, PACK, RUNE, AXE, PICK, FIBER, FLASK,
                  MAIL, POTENTIAL, BANDAGE, FROST, NETHER, END, CHARM, PRESSURE, ORES, SPIRE, MAZE,
                  SANCTUM, CITADEL, COURT, FRAMES, SETS, PINNACLE, HUNT, TIDE, DRIFT, WAYSTONE -> true;
             default -> false;
@@ -491,8 +489,9 @@ final class GuideRecipes {
     boolean turn(int direction) {
         if (size() < 2 || direction == 0) return false;
         elapsed = Math.floorMod(elapsed / STEP_MS + direction, size()) * STEP_MS;
-        // A long cookbook should not move on while the player reads the article beside it.
-        if (node==Milestone.DISHES) {
+        // Keep a manually selected ingredient list in view while reading the article.
+        if (node==Milestone.DISHES || node==Milestone.BANDAGE || node==Milestone.STEEL || node==Milestone.FROST
+                || node==Milestone.EMBERSTEEL || node==Milestone.CRYSTAL) {
             browsing=true;
             alternatives=0;
         }
@@ -534,7 +533,7 @@ final class GuideRecipes {
         ItemStack hover = ItemStack.EMPTY;
         for (int i = 0; i < page.cells.size(); i++) {
             var choices = page.cells.get(i);
-            ItemStack input = choices.get((int)((browsing ? alternatives : elapsed) / 1600 % choices.size()));
+            ItemStack input = GuideProgression.displayed(choices, browsing ? alternatives : elapsed);
             if (slot(g, input, left + i % page.columns * 18, top + i / page.columns * 18, mx, my)) hover = input;
         }
         if (page.columns == 4) g.drawCenteredString(font, "→", x + 79, y + 47, 0xffffff);

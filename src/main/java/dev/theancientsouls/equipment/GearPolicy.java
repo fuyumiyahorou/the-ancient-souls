@@ -265,17 +265,24 @@ public final class GearPolicy {
         }
     }
 
-    /** One draw among functional parts, then one draw between that specific part and its stock. */
+    /** Only issued gear is recycled. Restricted alloys never yield a usable part or their ingot. */
     static ItemStack salvage(ItemStack stack, RandomSource random, @javax.annotation.Nullable Mob owner) {
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!data.getBoolean(SPAWNED)) return stack;
         var parts = Equipment.parts(stack);
         if (parts.isEmpty()) return ItemStack.EMPTY;
         parts.removeIf(Equipment::inactive);
         if (parts.isEmpty()) return ItemStack.EMPTY;
         var part = parts.get(random.nextInt(parts.size()));
-        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         float chance = data.contains(PART_CHANCE) ? data.getFloat(PART_CHANCE)
                 : owner != null ? Rank.of(owner).dropChance : Rank.COMMON.dropChance;
-        return random.nextFloat() < chance ? part : Honing.supply(part).getDefaultInstance();
+        boolean keep = random.nextFloat() < chance;
+        return switch (PartGrades.key(part)) {
+            case "frost_iron", "ember_steel", "violet_steel", "dark_steel",
+                 "white_gold", "red_gold", "violet_gold", "dark_gold",
+                 "royal", "regal", "sepulchral" -> Materials.STEEL_INGOT.toStack();
+            default -> keep ? part : Honing.supply(part).getDefaultInstance();
+        };
     }
 
     public static boolean generated(ItemStack stack) {

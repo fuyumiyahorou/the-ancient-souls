@@ -4,6 +4,7 @@ import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.GearPolicy;
 import dev.theancientsouls.expedition.DelveBattlePressure;
 import dev.theancientsouls.expedition.WorldPressure;
+import dev.theancientsouls.materials.Materials;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -198,7 +199,8 @@ public final class InfernalFortressTests {
         var writer=new FortressPiece.Writer(level,new FortressSite(pos,2,1020));
         writer.stock(pos,FortressPlan.ARMORY);
         var box=(BarrelBlockEntity)level.getBlockEntity(pos);
-        t.assertTrue(box!=null && box.getLootTable()==null && Equipment.isGuard(box.getItem(0)),"static part");
+        t.assertTrue(box!=null && box.getLootTable()==null && ItemStack.matches(box.getItem(0),Equipment.guard("steel"))
+                && box.countItem(Materials.FROST_FLUX.get())==1,"static armory supplies");
         box.clearContent();
         new FortressPiece.Writer(level,new FortressSite(pos,5,1020)).stock(pos,FortressPlan.ARMORY);
         t.assertTrue(box.isEmpty() && level.getBlockEntity(pos)==box,"restocked after stage change");

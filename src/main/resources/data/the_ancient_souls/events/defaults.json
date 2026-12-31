@@ -9,7 +9,7 @@
   "cap": 0.2,
   "rewards": {
     "hunt": { "item": "the_ancient_souls:echo_shard", "count": 1 },
-    "tide": { "item": "the_ancient_souls:ember_steel_ingot", "count": 1 },
+    "tide": { "item": "the_ancient_souls:frost_flux", "count": 2 },
     "drift": { "item": "the_ancient_souls:potential_crystal", "count": 1 }
   }
 }

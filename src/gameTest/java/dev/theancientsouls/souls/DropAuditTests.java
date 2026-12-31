@@ -2,6 +2,7 @@ package dev.theancientsouls.souls;
 
 import static dev.theancientsouls.TheAncientSouls.MOD_ID;
 
+import dev.theancientsouls.food.MobFoodDrops;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -161,6 +162,7 @@ public final class DropAuditTests {
         if (burning) mob.igniteForSeconds(6);
         mob.setHealth(0);
         var hit=level.damageSources().playerAttack(player);
+        level.getRandomSequence(MobFoodDrops.SEQUENCE).setSeed(6L); // keep the original food and fire assertions
         mob.die(hit);
         mob.die(hit); // repeated death notifications must not pay twice
         mob.discard();

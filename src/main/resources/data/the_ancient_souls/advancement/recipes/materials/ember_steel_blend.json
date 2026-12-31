@@ -6,7 +6,12 @@
       "conditions": {
         "items": [
           {
-            "items": "the_ancient_souls:ember_core"
+            "items": [
+              "the_ancient_souls:steel_ingot",
+              "the_ancient_souls:frost_flux",
+              "the_ancient_souls:flame_gland",
+              "the_ancient_souls:ember_core"
+            ]
           }
         ]
       }

@@ -250,9 +250,15 @@ public class OpeningTests {
         var copper = new ItemStack(Items.COPPER_INGOT);
         var steel = Materials.STEEL_INGOT.toStack();
         var bronzeBlend = craft(test, 2, copper, copper, copper, Materials.TIN_INGOT.toStack());
-        var steelBlend = craft(test, 2, new ItemStack(Items.IRON_INGOT), new ItemStack(Items.CHARCOAL));
-        var emberBlend = craft(test, 2, steel, steel, Materials.EMBER_CORE.toStack(), ItemStack.EMPTY);
-        test.assertTrue(bronzeBlend.getCount() == 4 && steelBlend.getCount() == 1 && emberBlend.getCount() == 2,
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var charcoal = new ItemStack(Items.CHARCOAL);
+        var shell = test.getLevel().registryAccess().registryOrThrow(Registries.ITEM).getOptional(
+                ResourceLocation.fromNamespaceAndPath(TheAncientSouls.MOD_ID, "rock_shell")).orElseThrow();
+        var steelBlend = craft(test, 3, iron, iron, charcoal, iron, iron, charcoal,
+                ItemStack.EMPTY, new ItemStack(shell), ItemStack.EMPTY);
+        var emberBlend = craft(test, 3, steel, steel, Materials.EMBER_CORE.toStack(), steel, steel,
+                Materials.FLAME_GLAND.toStack(), ItemStack.EMPTY, Materials.FROST_FLUX.toStack(), ItemStack.EMPTY);
+        test.assertTrue(bronzeBlend.getCount() == 4 && steelBlend.getCount() == 4 && emberBlend.getCount() == 4,
                 "alloy inputs and yields diverged");
         smelt(test, bronzeBlend, Materials.BRONZE_INGOT.get());
         smelt(test, steelBlend, Materials.STEEL_INGOT.get());

@@ -153,9 +153,9 @@ public final class GuardianRouteTests {
                 new Site(server.getLevel(Level.END), "crystal_hollow", Blocks.END_STONE,
                         o.north(5), o.offset(-5, -5, -1), o.offset(5, -5, -5), Items.SHULKER_SHELL, EntityType.PHANTOM),
                 new Site(server.getLevel(Level.NETHER), "ruined_foundry", Blocks.NETHERRACK,
-                        o.offset(2, 0, -4), o.offset(4, 0, 5), o.offset(-5, -5, -5), Materials.EMBER_STEEL_INGOT.get(), EntityType.BLAZE),
+                        o.offset(2, 0, -4), o.offset(4, 0, 5), o.offset(-5, -5, -5), Materials.FROST_FLUX.get(), EntityType.BLAZE),
                 new Site(world, "snow_tomb", Blocks.STONE,
-                        o.offset(0, -6, -5), o.offset(-5, -6, 1), o.offset(5, -6, 6), Materials.FROST_IRON_INGOT.get(), EntityType.STRAY));
+                        o.offset(0, -6, -5), o.offset(-5, -6, 1), o.offset(5, -6, 6), Materials.FROST_FLUX.get(), EntityType.STRAY));
         // GameTestServer runs hundreds of ticks during cold End/Nether generation. Load the
         // fixture terrain before starting the wait for the separate entity-section reads.
         // FULL visibility is enough for tracking the guardians; no ticking neighbours needed.

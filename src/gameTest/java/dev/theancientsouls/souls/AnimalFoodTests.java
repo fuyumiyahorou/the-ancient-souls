@@ -3,6 +3,7 @@ package dev.theancientsouls.souls;
 import dev.theancientsouls.equipment.Equipment;
 import dev.theancientsouls.equipment.EquipmentTemplate;
 import dev.theancientsouls.expedition.Visitor;
+import dev.theancientsouls.food.MobFoodDrops;
 import net.minecraft.tags.EnchantmentTags;
 import java.util.List;
 import java.util.Set;
@@ -109,6 +110,7 @@ public final class AnimalFoodTests {
                 t.assertTrue(mob.isOnFire(),"burn fixture not burning");
             }
             var hit=killer==null?level.damageSources().fall():level.damageSources().playerAttack(killer);
+            level.getRandomSequence(MobFoodDrops.SEQUENCE).setSeed(6L); // exercise eligible drops with food retained
             mob.setHealth(0);
             mob.die(hit);
             mob.die(hit);

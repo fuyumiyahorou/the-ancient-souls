@@ -45,14 +45,14 @@ public class MetalRoutesTests {
     private static ItemStack smelt(GameTestHelper test, ItemStack raw) {
         var world = test.getLevel();
         var input = new SingleRecipeInput(raw);
-        return world.getRecipeManager().getRecipeFor(RecipeType.SMELTING,input,world).orElseThrow()
+        return world.getRecipeManager().getRecipeFor(RecipeType.SMELTING,input,world).orElseThrow(()->new IllegalStateException("Missing smelting recipe for "+raw))
                 .value().assemble(input,world.registryAccess());
     }
 
     private static void assemble(GameTestHelper test, FakePlayer player, ItemStack one, ItemStack two, String kind) {
         var world = test.getLevel();
         var ingredients = CraftingInput.of(1,2,List.of(one,two));
-        var blade = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,ingredients,world).orElseThrow()
+        var blade = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,ingredients,world).orElseThrow(()->new IllegalStateException("Missing blade recipe for "+one+" and "+two))
                 .value().assemble(ingredients,world.registryAccess());
         var expected = Equipment.parts(Equipment.create("sword",kind)).getFirst();
         test.assertTrue(ItemStack.matches(blade,expected),"wrong blade " + blade);
@@ -72,9 +72,9 @@ public class MetalRoutesTests {
                 && player.getInventory().countItem(Materials.PLANT_FIBER.get())==1
                 && player.getInventory().countItem(blade.getItem())==1 && menu.stationInputs().isEmpty(),
                 "incomplete sword did not refund exactly one of each deposited part");
-        var fittings = CraftingInput.of(2,2,List.of(Materials.STONE_BLANK.toStack(),ItemStack.EMPTY,
-                Materials.PLANT_FIBER.toStack(),Materials.PLANT_FIBER.toStack()));
-        var guard = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,fittings,world).orElseThrow()
+        var fittings = CraftingInput.of(2,1,List.of(Materials.STONE_BLANK.toStack(),new ItemStack(Items.STRING)));
+        var guard = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,fittings,world)
+                .orElseThrow(()->new IllegalStateException("Missing stone guard recipe"))
                 .value().assemble(fittings,world.registryAccess());
         test.assertTrue(ItemStack.matches(guard, Equipment.guard("stone")), "wrong sword guard recipe");
         player.getInventory().add(guard);
@@ -154,8 +154,20 @@ public class MetalRoutesTests {
     public static void recoveredFrostIron(GameTestHelper test) {
         var player = start(test);
         var raw = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(TheAncientSouls.MOD_ID,"raw_frost_iron"));
-        var piece = smelt(test,loot(test,"snow_tomb",raw));
-        var ingot = loot(test,"tomb_ossuary",Materials.FROST_IRON_INGOT.get());
-        assemble(test,player,piece,ingot,"frost_iron");
+        var flux = smelt(test,loot(test,"snow_tomb",raw));
+        var recovered = loot(test,"tomb_ossuary",Materials.FROST_FLUX.get());
+        test.assertTrue(ItemStack.matches(flux,recovered),"recovered and refined flux differ");
+        var steel = Materials.STEEL_INGOT;
+        var grid = CraftingInput.of(3,3,List.of(steel.toStack(),flux,steel.toStack(),new ItemStack(Items.SNOWBALL),
+                ItemStack.EMPTY,Materials.FROST_MARROW.toStack(),steel.toStack(),ItemStack.EMPTY,steel.toStack()));
+        var world = test.getLevel();
+        var blend = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,grid,world).orElseThrow(()->new IllegalStateException("Missing alloy recipe for "+grid.items()))
+                .value().assemble(grid,world.registryAccess());
+        test.assertTrue(blend.is(Materials.FROST_IRON_BLEND.get()) && blend.getCount()==4,"missing frost iron blend");
+        var first = smelt(test,blend.split(1));
+        var second = smelt(test,blend.split(1));
+        test.assertTrue(first.is(Materials.FROST_IRON_INGOT.get()) && ItemStack.matches(first,second)
+                && blend.getCount()==2,"white steel output");
+        assemble(test,player,first,second,"frost_iron");
     }
 }

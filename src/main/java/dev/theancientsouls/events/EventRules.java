@@ -23,14 +23,15 @@ public record EventRules(boolean enabled, int grace, int cooldown, int warning, 
                          double multiplier, double cap, Map<EventKind, Reward> rewards) {
     private static final ResourceLocation PATH = ResourceLocation.fromNamespaceAndPath(MOD_ID, "events/defaults.json");
     private static final Map<String, EventKind> SUPPLIES = Map.of(
-            MOD_ID + ":echo_shard", EventKind.HUNT, MOD_ID + ":ember_steel_ingot", EventKind.TIDE,
+            MOD_ID + ":echo_shard", EventKind.HUNT, MOD_ID + ":frost_flux", EventKind.TIDE,
+            MOD_ID + ":ember_steel_ingot", EventKind.TIDE,
             MOD_ID + ":potential_crystal", EventKind.DRIFT);
     private static final Set<String> ALLOWED = Set.of("minecraft:leather", "minecraft:magma_cream",
             "minecraft:chorus_fruit", "minecraft:rabbit_hide", "minecraft:blaze_powder", "minecraft:ender_pearl",
             "minecraft:amethyst_shard", "minecraft:ghast_tear");
     public static final EventRules DEFAULTS = new EventRules(true, 72000, 48000, 1200, 6000, 96, 1.25, .20,
             Map.of(EventKind.HUNT, new Reward(MOD_ID + ":echo_shard", 1),
-                   EventKind.TIDE, new Reward(MOD_ID + ":ember_steel_ingot", 1),
+                   EventKind.TIDE, new Reward(MOD_ID + ":frost_flux", 2),
                    EventKind.DRIFT, new Reward(MOD_ID + ":potential_crystal", 1)));
 
     public record Reward(String item, int count) {

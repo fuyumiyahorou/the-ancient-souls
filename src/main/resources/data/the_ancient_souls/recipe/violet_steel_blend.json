@@ -3,20 +3,29 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:ingots/steel"
+      "item": "the_ancient_souls:steel_ingot"
     },
     {
-      "tag": "c:ingots/steel"
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:frost_flux"
+    },
+    {
+      "item": "the_ancient_souls:storm_sac"
     },
     {
       "item": "minecraft:amethyst_shard"
-    },
-    {
-      "item": "minecraft:redstone"
     }
   ],
   "result": {
     "id": "the_ancient_souls:violet_steel_blend",
-    "count": 2
+    "count": 4
   }
 }

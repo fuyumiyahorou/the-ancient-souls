@@ -10,6 +10,7 @@ import dev.theancientsouls.expedition.DelveBattlePressure;
 import dev.theancientsouls.expedition.SoulSeals;
 import dev.theancientsouls.expedition.TribalGenerationTests.StructureWindow;
 import dev.theancientsouls.expedition.WorldPressure;
+import dev.theancientsouls.food.MobFoodDrops;
 import dev.theancientsouls.materials.Materials;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.nio.file.Files;
@@ -222,6 +223,7 @@ public final class VoidNestTests {
                 q.setPos(base.getBottomCenter().add(3,0,0));
                 restored.invulnerableTime=0;
                 var source=q.damageSources().playerAttack(q);
+                level.getRandomSequence(MobFoodDrops.SEQUENCE).setSeed(6L); // retain food to check location and eligibility
                 t.assertTrue(restored.hurt(source,10000) && !restored.isAlive(),"lethal hit failed "+i+" hp="+restored.getHealth());
                 t.assertTrue(read.cleared(base) && NestClaims.enterNest(level,base,ancient)==null,
                         "defeat did not exhaust nest "+i+" active="+restored.isAddedToLevel()+" home="+restored.home());

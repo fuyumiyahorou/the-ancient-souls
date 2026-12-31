@@ -15,8 +15,6 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.Monster;
@@ -52,10 +50,6 @@ final class ExploringOpening {
     private static boolean warmed, warming, lit, changed, treated;
     private static int legs;
 
-    static Item frostOre() {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("the_ancient_souls","raw_frost_iron"));
-    }
-
     static void prepare(ServerPlayer p) {
         var stone=Materials.STONE_BLANK.get();
         var fiber=Materials.PLANT_FIBER.get();
@@ -65,7 +59,7 @@ final class ExploringOpening {
         expect(inv.countItem(Materials.ASSEMBLY_TABLE.get().asItem())==1 && inv.countItem(fiber)>=1
                 && inv.countItem(Items.STICK)>=5 && inv.items.stream().anyMatch(Equipment::isGuard),
                 "missing ruin supplies");
-        expect(inv.countItem(Items.RAW_COPPER)+inv.countItem(Items.RAW_IRON)+inv.countItem(frostOre())==0,
+        expect(inv.countItem(Items.RAW_COPPER)+inv.countItem(Items.RAW_IRON)==0,
                 "carrying metal before exploring");
         p.inventoryMenu.broadcastChanges();
         System.out.println("TAS_RUIN_PACK elapsed="+(p.level().getGameTime()-start)+" sticks="+inv.countItem(Items.STICK)
@@ -297,7 +291,7 @@ final class ExploringOpening {
                     expect(!menu.getSlot(i).hasItem(),"cache fuel did not transfer");
                     continue;
                 }
-                if(!stack.is(Items.RAW_COPPER) && !stack.is(Items.RAW_IRON) && !stack.is(frostOre())) continue;
+                if(!stack.is(Items.RAW_COPPER) && !stack.is(Items.RAW_IRON)) continue;
                 if(ore==null) ore=stack.getItem();
                 expect(stack.is(ore),"mixed metal cache");
                 menu.clicked(i,0,ClickType.QUICK_MOVE,p);

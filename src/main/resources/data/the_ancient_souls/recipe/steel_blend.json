@@ -6,11 +6,29 @@
       "tag": "c:ingots/iron"
     },
     {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
       "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:rock_shell",
+      "components": {},
+      "strict": true
     }
   ],
   "result": {
     "id": "the_ancient_souls:steel_blend",
-    "count": 1
+    "count": 4
   }
 }

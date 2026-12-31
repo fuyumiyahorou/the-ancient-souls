@@ -8,7 +8,7 @@ try {
     $properties = ConvertFrom-StringData -StringData ((Get-Content gradle.properties -Encoding utf8 |
         Where-Object { $_ -match '^mod_version=' }) -join "\n")
     $version = $properties.mod_version
-    if (!$ModelsOnly -and $version -in '0.47.0','0.47.1','0.48.0','0.49.0','0.50.0','0.51.0','0.52.0','0.53.0','0.53.1','0.54.0','0.54.1','0.54.2','0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1') { $GameplayOnly = $true }
+    if (!$ModelsOnly -and $version -in '0.47.0','0.47.1','0.48.0','0.49.0','0.50.0','0.51.0','0.52.0','0.53.0','0.53.1','0.54.0','0.54.1','0.54.2','0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1','0.55.2') { $GameplayOnly = $true }
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Missing release version' }
     $jar = Get-Item "build/libs/the_ancient_souls-$version.jar"
     $archive = [System.IO.Compression.ZipFile]::OpenRead($jar.FullName)
@@ -313,6 +313,13 @@ try {
               $data += "data/the_ancient_souls/$folder/drake_$layer.json"
           }
       }
+      if ([version]$version -ge [version]'0.55.2') {
+          $data += 'dev/theancientsouls/materials/DrakeCatalysts.class','dev/theancientsouls/food/MobFoodDrops.class',
+              'data/the_ancient_souls/recipe/frost_iron_blend.json'
+          foreach ($id in 'flame_gland','frost_marrow','storm_sac','umbral_marrow','frost_flux','frost_iron_blend') {
+              $data += "assets/the_ancient_souls/textures/item/materials/$id.png","assets/the_ancient_souls/models/item/$id.json"
+          }
+      }
       foreach ($entry in $kitEntries + $data + @('dev/theancientsouls/equipment/KitArmor.class',
           'dev/theancientsouls/traits/RangedTraits.class','dev/theancientsouls/mixin/SkeletonPoseMixin.class',
           'dev/theancientsouls/mixin/RangedHandMixin.class')) {
@@ -321,7 +328,7 @@ try {
       Write-Output "Verified $($kitEntries.Count) equipment assets, $($recipes.Count) fitting recipes"
       $art = Import-Csv -LiteralPath docs/item-art.csv
       $images = @($names | Where-Object { $_ -match '^assets/the_ancient_souls/textures/item/(?!kit/).+\.png$' })
-      $expectedSprites = if ([version]$version -ge [version]'0.54.6') {733} elseif ([version]$version -ge [version]'0.53.1') {731} elseif ([version]$version -ge [version]'0.53.0') {708} elseif ([version]$version -ge [version]'0.52.0') {684} else {591}
+      $expectedSprites = if ([version]$version -ge [version]'0.55.2') {739} elseif ([version]$version -ge [version]'0.54.6') {733} elseif ([version]$version -ge [version]'0.53.1') {731} elseif ([version]$version -ge [version]'0.53.0') {708} elseif ([version]$version -ge [version]'0.52.0') {684} else {591}
       if ($art.Count -ne $expectedSprites -or $images.Count -ne $art.Count -or ($art.texture | Sort-Object -Unique).Count -ne $expectedSprites) { throw 'Invalid sprite manifest or item texture count' }
       foreach ($row in $art) {
           $asset = "assets/the_ancient_souls/textures/item/$($row.texture).png"
@@ -447,7 +454,7 @@ try {
     }
     $atlasVersion = if (!$GameplayOnly) { $version } elseif ([version]$version -ge [version]'0.53.0') { '0.53.0' } else { '0.46.3' }
     & (Join-Path $PSScriptRoot 'Write-MobAtlas.ps1') -Check -Version $atlasVersion
-    if ($GameplayOnly -and $version -in '0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1') {
+    if ($GameplayOnly -and $version -in '0.54.3','0.54.4','0.54.5','0.54.6','0.55.0','0.55.1','0.55.2') {
         # These fixes have release notes but no new screenshot gallery.
         if (!(Test-Path -LiteralPath "docs/RELEASE-$version.md")) { throw 'Missing patch release notes' }
     } elseif ($GameplayOnly) {

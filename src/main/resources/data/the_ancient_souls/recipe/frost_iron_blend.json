@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:steel_ingot"
+    },
+    {
+      "item": "the_ancient_souls:frost_flux"
+    },
+    {
+      "item": "the_ancient_souls:frost_marrow"
+    },
+    {
+      "item": "minecraft:snowball"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:frost_iron_blend",
+    "count": 4
+  }
+}

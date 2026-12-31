@@ -177,7 +177,8 @@ public final class TrialSpireTests {
         }
         site.reload();
         t.assertTrue(site.enter(p,7)==null && TrialSpire.cleared(site.chunk,7)
-                && site.count(ExpeditionItems.SPIRE_SEAL.get())==1 && site.count(Materials.FROST_IRON_INGOT.get())==2
+                && site.count(ExpeditionItems.SPIRE_SEAL.get())==1 && site.count(Materials.FROST_FLUX.get())==2
+                && site.count(Materials.FROST_IRON_INGOT.get())==0
                 && site.count(Items.GOLD_INGOT)-salvagedGold==4 && site.count(Items.LEATHER)>=4
                 && TrialSpire.mask(TrialSpire.record(site.chunk))==255
                 && level.getEntitiesOfClass(ItemEntity.class,new AABB(base).inflate(7,43,7))
@@ -240,7 +241,8 @@ public final class TrialSpireTests {
             new SpireMasonry(level,base).build(workshop,3,workshop-1);
             var stock=(BarrelBlockEntity)level.getBlockEntity(SpireMasonry.stores(base,workshop));
             var rations=(BarrelBlockEntity)level.getBlockEntity(SpireMasonry.stores(base,3-workshop));
-            t.assertTrue(stock!=null && rations!=null && Equipment.isGuard(stock.getItem(0))
+            t.assertTrue(stock!=null && rations!=null && stock.getItem(0).is(Equipment.guard("steel").getItem())
+                    && stock.countItem(Materials.STEEL_INGOT.get())==3
                     && rations.getItem(0).is(Items.ARROW) && stock.getLootTable()==null
                     && level.getBlockState(base.offset(-3,1+5*workshop,3)).is(Blocks.SMITHING_TABLE)
                     && level.getBlockState(base.offset(-3,1+5*(3-workshop),3)).is(Blocks.FLETCHING_TABLE),
@@ -339,7 +341,7 @@ public final class TrialSpireTests {
                     && player.getInventory().countItem(Items.EMERALD)==0
                     && player.getInventory().countItem(ExpeditionItems.ECHO_SHARD.get())==0
                     && site.count(ExpeditionItems.SPIRE_SEAL.get())==0 && site.count(Items.DIAMOND)==0
-                    && site.count(Materials.FROST_IRON_INGOT.get())==0
+                    && site.count(Materials.FROST_IRON_INGOT.get())==0 && site.count(Materials.FROST_FLUX.get())==0
                     && level.getBlockState(site.base.offset(-1,4,-6)).is(Blocks.LADDER),
                     "world credit or no-loot rule");
         } finally {

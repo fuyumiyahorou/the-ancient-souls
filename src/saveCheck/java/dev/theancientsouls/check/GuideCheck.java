@@ -7,6 +7,8 @@ import dev.theancientsouls.clienthud.AlmanacScreen;
 import dev.theancientsouls.clienthud.BalanceScreen;
 import dev.theancientsouls.clienthud.GuideScreen;
 import dev.theancientsouls.core.PlayerState;
+import dev.theancientsouls.equipment.Equipment;
+import dev.theancientsouls.equipment.EquipmentTemplate;
 import dev.theancientsouls.guide.Milestone;
 import dev.theancientsouls.food.harvest.HarvestTable;
 import dev.theancientsouls.materials.Materials;
@@ -54,6 +56,26 @@ final class GuideCheck {
     private static int figure = -1;
     private static boolean drawn, covered;
 
+    private static void checkAlloyFigure(GuideScreen view, Milestone node) {
+        String[] sequence = switch (node) {
+            case STEEL -> new String[]{"steel_blend","steel_ingot","frost_flux","violet_steel_blend",
+                    "violet_steel_ingot","dark_steel_blend","dark_steel_ingot","steel_grip","steel_long_shaft","steel_short_grip"};
+            case FROST -> new String[]{"frost_flux","frost_iron_blend","frost_iron_ingot",
+                    "frost_iron_grip","frost_iron_long_shaft","frost_iron_short_grip"};
+            case EMBERSTEEL -> new String[]{"frost_flux","ember_steel_blend","ember_steel_ingot"};
+            case CRYSTAL -> new String[]{"white_gold_blend","white_gold_ingot","red_gold_blend","red_gold_ingot",
+                    "violet_gold_blend","violet_gold_ingot","dark_gold_blend","dark_gold_ingot"};
+            default -> null;
+        };
+        if (sequence == null) return;
+        var product = view.recipeProduct();
+        var expected = sequence[view.recipeIndex()];
+        int count = expected.endsWith("_gold_blend") ? 2 : expected.endsWith("_blend") ? 4 : 1;
+        expect(BuiltInRegistries.ITEM.getKey(product.getItem()).equals(
+                ResourceLocation.fromNamespaceAndPath("the_ancient_souls",expected)) && product.getCount()==count,
+                "alloy figure "+node+" "+view.recipeIndex()+" expected "+count+" "+expected+" got "+product);
+    }
+
     private static void afterRender(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post event) {
         if (stage==6 && event.getScreen() instanceof GuideScreen view && view.selectedNode()!=null
                 && view.recipeIndex()==figure) drawn=true;
@@ -65,7 +87,10 @@ final class GuideCheck {
         var view=screen(mc);
         int total=view.recipeSteps();
         if (covered) return false;
-        if (figure>=0) rendered++;
+        if (figure>=0) {
+            checkAlloyFigure(view,node);
+            rendered++;
+        }
         if (total>1) {
             int w=Math.min(436,view.width-8);
             int next=(figure+1)%total;
@@ -132,15 +157,15 @@ final class GuideCheck {
         return switch (node) {
             case STONE, WATER, TREAT, SOUL, SKILL, PERK, MEMORIAL, TRAVEL, SCALE, EMBER, WING, GUARDIAN -> 0;
             case TABLE, IRON, CLAY, LEDGER, RUNE, RECYCLE, MAP, WAYSTONE, HORN, END, SPIRE, COURT, POTENTIAL, STANDARD, ADVANCED, HUNT, TIDE, DRIFT -> 1;
-            case FIRE, CLEAN, BRONZE, NETHER, EMBERSTEEL, SANCTUM, CITADEL -> 2;
-            case FIBER, WOOD, FLASK, BED, MEAL, PACK, PRESSURE -> 3;
-            case AXE, PICK, FROST, FRAMES -> 4;
+            case FIRE, CLEAN, BRONZE, NETHER, SANCTUM, CITADEL, PACK -> 2;
+            case FIBER, WOOD, FLASK, BED, MEAL, PRESSURE, EMBERSTEEL -> 3;
+            case AXE, PICK, FRAMES -> 4;
             case ORES, MAZE, SETS, PINNACLE -> 5;
-            case MAIL -> 6;
+            case MAIL, FROST -> 6;
             case BANDAGE -> 8;
             case CHARM, CRYSTAL -> 8;
-            case STEEL -> 9;
-            case SWORD -> 12;
+            case STEEL -> 10;
+            case SWORD -> 15;
             case STAGES,CREDIT,AFFINITIES,SLAYERS,WINGSITES,BLOOD_MOON,LOCAL_EVENTS,
                  SIEGE,WAR_KING,TRIBES,TOMBS,OUTER,HUNTERS,INFERNAL,
                  EAST,TAMING,FLIGHT,GREATER_RUNES,SEALS,ARCHIVE,GATE,
@@ -151,8 +176,9 @@ final class GuideCheck {
             case RELICS -> 5;
             case CROPS -> 9;
             case DISHES -> 18 + HarvestTable.wildIngredients().size() + HarvestTable.wildRecipes().size();
-            case BLUEPRINTS -> 26;
-            case FITTINGS -> 102;
+            case BLUEPRINTS -> 1 + EquipmentTemplate.values().length;
+            // The flow diagram precedes 101 armour/bow cores and three shield shapes per material.
+            case FITTINGS -> 1 + 101 + 3 * Equipment.materials().size();
         };
     }
     private static Button arrow(GuideScreen screen,String label) {
@@ -218,8 +244,10 @@ final class GuideCheck {
                 expect(++turns<=32 && view.mouseScrolled(view.width/2-52,view.height/2,0,-1),"set comparison scroll");
             expect(turns>=2 && view.selectedNode()==SETS,"missing armor chart");
             checkHint(mc,"sets.hint",node);
-        } else if (node==ORES) {
-            expect(view.mouseScrolled((view.width+w)/2-65,view.height/2,0,-1),"ore field example");
+        } else if (node==ORES || node==STEEL || node==FROST || node==EMBERSTEEL) {
+            int example=node==STEEL ? 3 : 1;
+            for (int i=0;i<example;i++)
+                expect(view.mouseScrolled((view.width+w)/2-65,view.height/2,0,-1),"guide example "+node);
         }
     }
     private static void read(Minecraft mc, Milestone node) {
@@ -379,7 +407,7 @@ final class GuideCheck {
                 if (remaining>0 || chapter>=0) {
                     if (previous == STAGES || previous == AFFINITIES || previous == FITTINGS || previous == DISHES
                             || previous == GATE || previous == FLIGHT || previous == CRYSTAL || previous == STEEL || previous == WOOD
-                            || previous == MAIL || previous == PERK || previous == RUNE
+                            || previous == FROST || previous == EMBERSTEEL || previous == MAIL || previous == PERK || previous == RUNE
                             || previous == HUNT || previous == TIDE || previous == DRIFT || previous == ORES
                             || previous == MAZE || previous == SETS || previous == POTENTIAL || previous == PINNACLE) shot(mc,previous.key());
                     if (previous!=null) mc.screen.onClose();
@@ -409,7 +437,8 @@ final class GuideCheck {
                 expect(pageWidth<=42 && figureWidth<=49,
                         "guide counters overflow: text="+pageWidth+"/42 figure="+figureWidth+"/49");
                 expect(entries==values().length && visited.size()==98 && bits(p)==0 && extraBits(p)==0
-                        && phase2Bits(p)==0 && charts==86 && pages==350+expectedRecipes(DISHES)-18
+                        && phase2Bits(p)==0 && charts==86
+                        && pages==java.util.Arrays.stream(values()).mapToInt(GuideCheck::expectedRecipes).sum()
                         && rendered==pages,"bad guide coverage or reading awarded a task");
                 server(mc,u->verify(u,0));
             }

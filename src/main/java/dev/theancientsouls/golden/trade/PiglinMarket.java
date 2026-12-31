@@ -1,14 +1,13 @@
 package dev.theancientsouls.golden.trade;
 
 import dev.theancientsouls.enchant.RuneTiers;
-import dev.theancientsouls.equipment.Equipment;
+import dev.theancientsouls.expedition.ExpeditionOres;
 import dev.theancientsouls.expedition.WorldPressure;
 import dev.theancientsouls.materials.Materials;
 import dev.theancientsouls.workshop.Workshop;
 import dev.theancientsouls.world.CalendarQuota;
 import java.util.ArrayList;
 import java.util.Optional;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -112,28 +111,28 @@ public final class PiglinMarket {
         add("resist",6,PotionContents.createItemStack(Items.POTION,Potions.FIRE_RESISTANCE),4,10);
         add("splash",8,PotionContents.createItemStack(Items.SPLASH_POTION,Potions.FIRE_RESISTANCE),4,10);
         if (stage>=2) {
-            var alloy=switch (tribe) {
-                case 1 -> Materials.RED_GOLD_INGOT;
-                case 2 -> Materials.VIOLET_GOLD_INGOT;
-                case 3 -> Materials.WHITE_GOLD_INGOT;
-                case 4 -> Materials.DARK_GOLD_INGOT;
-                default -> Materials.STEEL_INGOT;
+            // Keep the old stock keys so an upgrade cannot reset a trader's daily limits.
+            var supplies=switch (tribe) {
+                case 1 -> ExpeditionOres.PYRE_GEM.toStack(2);
+                case 2 -> new ItemStack(Items.LAPIS_LAZULI,16);
+                case 3 -> Materials.FROST_FLUX.toStack(3);
+                case 4 -> new ItemStack(Items.OBSIDIAN,12);
+                default -> Materials.STEEL_INGOT.toStack(3);
             };
-            add("alloy",12,alloy.toStack(),3,12);
+            add("alloy",12,supplies,3,12);
         }
         if (rank<4) return;
         add("iron",2,new ItemStack(Items.IRON_NUGGET,18),8,15);
         book("minecraft:soul_speed",RuneTiers.STANDARD,18);
         if (stage<3) return;
-        String part=switch (tribe) {
-            case 1 -> "red_gold_axe_head";
-            case 2 -> "violet_gold_dagger_blade";
-            case 3 -> "white_gold_spear_head";
-            case 4 -> "dark_gold_pickaxe_head";
-            default -> "steel_sword_blade";
+        var rare=switch (tribe) {
+            case 1 -> new ItemStack(Items.NETHERITE_SCRAP);
+            case 2 -> new ItemStack(Items.EMERALD,8);
+            case 3 -> ExpeditionOres.RIME_GEM.toStack(5);
+            case 4 -> ExpeditionOres.PYRE_GEM.toStack(5);
+            default -> new ItemStack(Items.DIAMOND,2);
         };
-        var head=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD_ID,part)).getDefaultInstance();
-        if (Equipment.isHead(head) && !head.isEnchanted()) add("part",32,head,2,20);
+        add("part",32,rare,2,20);
         if (rank==5) book(MOD_ID+":advanced_efficiency",RuneTiers.ADVANCED,48);
     }
 

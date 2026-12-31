@@ -5,7 +5,7 @@
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
-          {"items": ["the_ancient_souls:bandage", "the_ancient_souls:yarrow"]}
+          {"items": ["the_ancient_souls:bandage", "minecraft:honeycomb", "the_ancient_souls:yarrow"]}
         ]
       }
     }
