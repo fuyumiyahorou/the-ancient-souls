@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    " F ",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "minecraft:string",
+      "components": {},
+      "strict": true
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:wind_amulet",
+    "count": 1
+  }
+}

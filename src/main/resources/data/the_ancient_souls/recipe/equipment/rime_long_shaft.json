@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" RE", " S ", "S  "],
+  "key": {
+    "S": {"type": "neoforge:components", "items": "the_ancient_souls:steel_ingot", "components": {}, "strict": true},
+    "R": {"type": "neoforge:components", "items": "the_ancient_souls:rime_gem", "components": {}, "strict": true},
+    "E": {"type": "neoforge:components", "items": "the_ancient_souls:echo_shard", "components": {}, "strict": true}
+  },
+  "result": {"id": "the_ancient_souls:rime_long_shaft", "count": 1}
+}

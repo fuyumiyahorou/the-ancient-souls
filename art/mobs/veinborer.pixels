@@ -1,0 +1,133 @@
+# Ironstone chitin, copper laminae, green patina and ivory cutters
+s 201d26
+b 3b3640
+g 5c565b
+d 8a7d72
+r 743523
+u b4522a
+v db733a
+o ef9854
+h ffc783
+p 275651
+q 599883
+m 87c7a0
+a ffb824
+l c8b398
+w f8ebc9
+
+# Side rows run from feet up. The central four columns survive the defensive curl.
+[rump]
+ssss
+gddg
+
+[ribs]
+gggggg
+ggssgg
+
+[belly]
+ssss
+sggs
+sgds
+sgds
+bggb
+bssb
+
+[spine]
+gddg
+gggg
+bggb
+bssb
+sggs
+gddg
+
+# On the upper (-Y) plates, the first row points to the tail.
+# Oxidised hinge pins flank a split copper crest.
+[rim]
+pruurp
+qvhhvq
+
+[pivot]
+pr
+mq
+
+[liner]
+rrssrr
+rrbbrr
+
+[crown]
+qooooq
+muhhum
+
+[brim]
+ruvvur
+
+[hinge]
+up
+
+[hood]
+uvhhvu
+qvoovq
+
+[tip]
+ruvur
+
+[tail_base]
+rrrrr
+rrssr
+
+[tail]
+quuuq
+pvvvp
+
+# The dark lower lip lies between the two pale incisors.
+[lip]
+dsd
+
+[jowl]
+gb
+
+[throat]
+ssss
+gggg
+
+[socket]
+bggb
+rssr
+
+[brow]
+bgb
+
+[snout]
+gd
+
+[slate]
+g
+
+[eye]
+a
+
+[ivory]
+w
+
+[blade]
+lw
+
+[root]
+l
+d
+
+[enamel]
+l
+w
+
+# The dark hook is the first row on each leg, facing the floor.
+[hip]
+bd
+
+[hook]
+s
+g
+
+[shank]
+b
+d

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "the_ancient_souls:tribal_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 7,
+    "salt": 294350282,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

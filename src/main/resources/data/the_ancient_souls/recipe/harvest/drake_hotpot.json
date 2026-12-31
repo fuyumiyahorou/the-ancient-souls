@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_drake_meat"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "the_ancient_souls:roasted_radish"
+    },
+    {
+      "item": "the_ancient_souls:roasted_maize"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:drake_hotpot"
+  }
+}

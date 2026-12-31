@@ -1,0 +1,30 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.star_rend"
+  },
+  "supported_items": "#minecraft:enchantable/sword",
+  "anvil_cost": 6,
+  "max_level": 1,
+  "weight": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "the_ancient_souls:enchantment.star_rend",
+        "attribute": "minecraft:player.sweeping_damage_ratio",
+        "amount": 0.4,
+        "operation": "add_value"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "the_ancient_souls:exploration/root",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:assembly_table"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:assembly_table"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.bench.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.bench.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

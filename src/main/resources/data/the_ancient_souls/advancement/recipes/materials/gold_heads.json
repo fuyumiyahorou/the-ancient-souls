@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/gold_axe_head",
+      "the_ancient_souls:equipment/gold_pickaxe_head",
+      "the_ancient_souls:equipment/gold_sword_blade"
+    ]
+  }
+}

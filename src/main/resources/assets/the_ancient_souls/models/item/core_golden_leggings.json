@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {"gui": {"translation": [0.0, -3.0, 0]}},
+  "textures": {
+    "layer0": "the_ancient_souls:item/armor/core_golden_leggings"
+  }
+}

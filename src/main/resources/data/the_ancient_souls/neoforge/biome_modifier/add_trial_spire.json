@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "the_ancient_souls:trial_spire",
+  "step": "surface_structures"
+}

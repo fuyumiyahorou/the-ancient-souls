@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "c c",
+    " r ",
+    " s "
+  ],
+  "key": {
+    "r": {
+      "item": "the_ancient_souls:warden_resonance"
+    },
+    "c": {
+      "item": "minecraft:copper_ingot"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:warden_fork"
+  }
+}

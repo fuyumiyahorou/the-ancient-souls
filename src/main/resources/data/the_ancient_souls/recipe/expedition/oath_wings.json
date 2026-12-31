@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:spire_armor_trim_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:elytra"
+  },
+  "addition": {
+    "item": "the_ancient_souls:dragon_oath_scale"
+  },
+  "result": {
+    "id": "the_ancient_souls:oath_wings"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_frill_meat"
+    },
+    {
+      "item": "the_ancient_souls:roasted_leek"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "the_ancient_souls:tomato"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:frill_roll"
+  }
+}

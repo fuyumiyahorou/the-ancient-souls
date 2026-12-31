@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:protection",
+    "the_ancient_souls:advanced_protection",
+    "the_ancient_souls:pinnacle_protection",
+    "#minecraft:exclusive_set/armor"
+  ]
+}

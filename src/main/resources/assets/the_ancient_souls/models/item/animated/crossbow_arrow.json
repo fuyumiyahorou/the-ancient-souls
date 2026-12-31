@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "the_ancient_souls:item/tools/animated/crossbow_arrow"
+  }
+}

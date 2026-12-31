@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"type":"neoforge:components","items":"the_ancient_souls:bandage","components":{},"strict":true},
+    {"type":"neoforge:components","items":"the_ancient_souls:bandage","components":{},"strict":true},
+    {"type":"neoforge:components","items":"the_ancient_souls:bandage","components":{},"strict":true},
+    {"type":"neoforge:components","items":"the_ancient_souls:yarrow","components":{},"strict":true},
+    {"type":"neoforge:components","items":"the_ancient_souls:yarrow","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:honeycomb","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:honeycomb","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:leather","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:golden_carrot","components":{},"strict":true}
+  ],
+  "result": {"id":"the_ancient_souls:emergency_bandage","count":1}
+}

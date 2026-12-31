@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.gold_slayer"
+  },
+  "supported_items": "#the_ancient_souls:enchantable/slayer",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/slayers",
+  "anvil_cost": 2,
+  "max_level": 5,
+  "weight": 5,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {}
+}

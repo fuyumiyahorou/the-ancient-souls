@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "count": 1,
+    "id": "the_ancient_souls:fur_lining"
+  },
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "type": "neoforge:components",
+      "strict": true,
+      "items": "minecraft:leather",
+      "components": {}
+    },
+    {
+      "type": "neoforge:components",
+      "strict": true,
+      "items": "minecraft:string",
+      "components": {}
+    }
+  ],
+  "category": "equipment"
+}

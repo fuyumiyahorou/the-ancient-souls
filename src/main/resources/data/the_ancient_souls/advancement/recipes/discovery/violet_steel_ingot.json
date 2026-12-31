@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:violet_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/violet_steel_dagger_blade",
+      "the_ancient_souls:equipment/violet_steel_spear_head",
+      "the_ancient_souls:fittings/violet_steel_shield"
+    ]
+  }
+}

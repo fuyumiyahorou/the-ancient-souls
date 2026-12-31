@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RCL",
+    "SBS",
+    "LSL"
+  ],
+  "key": {
+    "R": {
+      "item": "the_ancient_souls:rime_gem"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "C": {
+      "item": "the_ancient_souls:potential_crystal"
+    },
+    "S": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "B": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "count": 1,
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "the_ancient_souls:pinnacle_aquatic_slayer": 1
+        }
+      }
+    }
+  }
+}

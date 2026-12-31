@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:end_highlands",
+    "the_ancient_souls:luminous_heights",
+    "minecraft:end_midlands",
+    "minecraft:end_barrens",
+    "the_ancient_souls:chorus_forest",
+    "the_ancient_souls:dragon_scarps",
+    "the_ancient_souls:end_plateau",
+    "the_ancient_souls:void_rift",
+    "the_ancient_souls:starlit_wastes",
+    "the_ancient_souls:silent_isles"
+  ],
+  "spawners": [
+    {
+      "type": "the_ancient_souls:chimeskate",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

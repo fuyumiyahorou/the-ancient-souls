@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:ember_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/ember_steel_axe_head",
+      "the_ancient_souls:equipment/ember_steel_pickaxe_head",
+      "the_ancient_souls:equipment/ember_steel_sword_blade"
+    ]
+  }
+}

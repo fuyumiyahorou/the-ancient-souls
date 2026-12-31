@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "GHG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "H": {
+      "item": "the_ancient_souls:tempest_heart"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:tempest_sigil",
+    "count": 1
+  }
+}

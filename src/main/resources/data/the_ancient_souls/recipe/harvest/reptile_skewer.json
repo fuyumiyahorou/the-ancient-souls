@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_reptile_meat"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:reptile_skewer"
+  }
+}

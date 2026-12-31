@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:snare_bud"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_snare_bud"
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

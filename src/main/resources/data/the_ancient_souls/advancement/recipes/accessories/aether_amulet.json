@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "the_ancient_souls:aether_crystal" }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [ "the_ancient_souls:accessories/aether_amulet" ]
+  }
+}

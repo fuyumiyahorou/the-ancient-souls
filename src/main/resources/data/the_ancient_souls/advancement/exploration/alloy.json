@@ -1,0 +1,29 @@
+{
+  "parent": "the_ancient_souls:exploration/tool",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:bronze_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.alloy.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.alloy.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

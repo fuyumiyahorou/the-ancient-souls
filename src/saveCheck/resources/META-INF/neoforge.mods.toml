@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="tas_save_check"
+version="1.0"
+displayName="Save Verification (development only)"
+description="Exercises generated save data inside the test profile."

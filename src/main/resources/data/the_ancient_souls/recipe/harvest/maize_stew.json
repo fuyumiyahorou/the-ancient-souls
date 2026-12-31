@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "the_ancient_souls:roasted_maize"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "the_ancient_souls:onion"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:maize_stew"
+  }
+}

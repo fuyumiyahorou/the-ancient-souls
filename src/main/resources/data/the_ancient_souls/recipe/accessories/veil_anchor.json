@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "ARA",
+    " E "
+  ],
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "minecraft:string",
+      "components": {},
+      "strict": true
+    },
+    "A": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:aether_crystal",
+      "components": {},
+      "strict": true
+    },
+    "E": {
+      "type": "neoforge:components",
+      "items": "minecraft:ender_pearl",
+      "components": {},
+      "strict": true
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:veil_fin",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:veil_anchor",
+    "count": 1
+  }
+}

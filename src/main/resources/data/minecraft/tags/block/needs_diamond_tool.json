@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:astral_ore",
+    "the_ancient_souls:skyheart_ore",
+    "the_ancient_souls:ancient_vein",
+    "the_ancient_souls:inferno_ore"
+  ]
+}

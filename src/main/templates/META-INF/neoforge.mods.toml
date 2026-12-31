@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+远古之魂 · 物资采集、部件装配、独立部位伤势、灵魂技能与三维度探索。
+The Ancient Souls • Free-form survival, modular equipment and regional seasons for Minecraft ${minecraft_version}.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[mixins]]
+config="the_ancient_souls.souls.mixins.json"
+
+
+[[mixins]]
+config="the_ancient_souls.enchant.mixins.json"
+
+
+[[mixins]]
+config="the_ancient_souls.gear.mixins.json"
+
+[[mixins]]
+config="the_ancient_souls.climate.mixins.json"
+

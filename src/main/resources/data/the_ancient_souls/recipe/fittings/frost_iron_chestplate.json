@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["# #","###","###"],"key":{"#":{"item":"the_ancient_souls:frost_iron_ingot"}},"result":{"id":"the_ancient_souls:core_frost_iron_chestplate","components":{"minecraft:max_damage":432}}}

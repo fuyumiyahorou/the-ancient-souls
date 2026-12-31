@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {"structure":"the_ancient_souls:cyclops_cavern","weight":1},
+    {"structure":"the_ancient_souls:medusa_temple","weight":1},
+    {"structure":"the_ancient_souls:minotaur_labyrinth","weight":1},
+    {"structure":"the_ancient_souls:kraken_wrecks","weight":1}
+  ],
+  "placement": {
+    "type":"minecraft:random_spread",
+    "spacing":18,
+    "separation":9,
+    "salt":61390831,
+    "locate_offset":[8,0,8]
+  }
+}

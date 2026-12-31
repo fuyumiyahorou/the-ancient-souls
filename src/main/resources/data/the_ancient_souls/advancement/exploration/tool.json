@@ -1,0 +1,33 @@
+{
+  "parent": "the_ancient_souls:exploration/bench",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "the_ancient_souls:modular_axe",
+              "the_ancient_souls:modular_pickaxe",
+              "the_ancient_souls:modular_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:stone_axe_head"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.tool.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.tool.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

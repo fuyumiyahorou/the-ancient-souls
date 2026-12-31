@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombified_piglin",
+    "the_ancient_souls:golden_sovereign",
+    "the_ancient_souls:redgold_chief",
+    "the_ancient_souls:bloodfang_chief",
+    "the_ancient_souls:ash_chief",
+    "the_ancient_souls:blackrock_chief",
+    "the_ancient_souls:furnace_chief",
+    "the_ancient_souls:forge_colossus"
+  ]
+}

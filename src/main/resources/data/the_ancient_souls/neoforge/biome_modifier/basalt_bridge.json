@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#the_ancient_souls:basalt_crags",
+  "features": "the_ancient_souls:basalt_bridge",
+  "step": "top_layer_modification"
+}

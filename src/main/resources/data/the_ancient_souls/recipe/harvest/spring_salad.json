@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "the_ancient_souls:radish"
+    },
+    {
+      "item": "the_ancient_souls:pea"
+    },
+    {
+      "item": "the_ancient_souls:cabbage"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:spring_salad"
+  }
+}

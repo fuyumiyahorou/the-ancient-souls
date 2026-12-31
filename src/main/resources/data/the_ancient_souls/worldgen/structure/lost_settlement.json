@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:lost_settlement",
+  "biomes": "#minecraft:is_end",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

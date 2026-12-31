@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:copper_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/copper_axe_head",
+      "the_ancient_souls:equipment/copper_pickaxe_head",
+      "the_ancient_souls:equipment/copper_sword_blade"
+    ]
+  }
+}

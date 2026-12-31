@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {"structure": "the_ancient_souls:blood_crypt", "weight": 1},
+    {"structure": "the_ancient_souls:haunted_crypt", "weight": 1},
+    {"structure": "the_ancient_souls:moon_crypt", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 21,
+    "separation": 14,
+    "salt": 82072513,
+    "locate_offset": [8, 0, 8]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:glowcap",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:glowcap_lantern",
+    "count": 1
+  }
+}

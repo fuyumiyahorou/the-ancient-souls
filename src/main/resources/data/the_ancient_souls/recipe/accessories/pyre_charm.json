@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    " E ",
+    "MGM"
+  ],
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "minecraft:string",
+      "components": {},
+      "strict": true
+    },
+    "G": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:pyre_gem",
+      "components": {},
+      "strict": true
+    },
+    "E": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:echo_shard",
+      "components": {},
+      "strict": true
+    },
+    "M": {
+      "type": "neoforge:components",
+      "items": "minecraft:gold_ingot",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:pyre_charm",
+    "count": 1
+  }
+}

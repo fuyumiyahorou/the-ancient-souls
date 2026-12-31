@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": ["minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:cobbled_deepslate", "minecraft:blackstone"],
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {"id":"the_ancient_souls:stone_blank","count":4}
+}

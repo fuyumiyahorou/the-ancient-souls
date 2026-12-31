@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:illager_captain_mark",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:steel_axe_head",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:steel_axe_head",
+          "components": {
+            "minecraft:max_damage": 650
+          },
+          "strict": true
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:steel_axe_head",
+    "components": {
+      "minecraft:item_name": "{\n  \"translate\": \"equipment.the_ancient_souls.captain_issue\"\n}",
+      "minecraft:custom_data": {
+        "the_ancient_souls:army_stamp": "captain"
+      },
+      "minecraft:max_damage": 650
+    }
+  }
+}

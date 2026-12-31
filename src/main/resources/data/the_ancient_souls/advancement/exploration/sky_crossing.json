@@ -1,0 +1,22 @@
+{
+  "parent": "the_ancient_souls:exploration/root",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:end_rod"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.sky_crossing.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.sky_crossing.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

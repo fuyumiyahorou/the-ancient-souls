@@ -1,0 +1,11 @@
+{
+  "feature": "the_ancient_souls:rock_den",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 4 },
+    {
+      "type": "minecraft:height_range",
+      "height": { "type": "minecraft:constant", "value": { "absolute": 56 } }
+    },
+    { "type": "minecraft:biome" }
+  ]
+}

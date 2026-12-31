@@ -1,0 +1,34 @@
+{
+  "materials": {
+    "iron": {
+      "level": 16,
+      "width": 5,
+      "height": 5
+    },
+    "hard_horn": {
+      "level": 8
+    }
+  },
+  "weights": {
+    "sword": {
+      "blade": 45,
+      "grip": 20,
+      "guard": 25,
+      "tie": 10
+    },
+    "double_axe": {
+      "primary": 35,
+      "secondary": 40
+    }
+  },
+  "runes": {
+    "minecraft:sharpness": {
+      "shape": "cross",
+      "cap": 12
+    },
+    "minecraft:unbreaking": {
+      "shape": "step",
+      "cap": 5
+    }
+  }
+}

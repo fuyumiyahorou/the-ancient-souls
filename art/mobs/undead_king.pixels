@@ -1,0 +1,253 @@
+a 0F1222
+b 1A1D3A
+c 273353
+d 40557A
+e 6987AB
+f 9BB4D6
+g D8EEFF
+h 403443
+i 644C4C
+j 917159
+k B99564
+l E0BD77
+m FFE793
+n 544953
+o 807370
+p A49782
+q C8BBA0
+r E9DEBF
+s FFF5CD
+t 112B3A
+u 115061
+v 1B8190
+w 2AC0C1
+x 46E5CF
+y 9FFFF2
+z E1FFFB
+
+[skull]
+opqqrrqqpo
+pqqrrrrqqp
+qqrrssrrqq
+ppqqrrqqpp
+pooonnooop
+oaabppbaao
+naaaqqaaan
+opqpaapqpo
+opqqnnqqpo
+onppoonppo
+
+[temple]
+opqqqppoo
+pqqrrqqpo
+qrrsrqqpp
+qrrrqqqpp
+pqqqqpppo
+ooopppoon
+nooppoonn
+nnnoooonn
+nonnoonnn
+oonnnnnoo
+
+[bone]
+ppqqqqpp
+pqqrrqqp
+qqrrrqqp
+qrrrqqpp
+qrrqqppo
+qqqpppoo
+ppppqpoo
+oopppoon
+
+[jaw]
+pqqrrqqp
+poonooop
+nopqqpon
+
+[eye]
+yx
+
+[diadem]
+jkkllmmllkkj
+iijjkwwkjjii
+hijklvvlkjih
+
+[rim]
+jkkllmmmllk
+iijjkklllkj
+hhijjjkkkji
+hhiijjjjjih
+
+[metal]
+abbccbbcccba
+bbccddeeddcb
+bccddeffeedc
+ccdddeeeeddc
+cdddeeeedddc
+dddeeeedddcc
+ddeeeedddccc
+cdddeeddcccb
+bccceeecccbb
+bbcccccccbbb
+abbbbaaaabba
+
+[spike]
+lm
+ll
+kk
+kj
+jj
+ii
+hi
+
+[ribs]
+jkllkjjkllkj
+hijllmmlljih
+aqqpjlljpqqa
+bpqrpkkprqpb
+cbonpqqpnobc
+nqpbcvvcbpqn
+pqrpqwwqprqp
+obnnoxxonnbo
+nqpbcwwcbpqn
+pqrpqvvqprqp
+cbonpttpnobc
+opqbdccdbqpo
+nopqpoopqpon
+cbnobccbonbc
+bbccdeedccbb
+aabbccccbbaa
+
+[rib_side]
+bccdddc
+ccddeed
+bcnqqpn
+nqrppon
+ppnbbcb
+bbonnpp
+npqqrqp
+ooppnnb
+bccnopp
+nnprqqp
+oqqppon
+cnonbbc
+bbccddd
+bccdddc
+cccddcb
+bcccbba
+
+[robe]
+jllkbbccbbkllj
+kjjccddddccjjk
+jcccdeffedcccj
+ibccdeffedccbi
+jabcdevvedcbaj
+kbcdevwwvedcbk
+jbcdevxxvedcbj
+jbcdevwwvedcbj
+ibccdevvedccbi
+hbccdeffedccbh
+jbccddeeddccbj
+kbcdddeedddcbk
+ljkdccddccdkjl
+ikklljccjllkki
+hijjklmmlkjjih
+
+[robe_edge]
+hi
+hi
+ij
+ij
+jk
+jk
+kl
+kl
+jk
+jk
+ij
+ij
+hi
+hi
+hh
+
+[leg]
+noop
+oppq
+pqqr
+pqqr
+oppq
+noop
+nnoo
+nnop
+ijkk
+jllk
+hiij
+bbcc
+ccdd
+cdde
+bccd
+abbc
+
+[sash]
+kkllkjmjkllkk
+hhjkkwzwkkjhh
+hijjklylkjjih
+
+[sleeve]
+ijjkkk
+kllmlk
+ijjjii
+bccdde
+bcdeef
+bcdeef
+bcdeef
+bcddee
+cdddee
+bccddd
+ijjjkk
+jllkkk
+hiijjj
+
+[hand]
+opqq
+pqqr
+ppqq
+noop
+
+[claw]
+r
+q
+p
+o
+
+[shaft]
+kl
+ij
+bc
+bc
+cd
+dd
+dc
+dc
+jj
+jk
+bc
+bc
+cd
+cd
+ij
+jk
+
+[gem]
+uwv
+wzy
+xyw
+vwu
+
+[fire]
+vt
+wu
+xw
+yx
+zy
+wy

@@ -1,0 +1,29 @@
+{
+  "parent": "the_ancient_souls:exploration/root",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:clean_water"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:clean_water"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.flask.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.flask.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

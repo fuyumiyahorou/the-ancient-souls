@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:illager_general_mark",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:core_steel_bow",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:core_steel_bow",
+          "components": {
+            "minecraft:max_damage": 650
+          },
+          "strict": true
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:core_steel_bow",
+    "components": {
+      "minecraft:item_name": "{\n  \"translate\": \"equipment.the_ancient_souls.general_issue\"\n}",
+      "minecraft:custom_data": {
+        "the_ancient_souls:army_stamp": "general"
+      },
+      "minecraft:max_damage": 650
+    }
+  }
+}

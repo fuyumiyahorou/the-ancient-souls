@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_boar_meat"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "the_ancient_souls:roasted_oat"
+    },
+    {
+      "item": "the_ancient_souls:roasted_onion"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:boar_pilaf"
+  }
+}

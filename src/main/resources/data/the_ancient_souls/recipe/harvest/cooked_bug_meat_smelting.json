@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:bug_meat"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_bug_meat"
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

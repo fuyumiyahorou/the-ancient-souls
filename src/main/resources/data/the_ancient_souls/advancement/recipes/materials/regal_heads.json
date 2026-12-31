@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:regal_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/regal_axe_head",
+      "the_ancient_souls:equipment/regal_pickaxe_head",
+      "the_ancient_souls:equipment/regal_sword_blade",
+      "the_ancient_souls:equipment/regal_sword_guard",
+      "the_ancient_souls:fittings/regal_boots",
+      "the_ancient_souls:fittings/regal_chestplate",
+      "the_ancient_souls:fittings/regal_helmet",
+      "the_ancient_souls:fittings/regal_leggings",
+      "the_ancient_souls:equipment/regal_spear_head",
+      "the_ancient_souls:equipment/regal_dagger_blade"
+    ]
+  }
+}

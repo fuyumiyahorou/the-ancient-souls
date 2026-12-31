@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:tide_sanctum",
+  "biomes": "#the_ancient_souls:tide_sanctum",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

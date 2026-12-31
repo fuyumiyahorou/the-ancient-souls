@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:jagged_peaks",
+    "minecraft:grove",
+    "minecraft:snowy_plains"
+  ],
+  "features": "the_ancient_souls:snow_tomb_dungeon",
+  "step": "surface_structures"
+}

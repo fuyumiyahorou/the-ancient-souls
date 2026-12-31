@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "the_ancient_souls:rime_gem"}]}
+    }
+  },
+  "rewards": {"recipes": ["the_ancient_souls:equipment/rime_long_shaft"]}
+}

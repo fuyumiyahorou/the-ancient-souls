@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:tiger_whisker"
+    }
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 2
+  }
+}

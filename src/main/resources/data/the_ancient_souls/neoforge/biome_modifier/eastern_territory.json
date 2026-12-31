@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "the_ancient_souls:eastern_territory",
+  "step": "top_layer_modification"
+}

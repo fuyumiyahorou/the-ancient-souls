@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "ingredient": {
+    "item": "the_ancient_souls:deepslate_tin_ore"
+  },
+  "experience": 0.7,
+  "result": {
+    "id": "the_ancient_souls:tin_ingot"
+  }
+}

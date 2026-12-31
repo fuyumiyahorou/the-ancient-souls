@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "the_ancient_souls:ember_citadel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 25,
+    "separation": 12,
+    "salt": 60419089,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "exclusion_zone": {
+      "other_set": "minecraft:nether_complexes",
+      "chunk_count": 7
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/fishing_rod",
+  "textures": {
+    "layer0": "the_ancient_souls:item/tools/fitted_fishing_rod"
+  },
+  "overrides": [
+    {"predicate": {"cast": 1}, "model": "the_ancient_souls:item/animated/fishing_rod_cast"}
+  ]
+}

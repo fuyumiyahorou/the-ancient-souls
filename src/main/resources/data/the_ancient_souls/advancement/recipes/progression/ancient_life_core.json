@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ancient_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "the_ancient_souls:ancient_heart_fragment" }]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["the_ancient_souls:ancient_life_core"]
+  }
+}

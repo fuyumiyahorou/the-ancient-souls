@@ -1,0 +1,27 @@
+{
+  "structures": [
+    {
+      "structure": "the_ancient_souls:void_nest",
+      "weight": 3
+    },
+    {
+      "structure": "the_ancient_souls:ancient_void_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 8,
+    "salt": 61742299,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 4
+    }
+  }
+}

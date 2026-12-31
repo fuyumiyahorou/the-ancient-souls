@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:carrot"
+  },
+  "result": {
+    "id": "the_ancient_souls:baked_carrot"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

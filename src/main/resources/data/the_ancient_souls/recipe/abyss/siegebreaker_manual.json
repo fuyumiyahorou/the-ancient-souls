@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:siegebreaker_remnant",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:book",
+      "components": {},
+      "strict": true
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:efficiency": 2
+        }
+      }
+    }
+  }
+}

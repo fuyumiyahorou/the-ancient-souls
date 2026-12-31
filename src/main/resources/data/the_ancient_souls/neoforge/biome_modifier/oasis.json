@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#the_ancient_souls:oasis",
+  "features": "the_ancient_souls:oasis",
+  "step": "top_layer_modification"
+}

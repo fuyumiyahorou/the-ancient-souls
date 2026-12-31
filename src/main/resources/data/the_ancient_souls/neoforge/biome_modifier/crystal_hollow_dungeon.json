@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:end_midlands",
+    "minecraft:end_highlands",
+    "the_ancient_souls:luminous_heights",
+    "the_ancient_souls:chorus_forest",
+    "the_ancient_souls:dragon_scarps",
+    "the_ancient_souls:end_plateau",
+    "the_ancient_souls:void_rift",
+    "the_ancient_souls:starlit_wastes"
+  ],
+  "features": "the_ancient_souls:crystal_hollow_dungeon",
+  "step": "surface_structures"
+}

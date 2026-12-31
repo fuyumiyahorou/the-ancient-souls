@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:bandage",
+    "the_ancient_souls:advanced_bandage",
+    "the_ancient_souls:emergency_bandage",
+    "the_ancient_souls:herbal_dressing",
+    "the_ancient_souls:splint",
+    "the_ancient_souls:pain_patch"
+  ]
+}

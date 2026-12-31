@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {"structure": "the_ancient_souls:infernal_fortress", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 23,
+    "separation": 12,
+    "salt": 128673094,
+    "locate_offset": [8, 0, 8],
+    "exclusion_zone": {"other_set": "minecraft:nether_complexes", "chunk_count": 8}
+  }
+}

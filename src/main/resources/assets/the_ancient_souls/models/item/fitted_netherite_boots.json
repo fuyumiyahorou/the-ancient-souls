@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "the_ancient_souls:item/armor/fitted_netherite_boots"
+  },
+  "overrides": [
+    {"predicate": {"the_ancient_souls:heavy": 1}, "model": "the_ancient_souls:item/armor/heavy/fitted_netherite_boots"}
+  ]
+}

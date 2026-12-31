@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/diamond_axe_head",
+      "the_ancient_souls:equipment/diamond_pickaxe_head",
+      "the_ancient_souls:equipment/diamond_sword_blade"
+    ]
+  }
+}

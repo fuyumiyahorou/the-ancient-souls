@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:royal_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/royal_axe_head",
+      "the_ancient_souls:equipment/royal_pickaxe_head",
+      "the_ancient_souls:equipment/royal_sword_blade",
+      "the_ancient_souls:equipment/royal_sword_guard",
+      "the_ancient_souls:fittings/royal_boots",
+      "the_ancient_souls:fittings/royal_chestplate",
+      "the_ancient_souls:fittings/royal_helmet",
+      "the_ancient_souls:fittings/royal_leggings",
+      "the_ancient_souls:equipment/royal_spear_head",
+      "the_ancient_souls:equipment/royal_dagger_blade"
+    ]
+  }
+}

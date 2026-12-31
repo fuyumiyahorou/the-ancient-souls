@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:sharpness",
+    "the_ancient_souls:advanced_sharpness",
+    "the_ancient_souls:pinnacle_sharpness",
+    "#minecraft:exclusive_set/damage"
+  ]
+}

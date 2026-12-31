@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {
+    "thirdperson_righthand": {"rotation":[35,0,0],"translation":[0,-2,1],"scale":[1,1,1]},
+    "thirdperson_lefthand": {"rotation":[35,0,0],"translation":[0,-2,1],"scale":[1,1,1]}
+  },
+  "textures": {
+    "layer0": "the_ancient_souls:item/tools/fitted_tower_shield",
+    "layer1": "the_ancient_souls:item/tools/fitted_tower_shield_rim"
+  }
+}

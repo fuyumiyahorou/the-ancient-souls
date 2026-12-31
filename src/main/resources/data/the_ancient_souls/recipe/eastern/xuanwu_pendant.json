@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "s s",
+    "h h",
+    " g "
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:string"
+    },
+    "h": {
+      "item": "the_ancient_souls:xuanwu_scute"
+    },
+    "g": {
+      "item": "the_ancient_souls:xuanwu_pearl"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:xuanwu_pendant"
+  }
+}

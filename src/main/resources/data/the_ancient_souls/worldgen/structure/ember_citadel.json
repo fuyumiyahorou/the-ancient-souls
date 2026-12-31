@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:ember_citadel",
+  "biomes": "#the_ancient_souls:ember_citadel",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

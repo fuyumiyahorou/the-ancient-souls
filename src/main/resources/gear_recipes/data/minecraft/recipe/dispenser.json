@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"redstone","pattern":["###","#B#","#R#"],"key":{"#":{"item":"minecraft:cobblestone"},"B":{"type":"neoforge:components","items":"the_ancient_souls:core_bow","components":{},"strict":true},"R":{"item":"minecraft:redstone"}},"result":{"id":"minecraft:dispenser"}}

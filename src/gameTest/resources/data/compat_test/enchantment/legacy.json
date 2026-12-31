@@ -1,0 +1,11 @@
+{
+  "description": {"text": "Legacy Edge"},
+  "supported_items": ["minecraft:iron_sword"],
+  "weight": 2,
+  "max_level": 180,
+  "min_cost": {"base": 1, "per_level_above_first": 10},
+  "max_cost": {"base": 21, "per_level_above_first": 10},
+  "anvil_cost": 2,
+  "slots": ["mainhand"],
+  "effects": {}
+}

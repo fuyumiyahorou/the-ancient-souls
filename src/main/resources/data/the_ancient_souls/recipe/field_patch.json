@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"type":"neoforge:components","items":"the_ancient_souls:stone_blank","components":{},"strict":true},
+    {"type": "neoforge:components", "items": "the_ancient_souls:plant_fiber", "components": {}, "strict": true}
+  ],
+  "result": {"id": "the_ancient_souls:field_patch", "count": 1}
+}

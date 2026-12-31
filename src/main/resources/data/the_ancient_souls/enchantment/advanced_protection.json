@@ -1,0 +1,46 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.advanced_protection"
+  },
+  "supported_items": "#minecraft:enchantable/armor",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/protection",
+  "anvil_cost": 3,
+  "max_level": 4,
+  "weight": 4,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "armor"
+  ],
+  "effects": {
+    "minecraft:damage_protection": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.25,
+            "per_level_above_first": 1.25
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "id": "minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#the_ancient_souls:wild_passages",
+  "features": "the_ancient_souls:wild_passage",
+  "step": "top_layer_modification"
+}

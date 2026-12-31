@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "the_ancient_souls:ember_steel_ingot"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "the_ancient_souls:steel_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "the_ancient_souls:ember_core"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "the_ancient_souls:ember_steel_pickaxe_head"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.5}],
+      "entries": [
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_spear_head"},
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_grip"},
+        {"type": "minecraft:item", "name": "the_ancient_souls:steel_long_shaft"}
+      ]
+    }
+  ]
+}

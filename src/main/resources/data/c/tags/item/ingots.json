@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/tin",
+    "#c:ingots/bronze",
+    "#c:ingots/steel",
+    "#c:ingots/frost_iron",
+    "#c:ingots/ember_steel"
+  ]
+}

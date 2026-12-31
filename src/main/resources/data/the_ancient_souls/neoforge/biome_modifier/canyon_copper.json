@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_badlands",
+  "features": "the_ancient_souls:canyon_copper",
+  "step": "underground_ores"
+}

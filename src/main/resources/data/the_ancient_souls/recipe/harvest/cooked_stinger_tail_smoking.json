@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:stinger_tail"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_stinger_tail"
+  },
+  "experience": 0.25,
+  "cookingtime": 100
+}

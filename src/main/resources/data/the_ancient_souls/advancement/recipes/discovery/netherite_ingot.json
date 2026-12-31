@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/netherite_dagger_blade",
+      "the_ancient_souls:equipment/netherite_spear_head",
+      "the_ancient_souls:equipment/netherite_sword_guard",
+      "the_ancient_souls:fittings/netherite_boots",
+      "the_ancient_souls:fittings/netherite_chestplate",
+      "the_ancient_souls:fittings/netherite_helmet",
+      "the_ancient_souls:fittings/netherite_hoe",
+      "the_ancient_souls:fittings/netherite_leggings",
+      "the_ancient_souls:fittings/netherite_shield",
+      "the_ancient_souls:fittings/netherite_shovel"
+    ]
+  }
+}

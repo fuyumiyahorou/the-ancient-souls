@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_wild_fowl"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "the_ancient_souls:tomato"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:fowl_pie"
+  }
+}

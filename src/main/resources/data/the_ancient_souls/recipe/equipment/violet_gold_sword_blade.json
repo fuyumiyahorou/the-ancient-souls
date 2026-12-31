@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["#","#"],"key":{"#":{"item":"the_ancient_souls:violet_gold_ingot"}},"result":{"id":"the_ancient_souls:violet_gold_sword_blade","components":{"minecraft:max_damage":2400},"count":1}}

@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:potential_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:pinnacle_sharpness",
+      "the_ancient_souls:pinnacle_power",
+      "the_ancient_souls:pinnacle_efficiency",
+      "the_ancient_souls:pinnacle_protection",
+      "the_ancient_souls:pinnacle_unbreaking"
+    ]
+  }
+}

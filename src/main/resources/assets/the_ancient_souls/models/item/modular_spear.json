@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {"layer0": "the_ancient_souls:item/forged/spear_head", "layer1": "the_ancient_souls:item/forged/long_shaft", "layer2": "the_ancient_souls:item/forged/spear_tie"}
+}

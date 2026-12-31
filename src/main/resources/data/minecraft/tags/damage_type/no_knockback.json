@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:parasites",
+    "the_ancient_souls:hypothermia",
+    "the_ancient_souls:heatstroke",
+    "the_ancient_souls:dehydration"
+  ]
+}

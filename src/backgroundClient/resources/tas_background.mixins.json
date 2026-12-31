@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.theancientsouls.background",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HiddenWindow", "NoCursorCapture", "SilentAudio", "SilentNarrator"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#the_ancient_souls:waypoints",
+  "features": "the_ancient_souls:waypoints",
+  "step": "top_layer_modification"
+}

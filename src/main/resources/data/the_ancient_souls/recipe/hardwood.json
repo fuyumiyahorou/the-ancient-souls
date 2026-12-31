@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:plant_fiber",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:hardwood",
+    "count": 1
+  }
+}

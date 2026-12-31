@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {"gui": {"translation": [-2.5, -2.5, 0]}},
+  "textures": {
+    "layer0": "the_ancient_souls:item/tools/core_mace"
+  }
+}

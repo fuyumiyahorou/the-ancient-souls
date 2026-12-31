@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "the_ancient_souls:item/materials/emergency_bandage"
+  }
+}

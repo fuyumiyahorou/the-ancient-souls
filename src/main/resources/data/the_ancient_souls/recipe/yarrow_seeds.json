@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:wheat_seeds",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:oxeye_daisy",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:yarrow_seeds",
+    "count": 2
+  }
+}

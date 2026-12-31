@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:pumpkin" },
+    { "item": "minecraft:baked_potato" },
+    { "item": "minecraft:carrot" },
+    { "item": "minecraft:bowl" }
+  ],
+  "result": { "id": "the_ancient_souls:pumpkin_soup" }
+}

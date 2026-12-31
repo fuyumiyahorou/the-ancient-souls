@@ -1,0 +1,146 @@
+# Grainweaver
+# Chestnut chitin, bronze joints and wheat kernels
+a 21191b
+b 38242a
+c 523022
+d 72432a
+e 945931
+f b57736
+g cf8e32
+h e6ad3b
+i f6c950
+j ffdf78
+k fff1aa
+l 92541a
+
+# Thorax and neck
+[thorax]
+dccd
+dbbd
+bbbb
+
+[thorax_side]
+ggddd
+bbbdd
+bbbbb
+
+[thorax_top]
+dhhd
+geeg
+dddc
+dbbc
+deec
+
+[thorax_base]
+bccb
+bccb
+bccb
+bbbb
+bbbb
+
+[neck]
+dd
+bc
+
+[neck_side]
+cfd
+abb
+
+[neck_top]
+ec
+cc
+de
+
+# Split pairs of grains on either side of a raised central awn
+[kernel]
+iiiii
+jjgjj
+hhghh
+eeeee
+
+[kernel_side]
+effff
+giiif
+ggggf
+cdeec
+
+[kernel_top]
+iigii
+jjgjj
+hhfhh
+ggfgg
+fecef
+
+[kernel_base]
+ddddd
+dffdd
+eeeeg
+eeeed
+eeedd
+
+[tip]
+hif
+del
+
+[tip_side]
+hi
+el
+
+[tip_top]
+jij
+gfg
+
+[awn]
+f
+
+[awn_side]
+fglgh
+
+[awn_top]
+i
+g
+f
+h
+g
+
+# Upper and lower leg segments. Bands flank the darker knee.
+[thigh]
+bfgc
+
+[joint]
+c
+
+[thigh_top]
+dhje
+
+[thigh_under]
+cdec
+
+[shin]
+cfbbec
+
+[shin_top]
+ehdcba
+
+[shin_under]
+cdbbaa
+
+# Eyes and fangs are separate single-pixel cubes.
+[mask]
+ehg
+bdc
+
+[mask_side]
+fed
+dcb
+cbc
+
+[mask_top]
+cddc
+dhhd
+ghhg
+
+[mask_base]
+abba
+bccb
+cddc

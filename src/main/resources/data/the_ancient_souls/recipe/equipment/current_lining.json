@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LPL",
+    " R "
+  ],
+  "key": {
+    "L": {
+      "type": "neoforge:components",
+      "items": "minecraft:leather",
+      "components": {},
+      "strict": true
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "minecraft:prismarine_shard",
+      "components": {},
+      "strict": true
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:tide_pearl",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:current_lining",
+    "count": 1
+  }
+}

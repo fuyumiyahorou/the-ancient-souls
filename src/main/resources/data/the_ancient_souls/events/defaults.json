@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "grace": 72000,
+  "cooldown": 48000,
+  "warning": 1200,
+  "duration": 6000,
+  "radius": 96,
+  "multiplier": 1.25,
+  "cap": 0.2,
+  "rewards": {
+    "hunt": { "item": "the_ancient_souls:echo_shard", "count": 1 },
+    "tide": { "item": "the_ancient_souls:ember_steel_ingot", "count": 1 },
+    "drift": { "item": "the_ancient_souls:potential_crystal", "count": 1 }
+  }
+}

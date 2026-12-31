@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3},
+     "entries": [{"type": "minecraft:item", "name": "minecraft:raw_iron"}]},
+    {"rolls": 1,
+     "entries": [{"type": "minecraft:item", "name": "minecraft:charcoal"}]},
+    {"rolls": 1,
+     "entries": [
+       {"type": "minecraft:item", "name": "minecraft:stick", "weight": 3},
+       {"type": "minecraft:item", "name": "minecraft:string", "weight": 2},
+       {"type": "minecraft:item", "name": "the_ancient_souls:plant_fiber", "weight": 2}
+     ]}
+  ]
+}

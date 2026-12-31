@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:frost_iron_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/frost_iron_axe_head",
+      "the_ancient_souls:equipment/frost_iron_pickaxe_head",
+      "the_ancient_souls:equipment/frost_iron_sword_blade"
+    ]
+  }
+}

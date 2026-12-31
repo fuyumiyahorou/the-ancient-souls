@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:red_gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/red_gold_dagger_blade",
+      "the_ancient_souls:equipment/red_gold_spear_head",
+      "the_ancient_souls:fittings/red_gold_shield"
+    ]
+  }
+}

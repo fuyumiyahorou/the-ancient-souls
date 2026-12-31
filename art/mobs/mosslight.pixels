@@ -1,0 +1,181 @@
+# Moss, lichen and lantern gold
+a 20352D
+b 354D35
+c 506B39
+d 789344
+e A4B955
+f D0D97D
+g E8E7A6
+k 382832
+r 684035
+s 9B6033
+t D08A39
+u F4BD50
+v FFE689
+w FFF7C6
+
+# Right forewing. The pale fork runs from the hinge to the gold eyespot.
+[fore]
+bbdddd
+bcdeee
+ccffed
+deeedc
+eeedcc
+cddccc
+
+[fore_under]
+ccddcc
+dddccc
+ceecdd
+ccceee
+cccddd
+cccccc
+
+[fore_rim]
+bcdfcb
+
+[fore_edge]
+bcdccb
+
+[fore_tip]
+dbbbb
+ebuta
+ebvaa
+ddbbb
+
+[fore_tip_under]
+cccbb
+ccsbb
+ddsbb
+ccbbb
+
+[fore_tip_rim]
+bdutb
+
+[fore_tip_edge]
+baab
+
+# A darker trailing wing, ending in a scalloped band of ochre.
+[hind]
+bbdddc
+bbdeee
+deeffe
+ddeedc
+bccdbb
+
+[hind_under]
+cddccc
+ccddcc
+cccdff
+aaccdd
+aacccc
+
+[hind_rim]
+abccdb
+
+[hind_edge]
+bcdcb
+
+[hind_tip]
+rssrr
+tuvtr
+eebtt
+
+[hind_tip_under]
+cccrs
+dttts
+rssrr
+
+[hind_tip_rim]
+bstsr
+
+[hind_tip_edge]
+krs
+
+# Folded collar on the back. Pale belly scales narrow toward the tail.
+[collar]
+cccc
+dddd
+dded
+dddd
+deed
+dffd
+egge
+
+[chest]
+beeb
+bccb
+bddb
+beeb
+bccb
+
+[flank]
+ccddeeb
+cdefeed
+cdeffed
+cccdeec
+abbcccc
+
+[belly]
+dddd
+dffd
+dffd
+ceec
+cddc
+ceec
+cccc
+
+[tail]
+bbb
+bbb
+bbc
+bbb
+
+[tail_end]
+ccc
+ccc
+bbb
+
+[tail_side]
+ddcb
+ddcb
+cccb
+
+[tail_under]
+ddd
+ddd
+ada
+aaa
+
+# Full-bright face, amber sides and a dark, tapering antenna with a pollen tip.
+[face]
+tvt
+vwv
+sus
+
+[cheek]
+uuu
+uuu
+tsr
+
+[crown]
+sss
+vvv
+vvv
+
+[chin]
+sus
+ttt
+rrr
+
+[antenna]
+t
+r
+r
+k
+
+[pollen]
+u
+
+[socket]
+k

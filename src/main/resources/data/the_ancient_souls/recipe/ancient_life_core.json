@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CFC",
+    " E "
+  ],
+  "key": {
+    "C": { "item": "the_ancient_souls:chime_gem" },
+    "F": { "item": "the_ancient_souls:ancient_heart_fragment" },
+    "E": { "item": "the_ancient_souls:life_essence" }
+  },
+  "result": { "id": "the_ancient_souls:ancient_life_core", "count": 1 }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:ember_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/ember_steel_dagger_blade",
+      "the_ancient_souls:equipment/ember_steel_spear_head",
+      "the_ancient_souls:equipment/ember_steel_sword_guard",
+      "the_ancient_souls:fittings/ember_steel_boots",
+      "the_ancient_souls:fittings/ember_steel_bow",
+      "the_ancient_souls:fittings/ember_steel_chestplate",
+      "the_ancient_souls:fittings/ember_steel_crossbow",
+      "the_ancient_souls:fittings/ember_steel_helmet",
+      "the_ancient_souls:fittings/ember_steel_leggings",
+      "the_ancient_souls:fittings/ember_steel_shield"
+    ]
+  }
+}

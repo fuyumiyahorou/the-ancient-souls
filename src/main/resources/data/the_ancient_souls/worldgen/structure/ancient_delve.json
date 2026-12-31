@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:ancient_delve",
+  "biomes": "#the_ancient_souls:ancient_delve",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

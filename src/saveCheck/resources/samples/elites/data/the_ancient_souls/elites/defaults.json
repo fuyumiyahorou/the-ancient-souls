@@ -1,0 +1,8 @@
+{
+  "affix_per_mille": 40,
+  "frenzy_per_mille": 5,
+  "champion_per_mille": 5,
+  "second_affix_per_mille": 250,
+  "affixes": ["vampire", "webber"],
+  "sources": ["natural", "patrol"]
+}

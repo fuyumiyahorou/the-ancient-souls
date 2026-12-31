@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.pinnacle_curse_slayer"
+  },
+  "supported_items": "#the_ancient_souls:enchantable/slayer",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/slayers",
+  "anvil_cost": 6,
+  "max_level": 5,
+  "weight": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {}
+}

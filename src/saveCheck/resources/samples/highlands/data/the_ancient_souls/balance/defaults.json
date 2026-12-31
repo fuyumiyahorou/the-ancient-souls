@@ -1,0 +1,8 @@
+{
+  "souls": { "animal": 2, "enemy": 6, "elite": 21, "boss": 100 },
+  "skills": { "skill_base": 14, "perk_base": 70 },
+  "travel": { "blocks_per_level": 750, "max_fare": 6 },
+  "anvil": { "cost_percent": 125 },
+  "water": { "per_drink": 5, "seconds": 75, "thirst_percent": 30, "infection_percent": 5 },
+  "stamina": { "heavy_cost": 22, "dodge_cost": 26, "sprint_per_second": 7, "regen_per_second": 14, "regen_delay_ticks": 24 }
+}

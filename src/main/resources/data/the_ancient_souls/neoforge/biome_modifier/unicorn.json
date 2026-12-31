@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:flower_forest",
+    "minecraft:meadow",
+    "minecraft:cherry_grove"
+  ],
+  "spawners": [
+    {
+      "type": "the_ancient_souls:unicorn",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

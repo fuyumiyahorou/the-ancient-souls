@@ -1,0 +1,11 @@
+{
+  "description": {"text": "Edge Echo"},
+  "supported_items": ["the_ancient_souls:modular_sword", "the_ancient_souls:fitted_steel_bow"],
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {"base": 1, "per_level_above_first": 10},
+  "max_cost": {"base": 21, "per_level_above_first": 10},
+  "anvil_cost": 2,
+  "slots": ["mainhand"],
+  "effects": {}
+}

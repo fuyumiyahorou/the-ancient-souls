@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {"structure":"the_ancient_souls:cerberus_ruins","weight":1}
+  ],
+  "placement": {
+    "type":"minecraft:random_spread",
+    "spacing":25,
+    "separation":13,
+    "salt":18427093,
+    "locate_offset":[8,0,8]
+  }
+}

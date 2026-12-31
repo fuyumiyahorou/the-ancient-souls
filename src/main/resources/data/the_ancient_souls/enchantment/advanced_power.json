@@ -1,0 +1,42 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.advanced_power"
+  },
+  "supported_items": "#minecraft:enchantable/bow",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/power",
+  "anvil_cost": 3,
+  "max_level": 5,
+  "weight": 4,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.625,
+            "per_level_above_first": 0.625
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "direct_attacker",
+          "predicate": {
+            "type": "#minecraft:arrows"
+          }
+        }
+      }
+    ]
+  }
+}

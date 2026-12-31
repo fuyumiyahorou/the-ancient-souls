@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:sensitive_to_smite",
+    "minecraft:ghast",
+    "the_ancient_souls:bone_marshal",
+    "the_ancient_souls:marshal_wyrm",
+    "the_ancient_souls:wild_bone_dragon",
+    "minecraft:warden",
+    "the_ancient_souls:stone_gaoler",
+    "the_ancient_souls:furnace_priest",
+    "the_ancient_souls:vampire_lord",
+    "the_ancient_souls:hollow_knight",
+    "the_ancient_souls:moon_wolf",
+    "the_ancient_souls:blood_thrall",
+    "the_ancient_souls:bound_armor",
+    "the_ancient_souls:feral_wolf",
+    "the_ancient_souls:undead_king",
+    "the_ancient_souls:grave_guard",
+    "the_ancient_souls:abyss_vanguard",
+    "the_ancient_souls:abyss_cantor"
+  ]
+}

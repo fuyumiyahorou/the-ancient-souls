@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_game_meat"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "the_ancient_souls:roasted_radish"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:ember_roast"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {"gui": {"translation": [-2.0, -3.0, 0]}},
+  "textures": {
+    "layer0": "the_ancient_souls:item/gear/white_gold_axe_head"
+  }
+}

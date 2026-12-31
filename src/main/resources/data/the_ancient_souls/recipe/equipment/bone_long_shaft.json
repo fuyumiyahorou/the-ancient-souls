@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["#F","#F"],"key":{"#":{"type":"neoforge:components","items":"minecraft:bone","components":{},"strict":true},"F":{"type":"neoforge:components","items":"the_ancient_souls:plant_fiber","components":{},"strict":true}},"result":{"id":"the_ancient_souls:bone_long_shaft","count":1}}

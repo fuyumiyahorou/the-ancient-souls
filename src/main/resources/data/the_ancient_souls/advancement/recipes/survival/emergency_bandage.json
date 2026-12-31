@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {"items": ["the_ancient_souls:bandage", "the_ancient_souls:yarrow"]}
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["the_ancient_souls:emergency_bandage"]
+  }
+}

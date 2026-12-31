@@ -1,0 +1,29 @@
+{
+  "parent": "the_ancient_souls:exploration/end_city",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:wind_membrane"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:wind_membrane"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.end_city_relic.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.end_city_relic.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

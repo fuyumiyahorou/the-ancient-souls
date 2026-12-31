@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [{"tag":"minecraft:wool"}],
+  "result": {"id":"the_ancient_souls:bandage","count":2}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:pea"
+  },
+  "result": {
+    "id": "the_ancient_souls:roasted_pea"
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_mountain",
+  "features": "the_ancient_souls:highland_iron",
+  "step": "underground_ores"
+}

@@ -1,0 +1,192 @@
+# Reedstinger. Overlapping ink-blue chitin, jade seams and a copper venom sac.
+a 100e20
+b 1e1733
+c 312547
+d 3d3a5a
+e 435779
+f 487696
+g 459598
+h 61c49e
+i 99e5b5
+j eaffdb
+k 572138
+l 7f2e3c
+m b0413b
+n db6037
+o fd953a
+p ffd050
+q fff697
+
+[back]
+eeffffc
+eeefdcc
+deeddcc
+deeddcc
+
+[back_side]
+dffffdddd
+dffffdddd
+ddddddbdd
+ddddcdddd
+
+[back_cap]
+bcegecc
+bcfhhfc
+ccghhfc
+ccgiigc
+cceffec
+bbeedbb
+bbeegeb
+beghhgb
+bcdeecb
+
+[plate]
+bffggffb
+bfhiihfb
+bddeeddb
+
+[plate_side]
+efffc
+efffc
+cffcc
+
+[plate_cap]
+cceeeeec
+ccefffee
+cffffhee
+ceeffeec
+ccddeeeb
+
+[blood]
+knnppnok
+clnqqnlc
+ccllllcc
+
+[blood_side]
+nnppm
+nnnpl
+lnnml
+
+[blood_cap]
+llmnnnml
+lmnooonm
+mooppqpo
+lnnooonl
+llmnnmll
+
+[head]
+ojfjo
+bffhb
+
+[head_side]
+boa
+qea
+
+[head_cap]
+fffee
+cffee
+cfccc
+
+[elbow]
+gh
+hb
+
+[elbow_side]
+eegd
+eedd
+
+[elbow_cap]
+ff
+ff
+fd
+ff
+
+[claw]
+eee
+cfc
+
+[claw_side]
+cfff
+cffb
+
+[claw_cap]
+eff
+eff
+dfc
+dee
+
+[fang]
+f
+
+[fang_side]
+dfg
+
+[fang_cap]
+c
+d
+f
+
+[leg]
+dfga
+
+[leg_side]
+c
+
+[leg_cap]
+bcdf
+
+[foot]
+f
+g
+a
+b
+
+[foot_side]
+d
+f
+g
+a
+
+[foot_cap]
+c
+
+[tail]
+fg
+gh
+
+[tail_side]
+cfff
+cffb
+
+[tail_cap]
+ff
+ff
+ff
+fe
+
+[venom]
+npo
+ppo
+lmm
+
+[venom_side]
+nno
+nom
+lol
+
+[venom_cap]
+mpn
+noo
+nnn
+
+[sting]
+p
+q
+
+[sting_side]
+no
+op
+
+[sting_cap]
+m
+n

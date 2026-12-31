@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:jiao_scale"
+    }
+  ],
+  "result": {
+    "id": "minecraft:nautilus_shell",
+    "count": 1
+  }
+}

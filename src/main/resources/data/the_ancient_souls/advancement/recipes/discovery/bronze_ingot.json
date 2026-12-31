@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:bronze_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/bronze_dagger_blade",
+      "the_ancient_souls:equipment/bronze_spear_head",
+      "the_ancient_souls:equipment/bronze_sword_guard",
+      "the_ancient_souls:fittings/bronze_boots",
+      "the_ancient_souls:fittings/bronze_chestplate",
+      "the_ancient_souls:fittings/bronze_helmet",
+      "the_ancient_souls:fittings/bronze_leggings",
+      "the_ancient_souls:fittings/bronze_shield"
+    ]
+  }
+}

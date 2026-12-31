@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:regulation",
+    "the_ancient_souls:illager_slayer",
+    "the_ancient_souls:myth_slayer",
+    "the_ancient_souls:ender_slayer",
+    "the_ancient_souls:gold_slayer",
+    "the_ancient_souls:aquatic_slayer"
+  ]
+}

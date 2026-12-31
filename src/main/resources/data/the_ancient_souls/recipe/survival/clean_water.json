@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:raw_water"
+  },
+  "experience": 0,
+  "cookingtime": 160,
+  "result": {
+    "id": "the_ancient_souls:clean_water",
+    "count": 1
+  }
+}

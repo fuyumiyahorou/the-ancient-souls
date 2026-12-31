@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/diamond_dagger_blade",
+      "the_ancient_souls:equipment/diamond_spear_head",
+      "the_ancient_souls:equipment/diamond_sword_guard",
+      "the_ancient_souls:fittings/diamond_shield"
+    ]
+  }
+}

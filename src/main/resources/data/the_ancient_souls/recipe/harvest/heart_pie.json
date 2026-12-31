@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:life_essence"
+    },
+    {
+      "item": "the_ancient_souls:roasted_oat"
+    },
+    {
+      "item": "the_ancient_souls:roasted_maize"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:heart_pie",
+    "count": 3
+  }
+}

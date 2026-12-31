@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:fitted_leather_helmet",
+    "the_ancient_souls:fitted_leather_chestplate",
+    "the_ancient_souls:fitted_leather_leggings",
+    "the_ancient_souls:fitted_leather_boots"
+  ]
+}

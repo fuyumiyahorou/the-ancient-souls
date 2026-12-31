@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:onion"
+  },
+  "result": {
+    "id": "the_ancient_souls:roasted_onion"
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

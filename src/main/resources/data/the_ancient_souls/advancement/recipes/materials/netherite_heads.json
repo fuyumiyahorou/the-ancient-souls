@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/netherite_axe_head",
+      "the_ancient_souls:equipment/netherite_pickaxe_head",
+      "the_ancient_souls:equipment/netherite_sword_blade"
+    ]
+  }
+}

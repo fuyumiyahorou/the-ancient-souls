@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.theancientsouls.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SeasonalPitcherMixin", "SeasonalSnowfallMixin", "SeasonalThawMixin"],
+  "client": ["SeasonalBiomeTintMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {"structure": "the_ancient_souls:illager_camp", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 11,
+    "salt": 20069230,
+    "locate_offset": [8, 0, 8],
+    "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 6}
+  }
+}

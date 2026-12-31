@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "the_ancient_souls:item/fittings/stone_sword",
+    "layer1": "the_ancient_souls:item/gear/sword_grip",
+    "layer2": "the_ancient_souls:item/gear/sword_binding",
+    "layer3": "the_ancient_souls:item/fittings/sword_guard"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:illager_captain",
+    "the_ancient_souls:illager_knight",
+    "the_ancient_souls:illager_tamer",
+    "the_ancient_souls:illager_archmage",
+    "the_ancient_souls:illager_general",
+    "the_ancient_souls:war_king"
+  ]
+}

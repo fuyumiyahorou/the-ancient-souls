@@ -1,0 +1,185 @@
+# river_piranha · Bronze scales with ember gills, forked crimson fins and a pale lower lip
+0 190f18
+1 311927
+2 472837
+3 653447
+4 674c58
+5 987063
+6 bd916c
+7 e0b583
+8 edd297
+9 f1e0b7
+a fcf7d4
+b 701528
+c 992435
+d c43c29
+e f16b2e
+f ffa341
+
+[body_front]
+22222
+22222
+33333
+46664
+56665
+cdddc
+ccdcc
+
+[body_side]
+1122211
+2233322
+3444433
+5678876
+ccddeed
+ccddeed
+cccdedd
+
+[body_back]
+22222
+23332
+23332
+33533
+33933
+33333
+12221
+
+[body_belly]
+78887
+78887
+89998
+89998
+89998
+78887
+78887
+
+[head_front]
+3333
+3333
+4444
+ecce
+
+[head_side]
+221
+2e1
+d1e
+dde
+
+[head_back]
+1551
+5555
+3352
+
+[head_belly]
+8888
+8a88
+8888
+
+[nose_front]
+bcd
+cbc
+
+[nose_side]
+22
+ef
+
+[nose_back]
+151
+535
+
+[nose_belly]
+789
+9a7
+
+[jaw_front]
+789
+9a7
+
+[jaw_side]
+789
+9a7
+
+[jaw_back]
+ccc
+ccc
+dcc
+
+[jaw_belly]
+888
+888
+88a
+
+[stalk_front]
+222
+ddd
+ddb
+
+[stalk_side]
+22
+33
+cd
+
+[stalk_back]
+151
+535
+
+[stalk_belly]
+789
+9a7
+
+[fork_front]
+b
+d
+c
+
+[fork_side]
+ccc
+ccc
+ccb
+
+[fork_back]
+b
+d
+c
+
+[fork_belly]
+b
+d
+c
+
+[dorsal_front]
+b
+d
+c
+
+[dorsal_side]
+cccc
+cccc
+cddd
+
+[dorsal_back]
+b
+d
+c
+b
+
+[dorsal_belly]
+b
+d
+c
+b
+
+[wing_front]
+bc
+
+[wing_side]
+bcd
+
+[wing_back]
+bc
+db
+cd
+
+[wing_belly]
+bc
+db
+cd

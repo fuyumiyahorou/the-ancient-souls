@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:phoenix_plume"
+    }
+  ],
+  "result": {
+    "id": "minecraft:magma_cream",
+    "count": 2
+  }
+}

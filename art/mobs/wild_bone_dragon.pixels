@@ -1,0 +1,290 @@
+# Ivory vertebrae wrapped around a blue soul flame.
+a 171322
+b 302130
+c 563839
+d 775748
+e 957357
+f b59369
+g cab482
+h e5d09e
+i f5e7bc
+j fff8de
+k 142439
+l 193f59
+m 177689
+n 15acac
+o 36e1d0
+p a0ffff
+q eaffff
+
+B 7C6250
+C 957963
+D AB9273
+E C1AA83
+F D7C293
+G EDD9A3
+N 0E3E54
+O 146A8C
+P 1997C5
+Q 3BBDE4
+R 79DEEB
+S B7FFF2
+U 584945
+V 746153
+W 927D68
+X AF987C
+Y D7C5A2
+Z FFF1C7
+
+[skull]
+cghihgc
+bpnhnpb
+aqmbmqa
+dbaeadb
+fggeggf
+
+[skull_side]
+hhghgg
+gambmg
+amqoma
+ebmmbe
+fghhgf
+
+[skull_cap]
+XYYZYYX
+WXYZYXW
+WXYYYXW
+WXXYXXW
+UVWXWVU
+UVWWWVU
+
+[snout]
+higih
+gacag
+efhfe
+
+[snout_side]
+XYZZYX
+WXYYXW
+UVWWVU
+
+[snout_cap]
+XYZYX
+XYZYX
+WXYXW
+WXYXW
+VWXWV
+UVWVU
+
+[fang]
+d
+h
+j
+
+[fang_side]
+j
+h
+h
+
+[fang_cap]
+g
+
+[horn]
+cd
+ef
+hg
+hi
+ij
+
+[horn_side]
+hf
+gi
+fi
+eg
+ig
+
+[horn_cap]
+ig
+eg
+
+[spine]
+EGEC
+EFEC
+DFEC
+DEEC
+CEEC
+
+[spine_side]
+EEEEDDDDDCCCCC
+GFFFFFEEEEEDDD
+FFFFFFFFFFFFEE
+EEEDDDDDDDDDDD
+CCCCCCCCCCCCCC
+
+[spine_cap]
+EGEC
+EGEC
+EGEC
+EFEC
+EFEC
+DFEC
+DFEC
+DFEC
+DEEC
+DEEC
+CEEC
+CEEC
+CEEC
+CDEC
+
+[heart]
+NOPPON
+OPRRQO
+QRSSRQ
+PQSSRP
+NPQQPO
+NNPPON
+
+[heart_side]
+NNOQQPON
+OPQRRQPO
+PRSSSSRQ
+PQRSSRQP
+NOPRRQPO
+NNOPPONN
+
+[heart_cap]
+NOPPON
+NPQQPO
+PQSSQP
+QRSSRQ
+PRSSRQ
+OQRRQO
+NOQQPN
+NNPPNN
+
+[rib]
+FD
+FD
+ED
+ED
+DD
+DD
+
+[rib_side]
+FD
+FD
+ED
+ED
+DD
+DD
+
+[rib_cap]
+gi
+hf
+
+[collar]
+EGEC
+DFEC
+CEEB
+BCDB
+
+[collar_side]
+EEDDDCC
+GGFFEEE
+EEEEEEE
+CCCCCCC
+
+[collar_cap]
+EGEC
+EGEC
+DFEC
+DFEC
+DEEC
+CEEC
+CEEC
+
+[spar]
+EEEEDDDDCCC
+CCCCCCCCCCC
+
+[spar_side]
+jf
+he
+
+[spar_cap]
+EEEEDDDDCCC
+CCCCCCCCCCC
+
+[finger]
+fh
+eh
+
+[finger_side]
+EEEEDDDDCCCC
+CCCCCCCCCCCC
+
+[finger_cap]
+EC
+EC
+EC
+EC
+DC
+DC
+DC
+DC
+CC
+CC
+CC
+CC
+
+[joint]
+EFD
+EFD
+CFB
+BDB
+
+[joint_side]
+EFD
+EFD
+DFD
+CED
+
+[joint_cap]
+ieg
+ifi
+fgi
+
+[tail]
+heh
+hif
+fhf
+
+[tail_side]
+FEEDDDC
+FFFFFFE
+DDDDDDD
+
+[tail_cap]
+FFD
+EFD
+EFD
+DFD
+DFD
+DFD
+CED
+
+[claw]
+cg
+ih
+fe
+
+[claw_side]
+ehi
+ifh
+hfg
+
+[claw_cap]
+hf
+if
+eh

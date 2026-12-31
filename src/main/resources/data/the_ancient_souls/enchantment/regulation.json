@@ -1,0 +1,11 @@
+{
+  "description": {"translate": "enchantment.the_ancient_souls.regulation"},
+  "supported_items": "#minecraft:enchantable/armor",
+  "anvil_cost": 3,
+  "max_level": 3,
+  "weight": 3,
+  "min_cost": {"base": 8, "per_level_above_first": 10},
+  "max_cost": {"base": 28, "per_level_above_first": 10},
+  "slots": ["armor"],
+  "effects": {}
+}

@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {"structure": "the_ancient_souls:royal_crypt", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 29,
+    "separation": 18,
+    "salt": 43012527,
+    "locate_offset": [8, 0, 8]
+  }
+}

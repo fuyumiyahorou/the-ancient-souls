@@ -1,0 +1,28 @@
+{
+  "values": [
+    "the_ancient_souls:illager_slayer",
+    "the_ancient_souls:advanced_illager_slayer",
+    "the_ancient_souls:pinnacle_illager_slayer",
+    "minecraft:smite",
+    "the_ancient_souls:advanced_curse_slayer",
+    "the_ancient_souls:pinnacle_curse_slayer",
+    "the_ancient_souls:myth_slayer",
+    "the_ancient_souls:advanced_myth_slayer",
+    "the_ancient_souls:pinnacle_myth_slayer",
+    "minecraft:bane_of_arthropods",
+    "the_ancient_souls:advanced_nature_slayer",
+    "the_ancient_souls:pinnacle_nature_slayer",
+    "the_ancient_souls:ender_slayer",
+    "the_ancient_souls:advanced_ender_slayer",
+    "the_ancient_souls:pinnacle_ender_slayer",
+    "the_ancient_souls:gold_slayer",
+    "the_ancient_souls:advanced_gold_slayer",
+    "the_ancient_souls:pinnacle_gold_slayer",
+    "the_ancient_souls:aquatic_slayer",
+    "the_ancient_souls:advanced_aquatic_slayer",
+    "the_ancient_souls:pinnacle_aquatic_slayer",
+    "minecraft:impaling",
+    "minecraft:density",
+    "minecraft:breach"
+  ]
+}

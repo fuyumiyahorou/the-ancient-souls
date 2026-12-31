@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:beetle_grub"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_beetle_grub"
+  },
+  "experience": 0.25,
+  "cookingtime": 100
+}

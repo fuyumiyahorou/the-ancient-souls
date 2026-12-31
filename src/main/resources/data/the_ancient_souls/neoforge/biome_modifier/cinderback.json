@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#the_ancient_souls:basalt_crags",
+  "spawners": [
+    {"type": "the_ancient_souls:cinderback", "weight": 5, "minCount": 1, "maxCount": 2}
+  ]
+}

@@ -1,0 +1,63 @@
+import java.nio.file.Files
+
+// Run after building the release, with --no-configuration-cache -I scripts/deployment_probe/verify_load.gradle runGameTestServer.
+// Optionally select a different loader with -Pprobe_neo_version. Never rebuild the mod here.
+gradle.beforeProject { p ->
+    if (p != p.rootProject) return
+    def expected = new Properties()
+    p.file('gradle.properties').withInputStream { expected.load(it) }
+    def target = p.providers.gradleProperty('probe_neo_version').getOrElse(expected.neo_version)
+    if (!expected.neo_test_versions.tokenize(',').contains(target) || !(target ==~ /21\.1\.\d+/)) {
+        throw new GradleException('Unsupported NeoForge probe version: ' + target)
+    }
+    p.ext.tasLoadProbe = true
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir("build/deployment_probe/" + target))
+    // Register before ModDev finalizes the gameTestServer run.
+    p.afterEvaluate {
+        if (['verifySave', 'gameTests', 'smokeClient', 'optimizers'].any { p.hasProperty(it) }) {
+            throw new GradleException('Use the standalone deployment probe without other test profiles or optimizers')
+        }
+        if (p.neo_version != expected.neo_version) {
+            throw new GradleException('Do not override neo_version. Select the runtime with probe_neo_version.')
+        }
+        p.tasks.named('jar').configure { enabled = false }
+
+        def root = p.file('scripts/deployment_probe')
+        def output = p.layout.buildDirectory.get().asFile
+        def artifact = p.file("build/libs/${p.mod_id}-${p.mod_version}.jar")
+        if (!artifact.isFile()) throw new GradleException('Build the release first. Missing ' + artifact)
+
+        // Only this probe is a development mod. There is no main or gameTest output on its classpath.
+        def source = p.sourceSets.create('tasProbe')
+        source.java.setSrcDirs([new File(root, 'java')])
+        source.resources.setSrcDirs([new File(root, 'resources')])
+        def empty = p.file("src/gameTest/resources/data/${p.mod_id}/structure/empty.nbt")
+        if (!empty.isFile()) throw new GradleException('Missing probe structure ' + empty)
+        p.tasks.named(source.processResourcesTaskName).configure { task ->
+            task.from(empty) { into 'data/tas_probe/structure' }
+        }
+        p.neoForge.addModdingDependenciesTo(source)
+        p.dependencies.add(source.runtimeOnlyConfigurationName, p.files(artifact))
+        def model = p.neoForge.mods.create('tas_probe')
+        model.sourceSet(source)
+
+        def run = p.neoForge.runs.getByName('gameTestServer')
+        run.sourceSet.set(source)
+        run.loadedMods.set([model])
+        def session = new File(output, 'sessions/' + UUID.randomUUID().toString())
+        run.gameDirectory.set(session)
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach { task ->
+            task.notCompatibleWithConfigurationCache('Each probe requires a fresh isolated session')
+            task.doFirst {
+                Files.createDirectories(session.toPath())
+                // CREATE_NEW rejects accidental session reuse instead of overwriting server settings.
+                Files.createFile(new File(session, 'server.properties').toPath())
+            }
+        }
+        run.systemProperty('neoforge.enabledGameTestNamespaces', 'tas_probe')
+        run.systemProperty('tas.probe.jar', artifact.canonicalPath)
+        run.systemProperty('tas.probe.id', p.mod_id.toString())
+        run.systemProperty('tas.probe.version', p.mod_version.toString())
+        run.systemProperty('tas.probe.neo', target)
+    }
+}

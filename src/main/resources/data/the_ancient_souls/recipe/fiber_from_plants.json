@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"type":"neoforge:components","items":["minecraft:cactus","minecraft:sugar_cane","minecraft:kelp"],"components":{},"strict":true},
+    {"type":"neoforge:components","items":["minecraft:cactus","minecraft:sugar_cane","minecraft:kelp"],"components":{},"strict":true}
+  ],
+  "result": {"id":"the_ancient_souls:plant_fiber","count":2}
+}

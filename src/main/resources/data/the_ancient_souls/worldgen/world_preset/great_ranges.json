@@ -1,0 +1,54 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "the_ancient_souls:great_ranges",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "the_ancient_souls:regional",
+          "base": {
+            "type": "minecraft:multi_noise",
+            "preset": "minecraft:overworld"
+          },
+          "parent": "minecraft:taiga",
+          "variant": "the_ancient_souls:frostwood"
+        },
+        "temperature": "the_ancient_souls:great_ranges/local_temperature",
+        "humidity": "the_ancient_souls:great_ranges/local_humidity",
+        "relief": "the_ancient_souls:great_ranges/relief"
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "the_ancient_souls:regional",
+          "base": {
+            "type": "minecraft:multi_noise",
+            "preset": "minecraft:nether"
+          },
+          "parent": "minecraft:basalt_deltas",
+          "variant": "the_ancient_souls:ember_crags"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "the_ancient_souls:regional",
+          "base": {
+            "type": "minecraft:the_end"
+          },
+          "parent": "minecraft:end_highlands",
+          "variant": "the_ancient_souls:luminous_heights"
+        }
+      }
+    }
+  }
+}

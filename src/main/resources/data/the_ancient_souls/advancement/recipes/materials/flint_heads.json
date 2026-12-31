@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:flint"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/flint_axe_head",
+      "the_ancient_souls:equipment/flint_pickaxe_head",
+      "the_ancient_souls:equipment/flint_sword_blade"
+    ]
+  }
+}

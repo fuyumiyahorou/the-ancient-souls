@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:flint"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/flint_dagger_blade",
+      "the_ancient_souls:equipment/flint_spear_head",
+      "the_ancient_souls:equipment/flint_sword_guard",
+      "the_ancient_souls:fittings/flint_shield"
+    ]
+  }
+}

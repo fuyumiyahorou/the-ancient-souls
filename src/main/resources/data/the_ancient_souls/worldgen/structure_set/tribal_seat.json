@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "the_ancient_souls:tribal_seat",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 6,
+    "salt": 204239172,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

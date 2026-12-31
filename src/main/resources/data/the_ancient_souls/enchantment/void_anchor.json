@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.void_anchor"
+  },
+  "supported_items": "#the_ancient_souls:enchantable/void_anchor",
+  "anvil_cost": 6,
+  "max_level": 1,
+  "weight": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "feet"
+  ],
+  "effects": {}
+}

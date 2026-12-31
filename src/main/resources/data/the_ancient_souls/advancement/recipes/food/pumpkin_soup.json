@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "minecraft:pumpkin" } ] }
+    }
+  },
+  "rewards": { "recipes": [ "the_ancient_souls:food/pumpkin_soup" ] }
+}

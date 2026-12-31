@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "ERE",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "minecraft:string",
+      "components": {},
+      "strict": true
+    },
+    "G": {
+      "type": "neoforge:components",
+      "items": "minecraft:gold_ingot",
+      "components": {},
+      "strict": true
+    },
+    "E": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:echo_shard",
+      "components": {},
+      "strict": true
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:folded_star",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:folded_star_charm",
+    "count": 1
+  }
+}

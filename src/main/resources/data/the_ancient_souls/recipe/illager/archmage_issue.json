@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:illager_archmage_mark",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:steel_sword_blade",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "the_ancient_souls:steel_sword_blade",
+          "components": {
+            "minecraft:max_damage": 650
+          },
+          "strict": true
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:steel_sword_blade",
+    "components": {
+      "minecraft:item_name": "{\n  \"translate\": \"equipment.the_ancient_souls.archmage_issue\"\n}",
+      "minecraft:custom_data": {
+        "the_ancient_souls:army_stamp": "archmage"
+      },
+      "minecraft:max_damage": 650
+    }
+  }
+}

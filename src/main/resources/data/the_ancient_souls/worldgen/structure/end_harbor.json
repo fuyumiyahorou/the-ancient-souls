@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:end_harbor",
+  "biomes": "#minecraft:is_end",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_nugget",
+    "minecraft:string",
+    "minecraft:gold_nugget",
+    "the_ancient_souls:bark_cord",
+    "the_ancient_souls:sinew",
+    "the_ancient_souls:plant_fiber",
+    "the_ancient_souls:bark_strip"
+  ]
+}

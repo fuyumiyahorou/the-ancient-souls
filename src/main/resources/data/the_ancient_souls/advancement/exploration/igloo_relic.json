@@ -1,0 +1,29 @@
+{
+  "parent": "the_ancient_souls:exploration/igloo",
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:frost_plate"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "the_ancient_souls:frost_plate"
+    },
+    "title": {
+      "translate": "advancements.the_ancient_souls.igloo_relic.title"
+    },
+    "description": {
+      "translate": "advancements.the_ancient_souls.igloo_relic.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  }
+}

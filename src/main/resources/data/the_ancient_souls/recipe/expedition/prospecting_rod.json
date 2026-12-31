@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "R P",
+    " C ",
+    "S  "
+  ],
+  "key": {
+    "R": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:rime_gem",
+      "components": {},
+      "strict": true
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:pyre_gem",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "minecraft:copper_ingot",
+      "components": {},
+      "strict": true
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "minecraft:stick",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:prospecting_rod",
+    "count": 1
+  }
+}

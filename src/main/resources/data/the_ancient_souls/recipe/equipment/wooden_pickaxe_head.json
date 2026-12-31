@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "type": "neoforge:components",
+      "items": "minecraft:stick",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:wooden_pickaxe_head",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:bark_strip",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:bark_strip",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:bark_cord",
+    "count": 1
+  }
+}

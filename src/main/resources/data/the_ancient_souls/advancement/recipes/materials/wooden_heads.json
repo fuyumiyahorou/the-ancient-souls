@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stick"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/wooden_axe_head",
+      "the_ancient_souls:equipment/wooden_pickaxe_head",
+      "the_ancient_souls:equipment/wooden_sword_blade",
+      "the_ancient_souls:equipment/wooden_sword_guard"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:small_end_islands",
+    "minecraft:end_barrens",
+    "the_ancient_souls:silent_isles",
+    "the_ancient_souls:star_sea"
+  ],
+  "features": "the_ancient_souls:sky_crossing",
+  "step": "surface_structures"
+}

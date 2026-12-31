@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:hardwood"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/hardwood_dagger_blade",
+      "the_ancient_souls:equipment/hardwood_spear_head",
+      "the_ancient_souls:fittings/hardwood_shield"
+    ]
+  }
+}

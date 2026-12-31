@@ -1,0 +1,25 @@
+{
+  "values": [
+    "#minecraft:enchantable/foot_armor",
+    "the_ancient_souls:fitted_leather_boots",
+    "the_ancient_souls:fitted_chainmail_boots",
+    "the_ancient_souls:fitted_iron_boots",
+    "the_ancient_souls:fitted_golden_boots",
+    "the_ancient_souls:fitted_diamond_boots",
+    "the_ancient_souls:fitted_netherite_boots",
+    "the_ancient_souls:fitted_copper_boots",
+    "the_ancient_souls:fitted_bronze_boots",
+    "the_ancient_souls:fitted_steel_boots",
+    "the_ancient_souls:fitted_frost_iron_boots",
+    "the_ancient_souls:fitted_ember_steel_boots",
+    "the_ancient_souls:fitted_rock_shell_boots",
+    "the_ancient_souls:fitted_dark_steel_boots",
+    "the_ancient_souls:fitted_violet_steel_boots",
+    "the_ancient_souls:fitted_red_gold_boots",
+    "the_ancient_souls:fitted_white_gold_boots",
+    "the_ancient_souls:fitted_violet_gold_boots",
+    "the_ancient_souls:fitted_dark_gold_boots",
+    "the_ancient_souls:fitted_royal_boots",
+    "the_ancient_souls:fitted_regal_boots"
+  ]
+}

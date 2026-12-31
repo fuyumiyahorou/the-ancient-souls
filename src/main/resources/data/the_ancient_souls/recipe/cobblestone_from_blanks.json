@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["##", "##"],
+  "key": {
+    "#": {"type":"neoforge:components", "items":"the_ancient_souls:stone_blank", "components":{}, "strict":true}
+  },
+  "result": {"id":"minecraft:cobblestone"}
+}

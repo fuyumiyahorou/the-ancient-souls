@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:ray_fillet"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_ray_fillet"
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

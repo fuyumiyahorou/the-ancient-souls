@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#the_ancient_souls:rime_ore",
+  "spawners": [
+    {"type": "the_ancient_souls:rime_lurker", "weight": 6, "minCount": 1, "maxCount": 1}
+  ]
+}

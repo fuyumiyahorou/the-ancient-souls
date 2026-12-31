@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:core_chainmail_helmet",
+    "count": 1
+  }
+}

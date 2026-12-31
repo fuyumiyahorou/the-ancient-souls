@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "the_ancient_souls:clean_water"}]},
+    {"rolls": 2, "entries": [
+      {"type": "minecraft:item", "name": "minecraft:cooked_cod"},
+      {"type": "minecraft:item", "name": "minecraft:string"},
+      {"type": "minecraft:item", "name": "minecraft:stick"}
+    ]}
+  ]
+}

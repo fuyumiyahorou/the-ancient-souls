@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "G G",
+    " R "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "R": {
+      "item": "the_ancient_souls:ember_mane"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:chimera_pendant",
+    "count": 1
+  }
+}

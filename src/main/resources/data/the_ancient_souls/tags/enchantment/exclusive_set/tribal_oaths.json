@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:redgold_oath",
+    "the_ancient_souls:bloodfang_oath",
+    "the_ancient_souls:ash_oath",
+    "the_ancient_souls:blackrock_oath",
+    "the_ancient_souls:furnace_oath"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_beetle_grub"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "the_ancient_souls:roasted_maize"
+    },
+    {
+      "item": "the_ancient_souls:pea"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:grub_chowder"
+  }
+}

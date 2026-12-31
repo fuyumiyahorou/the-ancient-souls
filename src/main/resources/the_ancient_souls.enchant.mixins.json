@@ -1,0 +1,4 @@
+{
+ "required":true, "minVersion":"0.8", "package":"dev.theancientsouls.enchant.mixin",
+ "compatibilityLevel":"JAVA_21","client":["AnvilScreenMixin"], "injectors":{"defaultRequire":1}
+}

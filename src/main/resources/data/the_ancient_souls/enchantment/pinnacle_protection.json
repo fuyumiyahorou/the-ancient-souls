@@ -1,0 +1,46 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.pinnacle_protection"
+  },
+  "supported_items": "#minecraft:enchantable/armor",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/protection",
+  "anvil_cost": 6,
+  "max_level": 4,
+  "weight": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "armor"
+  ],
+  "effects": {
+    "minecraft:damage_protection": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 1.5
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "id": "minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

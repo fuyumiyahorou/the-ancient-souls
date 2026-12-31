@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:guard_ring",
+    "the_ancient_souls:miner_ring",
+    "the_ancient_souls:hearth_ring",
+    "the_ancient_souls:breeze_ring",
+    "the_ancient_souls:antidote_ring",
+    "the_ancient_souls:stride_ring"
+  ]
+}

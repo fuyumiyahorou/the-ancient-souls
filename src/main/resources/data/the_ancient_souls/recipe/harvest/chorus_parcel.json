@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:cooked_snare_bud"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "the_ancient_souls:roasted_oat"
+    },
+    {
+      "item": "the_ancient_souls:cabbage"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:chorus_parcel"
+  }
+}

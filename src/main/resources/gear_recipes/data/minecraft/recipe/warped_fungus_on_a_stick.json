@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["# "," X"],"key":{"#":{"type":"neoforge:components","items":"the_ancient_souls:core_fishing_rod","components":{},"strict":true},"X":{"item":"minecraft:warped_fungus"}},"result":{"id":"minecraft:warped_fungus_on_a_stick"}}

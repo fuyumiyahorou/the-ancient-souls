@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " p ",
+    "ere",
+    " p "
+  ],
+  "key": {
+    "r": {
+      "item": "the_ancient_souls:void_lens"
+    },
+    "p": {
+      "item": "minecraft:purpur_block"
+    },
+    "e": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:void_mirror"
+  }
+}

@@ -1,0 +1,314 @@
+# Star skate. Iridescent teal bands over a night blue mantle, pale ventral flutes.
+a 18152F
+b 292052
+c 3E3072
+d 554797
+e 7366B7
+f 998BD0
+g 3A8396
+h 4CB7C2
+i 84ECE1
+j E3FFF8
+k 553353
+l 95627E
+m D49890
+n FFE09A
+o 405577
+p 7493AD
+q A6C6D7
+r E2E0DA
+A 18152F
+B 241C48
+C 32265F
+D 413377
+E 514391
+F 6658A9
+G 7D70BE
+H 998BD0
+I 554797
+J 436F96
+K 4094A4
+L 4CB7C2
+M 71DAD6
+N A3F2E8
+O E3FFF8
+P 405577
+Q 5F7A97
+R 7E9DB5
+S 9CBBCE
+T BED0D8
+U E2E0DA
+
+[mantle_front]
+GGGGGFFFED
+FFFGFFEEDC
+FEEFEEEDDB
+EDDEDDDDCB
+CBBBBBBBAA
+
+[mantle_side]
+FFFFFFEEDDC
+EEEFEEDDDCB
+EDDEDDDDCCA
+DCCDCCCCCBA
+BAAAAAAAAAA
+
+[mantle_top]
+FFFGONGFFD
+EEEFNNFFED
+EEGGNNFFED
+EMFFNNFFLD
+FMFFNMFELD
+NMMNMMNMMK
+FLEEMMEELD
+EKEEMLEELD
+EDDDLLEEED
+DDDDLLEEEC
+CBBBKKDDCB
+
+[mantle_belly]
+TTTUUTTSSQ
+SSSTTTSSRQ
+SSUUTTSSRQ
+STTTTTSSRQ
+TTTTTSSSRQ
+TSSTSSSRRP
+TSSSSSSRRQ
+SRSSSSRRRQ
+SSSSRRRRRQ
+RRRRRRRRRP
+QPPPQQQQPP
+
+[snout_front]
+NNOOONN
+KLMMMLK
+RRSSSRR
+
+[snout_side]
+EDC
+DCB
+CBA
+
+[snout_top]
+FFFEFED
+FEDDDDB
+EDCCCBA
+
+[snout_belly]
+TTTSSRQ
+TSRRQQP
+SRQQPPP
+
+[disc_front]
+GGFE
+FFED
+EDCB
+
+[disc_side]
+GGFFFFEEDDC
+FEEDDDDDCCB
+DCCCCCBBBBA
+
+[disc_top]
+GGFE
+GFFE
+FFEE
+FFED
+FMMN
+NMMF
+LEEE
+EEDD
+DDDC
+DCCB
+CBBA
+
+[disc_belly]
+UUTS
+UTTS
+TTTS
+TSSR
+TTSR
+TSSR
+SSRR
+SRRQ
+RRQQ
+RQQP
+QQPP
+
+[fin_front]
+GFED
+EDCB
+
+[fin_side]
+FEFFEDDCB
+DCCCCCCBA
+
+[fin_top]
+GGFE
+GFFE
+FFED
+FFNM
+MMLD
+EEED
+EDDC
+DDCB
+CBBA
+
+[fin_belly]
+UUTS
+UTTS
+TTSR
+TSSR
+SSRR
+SRRQ
+RRQQ
+RQQP
+QQPP
+
+[sail_front]
+FED
+
+[sail_side]
+EDDDCB
+
+[sail_top]
+GFE
+FFD
+FNM
+MLD
+EDC
+CBA
+
+[sail_belly]
+UTS
+TTS
+TSS
+SRR
+RQQ
+QPP
+
+[tip_front]
+FE
+
+[tip_side]
+EDB
+
+[tip_top]
+GF
+NM
+DC
+
+[tip_belly]
+TS
+SR
+QP
+
+[horn_front]
+MJ
+
+[horn_side]
+LKI
+
+[horn_top]
+NL
+MK
+LJ
+
+[horn_belly]
+MJ
+LI
+KI
+
+[tail_front]
+NEC
+MDB
+LCA
+
+[tail_side]
+MEDCA
+MDCBA
+MCBAA
+
+[tail_top]
+OFE
+MDD
+MDC
+MCB
+KAA
+
+[tail_belly]
+UTR
+SRQ
+SRP
+SQP
+QPP
+
+[ribbon_front]
+NC
+LB
+
+[ribbon_side]
+MEDCBA
+MCBBAA
+
+[ribbon_top]
+OF
+ND
+MD
+MC
+LC
+KA
+
+[ribbon_belly]
+US
+TQ
+SQ
+SP
+RP
+QP
+
+[flare_front]
+g
+
+[flare_side]
+gghiin
+
+[flare_top]
+g
+g
+h
+h
+i
+n
+
+[flare_belly]
+Q
+R
+S
+T
+U
+n
+
+[crest_front]
+ML
+
+[crest_side]
+MLMLLKI
+
+[crest_top]
+ON
+ON
+NN
+MM
+MM
+LL
+JK
+
+[crest_belly]
+NL
+NL
+ML
+LK
+LK
+KJ
+II

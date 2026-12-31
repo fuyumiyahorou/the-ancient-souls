@@ -1,0 +1,9 @@
+{
+  "feature": "the_ancient_souls:basalt_bridge",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    }
+  ]
+}

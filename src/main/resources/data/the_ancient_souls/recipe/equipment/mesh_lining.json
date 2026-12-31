@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "count": 1,
+    "id": "the_ancient_souls:mesh_lining"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "strict": true,
+      "items": "the_ancient_souls:plant_fiber",
+      "components": {}
+    },
+    {
+      "type": "neoforge:components",
+      "strict": true,
+      "items": "minecraft:string",
+      "components": {}
+    },
+    {
+      "type": "neoforge:components",
+      "strict": true,
+      "items": "minecraft:string",
+      "components": {}
+    }
+  ],
+  "category": "equipment"
+}

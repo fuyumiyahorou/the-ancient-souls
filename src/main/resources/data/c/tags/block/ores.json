@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "the_ancient_souls:deepslate_tin_ore",
+    "the_ancient_souls:deepslate_frost_iron_ore",
+    "the_ancient_souls:rime_ore",
+    "the_ancient_souls:pyre_ore",
+    "the_ancient_souls:chime_ore",
+    "the_ancient_souls:astral_ore",
+    "the_ancient_souls:skyheart_ore",
+    "the_ancient_souls:ancient_vein",
+    "the_ancient_souls:inferno_ore"
+  ]
+}

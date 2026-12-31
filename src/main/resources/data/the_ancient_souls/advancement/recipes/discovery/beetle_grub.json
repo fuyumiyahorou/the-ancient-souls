@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:beetle_grub"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:harvest/cooked_beetle_grub_campfire_cooking",
+      "the_ancient_souls:harvest/cooked_beetle_grub_smelting",
+      "the_ancient_souls:harvest/cooked_beetle_grub_smoking"
+    ]
+  }
+}

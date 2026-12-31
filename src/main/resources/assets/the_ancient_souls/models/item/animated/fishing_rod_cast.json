@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/fishing_rod",
+  "textures": {
+    "layer0": "the_ancient_souls:item/tools/animated/fishing_rod_cast"
+  }
+}

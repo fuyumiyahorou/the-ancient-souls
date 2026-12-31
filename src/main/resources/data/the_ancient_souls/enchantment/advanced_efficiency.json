@@ -1,0 +1,44 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.advanced_efficiency"
+  },
+  "supported_items": "#minecraft:enchantable/mining",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/efficiency",
+  "anvil_cost": 3,
+  "max_level": 5,
+  "weight": 4,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:player.mining_efficiency",
+        "id": "the_ancient_souls:enchantment.advanced_efficiency",
+        "operation": "add_value",
+        "amount": {
+          "type": "minecraft:levels_squared",
+          "added": 1
+        }
+      },
+      {
+        "attribute": "minecraft:player.mining_efficiency",
+        "id": "the_ancient_souls:enchantment.advanced_efficiency_bonus",
+        "operation": "add_value",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 1,
+          "per_level_above_first": 1
+        }
+      }
+    ]
+  }
+}

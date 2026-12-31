@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:frost_iron_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:equipment/frost_iron_dagger_blade",
+      "the_ancient_souls:equipment/frost_iron_grip",
+      "the_ancient_souls:equipment/frost_iron_long_shaft",
+      "the_ancient_souls:equipment/frost_iron_short_grip",
+      "the_ancient_souls:equipment/frost_iron_spear_head",
+      "the_ancient_souls:equipment/frost_iron_sword_guard",
+      "the_ancient_souls:fittings/frost_iron_boots",
+      "the_ancient_souls:fittings/frost_iron_bow",
+      "the_ancient_souls:fittings/frost_iron_chestplate",
+      "the_ancient_souls:fittings/frost_iron_crossbow",
+      "the_ancient_souls:fittings/frost_iron_helmet",
+      "the_ancient_souls:fittings/frost_iron_leggings",
+      "the_ancient_souls:fittings/frost_iron_shield"
+    ]
+  }
+}

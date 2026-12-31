@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:frill_meat"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_frill_meat"
+  },
+  "experience": 0.25,
+  "cookingtime": 600
+}

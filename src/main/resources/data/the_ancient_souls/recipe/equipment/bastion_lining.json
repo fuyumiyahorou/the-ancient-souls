@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LCL",
+    " R "
+  ],
+  "key": {
+    "L": {
+      "type": "neoforge:components",
+      "items": "minecraft:leather",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "minecraft:copper_ingot",
+      "components": {},
+      "strict": true
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:ring_basalt",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:bastion_lining",
+    "count": 1
+  }
+}

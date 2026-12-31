@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "the_ancient_souls:tomato"
+    },
+    {
+      "item": "the_ancient_souls:onion"
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:tomato_toast"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "the_ancient_souls:item/gear/iron_pickaxe",
+    "layer1": "the_ancient_souls:item/gear/pickaxe_grip",
+    "layer2": "the_ancient_souls:item/gear/pickaxe_binding"
+  },
+  "overrides": [
+    {"predicate": {"the_ancient_souls:finish": 0.03125}, "model": "the_ancient_souls:item/gear/stone_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.0625}, "model": "the_ancient_souls:item/gear/flint_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.09375}, "model": "the_ancient_souls:item/gear/copper_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.125}, "model": "the_ancient_souls:item/gear/bronze_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.15625}, "model": "the_ancient_souls:item/gear/steel_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.1875}, "model": "the_ancient_souls:item/gear/diamond_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.21875}, "model": "the_ancient_souls:item/gear/gold_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.25}, "model": "the_ancient_souls:item/gear/netherite_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.28125}, "model": "the_ancient_souls:item/gear/frost_iron_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.3125}, "model": "the_ancient_souls:item/gear/ember_steel_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.34375}, "model": "the_ancient_souls:item/gear/wooden_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.375}, "model": "the_ancient_souls:item/gear/violet_steel_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.40625}, "model": "the_ancient_souls:item/gear/dark_steel_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.4375}, "model": "the_ancient_souls:item/gear/white_gold_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.46875}, "model": "the_ancient_souls:item/gear/red_gold_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.5}, "model": "the_ancient_souls:item/gear/violet_gold_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.53125}, "model": "the_ancient_souls:item/gear/dark_gold_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.5625}, "model": "the_ancient_souls:item/gear/hardwood_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.59375}, "model": "the_ancient_souls:item/gear/ebony_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.625}, "model": "the_ancient_souls:item/gear/royal_pickaxe"},
+    {"predicate": {"the_ancient_souls:finish": 0.65625}, "model": "the_ancient_souls:item/gear/regal_pickaxe"}
+  ]
+}

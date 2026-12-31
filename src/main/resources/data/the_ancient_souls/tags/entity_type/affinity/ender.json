@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:enderman",
+    "minecraft:endermite",
+    "minecraft:shulker",
+    "the_ancient_souls:chimeskate",
+    "the_ancient_souls:star_weaver",
+    "the_ancient_souls:veil_ray",
+    "the_ancient_souls:star_skate",
+    "the_ancient_souls:end_soldier",
+    "the_ancient_souls:end_construct",
+    "the_ancient_souls:end_monarch",
+    "the_ancient_souls:void_dragon",
+    "the_ancient_souls:ancient_void_dragon",
+    "the_ancient_souls:astral_devourer"
+  ]
+}

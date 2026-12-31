@@ -1,0 +1,184 @@
+a 100F21
+b 201D37
+c 313250
+d 424D6A
+e 637798
+f A1B5C6
+g FDF3CD
+h 63382F
+i AA6637
+j DF9A3C
+k FFD57D
+l 62213C
+m AB3342
+n DE4937
+o FF8141
+p FFC171
+q 153454
+r 23679B
+s 36A1CE
+t 6ACDE5
+u C8F9F9
+v 532471
+w 814497
+x BD72C2
+y F1B8E1
+z FDDF58
+
+A 151326
+B 211E34
+C 2C2942
+D 3A3C55
+E 474E67
+F 5D677D
+H 151326
+I 232037
+J 313049
+K 424760
+L 586278
+N 692237
+O 8F3237
+P B44236
+Q D25E3C
+R E98548
+S FFAD54
+T 143756
+U 1E4F79
+V 27679C
+W 3E8CBB
+X 54B1D9
+Y 92D6EC
+
+[scute]
+EEEEEEDD
+DEEEEEDD
+EEEEDDED
+EEEDDEDD
+CDEEEDDB
+BCDEDDBB
+BBCDDBBA
+BBBCBBAA
+
+[belly]
+jjjkkjjR
+jjjkkjjj
+jRRRjjjj
+Rjjjjjjj
+hijjjjjh
+hiijjiih
+hhijjihh
+hhiiiihh
+
+[sail]
+JHIJJKII
+JKIKKLJJ
+JJIKKLLI
+JJJIKKLI
+IJJJKKLI
+IIJJIKKI
+IIIJJJKK
+HIIIJIJK
+
+[bone]
+kkggkkjj
+kkgkkjji
+jkkkkjji
+jkkkjjii
+jjkkjjii
+jjkkjjii
+jjkjjiih
+ijjjjiih
+
+[claw]
+EFFFEEDC
+EEFFEEDC
+DEFFEEDC
+DEEFEEDC
+DDEFEEDC
+CDEEEDDC
+CDDEEDDC
+CCDEEDDC
+
+[iris]
+kgaj
+jakg
+
+[mouth]
+lmmnnmml
+llmmmmll
+llmmmmll
+bllmmllb
+bllmmllb
+bllmmllb
+bbllllbb
+bbllllbb
+
+[rune]
+BCggggCB
+BBgCCgBB
+BggggggB
+BkBkkBkB
+AkBkkBkA
+AkkkkkkA
+AAkkkkAA
+AAjjjjAA
+
+[fire]
+QQRRRRQQ
+PQQRRQQP
+OQQRRQQO
+OOPQQPOO
+NOOPPOON
+NOOPPOON
+NNOOOONN
+NNNOONNN
+
+[fire_light]
+QRSSSSRQ
+QRSSSSRQ
+QRRSSRRQ
+QRRSSRRQ
+QQRSSRQQ
+QQRSRRQQ
+PQRRRRQP
+PQRRRRQP
+
+[ice]
+WWXXXXWW
+VWWXXWWV
+UWWXXWWU
+UUVWWVUU
+TUUVVUUT
+TUUVVUUT
+TTUUUUTT
+TTTUUTTT
+
+[ice_light]
+WXYYYYXW
+WXYYYYXW
+WXXYYXXW
+WXXYYXXW
+WWXYYXWW
+WWXXYXWW
+VWXXXXWV
+VWXXXXWV
+
+[storm]
+xxxyyxxx
+xyxxxxyx
+wxyyxyxw
+wwwxxxww
+wwxxxxww
+wwxxxxww
+wwxwwxww
+vwwwwwwv
+
+[storm_light]
+yyyzzyyy
+yyyzzyyy
+yygzzyyy
+xyggyyyx
+xxyuyyxx
+xyyyyyyx
+xxyyyyxx
+xxxyyyxx

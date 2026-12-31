@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "the_ancient_souls:sepulchral_ingot"}]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["the_ancient_souls:equipment/sepulchral_sword_blade"]
+  }
+}

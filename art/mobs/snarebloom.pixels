@@ -1,0 +1,199 @@
+# Snarebloom. Split wax leaves and toothed red petals. Mature blooms turn blue-white.
+a 171625
+b 21302b
+c 2d4932
+d 456339
+e 6b8e3e
+f 92ad4a
+g b8d76a
+h d2df70
+i f6d852
+j fffbc4
+k 5d1931
+l 88243b
+m a73849
+n da5257
+o f1785d
+p ffaf73
+q 374268
+r 45799a
+s 6ab2d9
+t 96efe3
+u e7fff1
+
+[bulb]
+ceeggee
+ddeffed
+bbeeeed
+abbdddd
+aabccbb
+
+[bulb_side]
+dffeedd
+dffeeed
+eeeeeed
+ceeeeed
+ceeddcc
+
+[bulb_cap]
+ceddddd
+eeefffd
+efffffe
+efffffe
+eeffeec
+cceeccc
+ccddccc
+
+[leaf]
+eeed
+eeed
+
+[leaf_side]
+ceeeecc
+ceeddcc
+
+[leaf_cap]
+ceee
+ceee
+dgee
+dgee
+deed
+ceed
+cccc
+
+[stem]
+eee
+cfd
+cfd
+eed
+eed
+cgb
+ccb
+
+[stem_side]
+dfe
+dfe
+dfe
+dfc
+dfc
+dfc
+dcc
+
+[stem_cap]
+eee
+eee
+eec
+
+[neck]
+nnn
+lom
+lom
+lom
+
+[neck_side]
+mon
+mon
+nnn
+nnk
+
+[neck_cap]
+nnn
+nnn
+nnl
+
+[lid]
+llnnnk
+llnnnk
+
+[lid_side]
+nnnnn
+kpnnn
+
+[lid_cap]
+mpoomm
+mppnmm
+nnnnmm
+nnnnmm
+llllmm
+
+[jaw]
+lnppmm
+lllnmm
+
+[jaw_side]
+mnnll
+knnll
+
+[jaw_cap]
+moooll
+moooom
+moooom
+moommm
+mmmmmm
+
+[tooth]
+g
+i
+
+[tooth_side]
+i
+j
+
+[tooth_cap]
+g
+
+[tine]
+f
+g
+i
+
+[tine_side]
+g
+i
+j
+
+[tine_cap]
+f
+
+[petal]
+pkl
+
+[petal_side]
+lmnmml
+
+[petal_cap]
+nnm
+ooo
+ooo
+ooo
+lnn
+lll
+
+[ice]
+tuq
+
+[ice_side]
+rrtsrq
+
+[ice_cap]
+qsr
+ttt
+ttt
+ttt
+rss
+qqr
+
+[seed]
+iii
+iii
+fff
+
+[seed_side]
+gjg
+gii
+ggg
+
+[seed_cap]
+iij
+ijg
+fjg

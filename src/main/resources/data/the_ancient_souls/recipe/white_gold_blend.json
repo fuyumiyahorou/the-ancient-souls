@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "the_ancient_souls:frost_iron_ingot"
+    },
+    {
+      "item": "the_ancient_souls:frost_iron_ingot"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "the_ancient_souls:aether_crystal",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "the_ancient_souls:white_gold_blend",
+    "count": 2
+  }
+}

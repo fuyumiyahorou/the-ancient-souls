@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "the_ancient_souls:drake_meat"
+  },
+  "result": {
+    "id": "the_ancient_souls:cooked_drake_meat"
+  },
+  "experience": 0.25,
+  "cookingtime": 600
+}

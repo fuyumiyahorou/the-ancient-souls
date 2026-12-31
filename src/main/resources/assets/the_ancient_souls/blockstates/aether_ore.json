@@ -1,0 +1,6 @@
+{"variants":{"":[
+  {"model":"the_ancient_souls:block/aether_ore"},
+  {"model":"the_ancient_souls:block/aether_ore","x":90,"y":90},
+  {"model":"the_ancient_souls:block/aether_ore","x":180,"y":270},
+  {"model":"the_ancient_souls:block/aether_ore","x":270,"y":180}
+]}}

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sigil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items":[{"items":"the_ancient_souls:marshal_sigil"}]}
+    }
+  },
+  "rewards": {"recipes":["the_ancient_souls:infernal_charm"]}
+}

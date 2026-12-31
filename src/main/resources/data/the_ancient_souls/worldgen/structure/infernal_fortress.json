@@ -1,0 +1,6 @@
+{
+  "type": "the_ancient_souls:infernal_fortress",
+  "biomes": "#minecraft:is_nether",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

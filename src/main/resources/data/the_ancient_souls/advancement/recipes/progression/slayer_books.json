@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:potential_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:pinnacle_illager_slayer",
+      "the_ancient_souls:pinnacle_curse_slayer",
+      "the_ancient_souls:pinnacle_myth_slayer",
+      "the_ancient_souls:pinnacle_nature_slayer",
+      "the_ancient_souls:pinnacle_ender_slayer",
+      "the_ancient_souls:pinnacle_gold_slayer",
+      "the_ancient_souls:pinnacle_aquatic_slayer"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "ingredient": {
+    "item": "the_ancient_souls:rock_shell"
+  },
+  "experience": 0.4,
+  "result": {
+    "id": "minecraft:copper_ingot"
+  }
+}

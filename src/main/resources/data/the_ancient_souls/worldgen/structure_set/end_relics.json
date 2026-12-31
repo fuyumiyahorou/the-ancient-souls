@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {"structure":"the_ancient_souls:end_harbor","weight":1},
+    {"structure":"the_ancient_souls:lost_settlement","weight":1}
+  ],
+  "placement": {
+    "type":"minecraft:random_spread",
+    "spacing":17,
+    "separation":8,
+    "salt":67231048,
+    "locate_offset":[8,0,8],
+    "exclusion_zone":{"other_set":"minecraft:end_cities","chunk_count":7}
+  }
+}

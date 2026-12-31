@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["G G"," B ","FSF"],
+  "key": {
+    "G": {"item":"minecraft:gold_ingot"},
+    "B": {"item":"minecraft:blaze_rod"},
+    "F": {"item":"minecraft:fire_charge"},
+    "S": {"item":"the_ancient_souls:marshal_sigil"}
+  },
+  "result": {"id":"the_ancient_souls:infernal_charm","count":1}
+}

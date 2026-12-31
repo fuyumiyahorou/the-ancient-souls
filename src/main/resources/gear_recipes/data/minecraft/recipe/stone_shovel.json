@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["#","|","|"],"key":{"#":{"tag":"minecraft:stone_tool_materials"},"|":{"type":"neoforge:components","items":"minecraft:stick","components":{},"strict":true}},"result":{"id":"the_ancient_souls:core_stone_shovel"}}

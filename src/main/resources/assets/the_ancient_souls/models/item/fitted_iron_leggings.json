@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "the_ancient_souls:item/armor/fitted_iron_leggings"
+  },
+  "overrides": [
+    {"predicate": {"the_ancient_souls:heavy": 1}, "model": "the_ancient_souls:item/armor/heavy/fitted_iron_leggings"}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "description": {
+    "translate": "enchantment.the_ancient_souls.pinnacle_unbreaking"
+  },
+  "supported_items": "#minecraft:enchantable/durability",
+  "exclusive_set": "#the_ancient_souls:exclusive_set/unbreaking",
+  "anvil_cost": 6,
+  "max_level": 3,
+  "weight": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "any"
+  ],
+  "effects": {
+    "minecraft:item_damage": [
+      {
+        "effect": {
+          "type": "minecraft:remove_binomial",
+          "chance": {
+            "type": "minecraft:fraction",
+            "numerator": {
+              "type": "minecraft:linear",
+              "base": 0.6,
+              "per_level_above_first": 0.6
+            },
+            "denominator": {
+              "type": "minecraft:linear",
+              "base": 2.5,
+              "per_level_above_first": 1.5
+            }
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#minecraft:enchantable/armor"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:remove_binomial",
+          "chance": {
+            "type": "minecraft:fraction",
+            "numerator": {
+              "type": "minecraft:linear",
+              "base": 1.5,
+              "per_level_above_first": 1.5
+            },
+            "denominator": {
+              "type": "minecraft:linear",
+              "base": 2.5,
+              "per_level_above_first": 1.5
+            }
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "#minecraft:enchantable/armor"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

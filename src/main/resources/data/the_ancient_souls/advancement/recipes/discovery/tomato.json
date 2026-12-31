@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:tomato"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:harvest/roasted_tomato_campfire_cooking",
+      "the_ancient_souls:harvest/roasted_tomato_smelting",
+      "the_ancient_souls:harvest/roasted_tomato_smoking",
+      "the_ancient_souls:harvest/tomato_toast"
+    ]
+  }
+}

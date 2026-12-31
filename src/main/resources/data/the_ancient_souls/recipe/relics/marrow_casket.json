@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "bgb",
+    "brb",
+    "bbb"
+  ],
+  "key": {
+    "r": {
+      "item": "the_ancient_souls:wither_marrow"
+    },
+    "b": {
+      "item": "minecraft:bone"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "the_ancient_souls:marrow_casket"
+  }
+}

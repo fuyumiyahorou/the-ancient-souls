@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "ingredient": {
+    "item": "the_ancient_souls:white_gold_blend"
+  },
+  "experience": 1,
+  "result": {
+    "id": "the_ancient_souls:white_gold_ingot"
+  }
+}

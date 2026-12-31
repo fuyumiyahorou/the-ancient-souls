@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "the_ancient_souls:stone_blank"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "the_ancient_souls:cobblestone_from_blanks",
+      "the_ancient_souls:field_javelin",
+      "the_ancient_souls:field_patch",
+      "the_ancient_souls:equipment/stone_dagger_blade",
+      "the_ancient_souls:equipment/stone_spear_head",
+      "the_ancient_souls:equipment/stone_sword_guard",
+      "the_ancient_souls:fittings/stone_shield"
+    ]
+  }
+}
